@@ -43,3 +43,7 @@ Lo status privato include `premiumCoverage`: canali premium ammessi, presenza, n
 ## Versione 1.6.11 — due playlist IPTV-org
 
 I due indici IPTV-org (Italia e lingua italiana) sono letti al deployment. Si aggiungono solo corrispondenze esatte con fonti FTA già presenti nell'audit e nel registro di revisione, nel rispetto della quarantena e del catalogo personale. Nessun test dei flussi durante la compilazione. Gli altri indirizzi forniti (due documenti Scribd, TuDigitale, Informarea, InfoDrones e InTheMixTV) sono stati esaminati come riferimenti: i documenti e gli articoli non sono playlist direttamente importabili; InTheMixTV non era raggiungibile, nessuna provenienza autorizzata confermata. Nessuna nuova fonte pay-TV importata. Le due liste non sono state leggibili nell'ambiente di chat: conteggi effettivi e deployment da verificare in Actions.
+
+## Versione 1.6.12 — Free-TV IPTV
+
+Aggiunta la playlist globale Free-TV alla compilazione delle corrispondenze FTA già revisionate. File ispezionato: 2.190 voci, 443 nel gruppo Italy; 19 URL coincidono con il registro/audit e i filtri del catalogo attuale. Le fonti duplicate fra playlist vengono unite. Nessuna importazione integrale dell'indice globale, nessun nuovo flusso premium, nessun test dei flussi. Il conteggio delle sorgenti realmente aggiuntive rispetto alle due liste IPTV-org sarà verificato durante il deploy.

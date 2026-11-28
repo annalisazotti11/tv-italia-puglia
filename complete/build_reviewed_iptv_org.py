@@ -1,4 +1,4 @@
-"""Recover only previously audited, channel-scoped FTA URLs appearing in two public IPTV-org lists.
+"""Recover only previously audited, channel-scoped FTA URLs appearing in public IPTV-org and Free-TV lists.
 Never open the media URLs, inspect paid-TV sources, or add unknown routes."""
 import json
 import pathlib
@@ -10,6 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOURCES = (
     ("IPTV-org Italia", "https://iptv-org.github.io/iptv/countries/it.m3u"),
     ("IPTV-org lingua italiana", "https://iptv-org.github.io/iptv/languages/ita.m3u"),
+    ("Free-TV IPTV (globale)", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"),
 )
 
 def read_json(path):
