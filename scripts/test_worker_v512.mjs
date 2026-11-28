@@ -13,6 +13,8 @@ const repo = 'https://raw.githubusercontent.com/annalisazotti11/tv-italia-puglia
 const now = new Date().toISOString();
 const raiId = 'tvip_1_rai-1-hd';
 const tv8Id = 'tvip_8_tv8';
+const excludedId = 'tvip_sat_test_archived';
+const excludedUrl = 'https://cdn.example/archive/live.m3u8';
 const skyId = 'tvip_community_sky_cinema_due';
 const daznId = 'tvip_community_dazn_serie_a';
 const bestUrl = 'https://cdn.example/rai1/best.m3u8';
@@ -48,6 +50,7 @@ const audited = {
       group: 'Rai',
       verified: [row(reserveUrl, 100), row(bestUrl, 250)]
     },
+    [excludedId]: {name: 'Archived test', group: 'Other', verified: [row(excludedUrl, 999)]},
     [skyId]: {
       name: 'Sky Cinema Due',
       number: '',
@@ -66,13 +69,14 @@ const policy = {
 
 const review = {
   schema: 1,
-  channels: { [raiId]: [bestUrl, reserveUrl] },
+  channels: { [raiId]: [bestUrl, reserveUrl], [excludedId]: [excludedUrl] },
   identity_required: {}
 };
 
 const watchlist = {
   schema: 1,
   channels: [
+    {id: excludedId, name: 'Archived test', catalog_excluded: true},
     {
       id: skyId,
       name: 'Sky Cinema Due',
@@ -128,6 +132,8 @@ try {
   assert.equal(debug.directVerified, 1);
   assert.equal(debug.officialWebOnly, 0);
   assert.equal(debug.monitored, 4);
+  assert.equal(debug.excludedCount, 1);
+  assert.ok(!debug.channels.some(c => c.id === excludedId));
 
   const sky = debug.channels.find(c => c.id === skyId);
   const dazn = debug.channels.find(c => c.id === daznId);
@@ -156,6 +162,9 @@ try {
   response = await worker.fetch(new Request('https://worker.test/stream/tv/' + skyId + '.json'));
   const hidden = await response.json();
   assert.equal(hidden.streams.length, 0, 'unreviewed candidate must stay hidden');
+
+  response = await worker.fetch(new Request('https://worker.test/stream/tv/' + excludedId + '.json'));
+  assert.equal((await response.json()).streams.length, 0, 'archived channel cannot be replayed from a cached ID');
 
   console.log('Worker 5.1.2 tests passed: watchlist metadata, visibility gate, identity review and best-source selection.');
 } finally {

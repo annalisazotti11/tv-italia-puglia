@@ -391,12 +391,16 @@ def inventory():
     # Sky, specialty TV and incomplete DTT channels may be monitored without
     # pretending they have any working/authorized stream. Only the same strict
     # source validator can later add a URL. Keep existing channel IDs unchanged.
+    excluded_ids = set()
     if WATCHLIST.exists():
         watch = json.loads(WATCHLIST.read_text(encoding='utf-8'))
         if watch.get('schema') != 1 or not isinstance(watch.get('channels'), list):
             raise ValueError('Invalid watched channels list')
         for item in watch['channels']:
             cid = str(item.get('id', ''))
+            if item.get('catalog_excluded') is True:
+                excluded_ids.add(cid)
+                continue
             name = str(item.get('name', '')).strip()
             number = str(item.get('number', '')).strip()
             group = str(item.get('group', 'Canali TV')).strip()
@@ -411,7 +415,9 @@ def inventory():
         cid = 'tvip_sky_' + code.replace('-', '_')
         ids[cid] = {'id': cid, 'name': name, 'number': '', 'urls': [], 'results': []}
         by_name.setdefault(normalize(name), []).append(cid)
-    return ids, by_name
+    ids = {cid: value for cid, value in ids.items() if cid not in excluded_ids}
+    by_name = {name: [cid for cid in entries if cid in ids] for name, entries in by_name.items()}
+    return ids, {name: entries for name, entries in by_name.items() if entries}
 
 
 def trusted_channel_logo(url: str) -> bool:

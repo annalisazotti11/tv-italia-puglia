@@ -1019,7 +1019,8 @@ function library(original, extra, snap, watched) {
           );
   }
 
-  return all;
+  const excluded = new Set((watched || []).filter(c => c.catalog_excluded === true).map(c => c.id));
+  return all.filter(c => !excluded.has(c.id));
 }
 
 // ==============================================
@@ -1058,10 +1059,12 @@ export default {
       );
 
       if (live) {
-        return streams(
-          await snapshot(),
-          decodeURIComponent(live[1])
-        );
+        const id = decodeURIComponent(live[1]);
+        const watched = await watchlist();
+        if (!watched || watched.some(c => c.id === id && c.catalog_excluded === true)) {
+          return reply({streams: [], cacheMaxAge: 0, sourceCount: 0});
+        }
+        return streams(await snapshot(), id);
       }
 
       const needsGuide =
@@ -1139,8 +1142,9 @@ export default {
           playlists: snap?.playlists || [],
           sourceIndexCount:
             snap?.summary?.playlists_configured || 0,
-          watchlistCount: watched?.length || 0,
-          discoveryOnlyCount: (watched || []).filter(x => x.discovery_only === true).length,
+          watchlistCount: (watched || []).filter(x => x.catalog_excluded !== true).length,
+          excludedCount: (watched || []).filter(x => x.catalog_excluded === true).length,
+          discoveryOnlyCount: (watched || []).filter(x => x.catalog_excluded !== true && x.discovery_only === true).length,
           monitored: all.length,
           visible: visible.length,
           directVerified: visible.filter(c => sourceList(snap, c.id).length).length,

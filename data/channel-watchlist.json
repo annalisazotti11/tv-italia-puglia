@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "Canali aggiuntivi da monitorare. Le voci discovery_only sono metadati/community label: non creano locandine né abilitano sorgenti finché identità, provenienza, autorizzazione e diretta non sono verificate.",
+  "description": "Canali monitorati e archivio reversibile. catalog_excluded esclude dalla scansione, dal catalogo e dalla riproduzione Nuvio; le fonti storiche restano archiviate. discovery_only non autorizza la pubblicazione.",
   "channels": [
     {
       "id": "tvip_sky_sky_uno_plus",
@@ -441,14 +441,16 @@
       "name": "Italia 53",
       "number": "53",
       "group": "Digitale terrestre",
-      "premium": false
+      "premium": false,
+      "catalog_excluded": true
     },
     {
       "id": "tvip_61_club-tv",
       "name": "CLUB TV",
       "number": "61",
       "group": "Digitale terrestre",
-      "premium": false
+      "premium": false,
+      "catalog_excluded": true
     },
     {
       "id": "tvip_63_il-sole-24-ore-tv",
@@ -462,7 +464,8 @@
       "name": "Italiana",
       "number": "57",
       "group": "Digitale terrestre",
-      "premium": false
+      "premium": false,
+      "catalog_excluded": true
     },
     {
       "id": "tvip_59_discovery-turbo",
@@ -485,7 +488,8 @@
       "number": "",
       "group": "Sky, sport e altri canali",
       "premium": true,
-      "sky_lcn": "563"
+      "sky_lcn": "563",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_equtv",
@@ -493,7 +497,8 @@
       "number": "",
       "group": "Sky, sport e altri canali",
       "premium": false,
-      "sky_lcn": "220"
+      "sky_lcn": "220",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_aci_sport_tv",
@@ -509,7 +514,8 @@
       "number": "",
       "group": "Sky, sport e altri canali",
       "premium": false,
-      "sky_lcn": "180"
+      "sky_lcn": "180",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_vatican_media_europa",
@@ -517,7 +523,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "515"
+      "sky_lcn": "515",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_trm_h24",
@@ -541,7 +548,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "524"
+      "sky_lcn": "524",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_senato_tv",
@@ -549,7 +557,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "525"
+      "sky_lcn": "525",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_cnbc",
@@ -557,7 +566,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "528"
+      "sky_lcn": "528",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_bloomberg_television",
@@ -565,7 +575,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "529"
+      "sky_lcn": "529",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_france_24_english",
@@ -573,7 +584,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "531"
+      "sky_lcn": "531",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_al_jazeera_english",
@@ -581,7 +593,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "532"
+      "sky_lcn": "532",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_nhk_world_japan",
@@ -589,7 +602,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "533"
+      "sky_lcn": "533",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_arirang_tv",
@@ -597,7 +611,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "534"
+      "sky_lcn": "534",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_cgtn",
@@ -605,7 +620,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "535"
+      "sky_lcn": "535",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_euronews_english",
@@ -613,7 +629,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "538"
+      "sky_lcn": "538",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_france_24_francais",
@@ -621,7 +638,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "541"
+      "sky_lcn": "541",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_dw_english",
@@ -629,7 +647,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "543"
+      "sky_lcn": "543",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_tvp_polonia",
@@ -637,7 +656,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "552"
+      "sky_lcn": "552",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_tvr_international",
@@ -645,7 +665,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "558"
+      "sky_lcn": "558",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_al_jazeera_arabic",
@@ -653,7 +674,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "560"
+      "sky_lcn": "560",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_al_arabiya",
@@ -661,7 +683,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "561"
+      "sky_lcn": "561",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_bbc_arabic",
@@ -669,7 +692,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "562"
+      "sky_lcn": "562",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_al_masriyah",
@@ -677,7 +701,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "568"
+      "sky_lcn": "568",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_tunis_7",
@@ -685,7 +710,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "569"
+      "sky_lcn": "569",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_record_tv_europa",
@@ -693,7 +719,8 @@
       "number": "",
       "group": "News e internazionali",
       "premium": false,
-      "sky_lcn": "571"
+      "sky_lcn": "571",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_primaset_149",
@@ -701,7 +728,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "808"
+      "sky_lcn": "808",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_go_tv_channel",
@@ -709,7 +737,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "809"
+      "sky_lcn": "809",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_uninettuno_university_tv",
@@ -717,7 +746,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "812"
+      "sky_lcn": "812",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_med_tv",
@@ -725,7 +755,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "813"
+      "sky_lcn": "813",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_wedotv_movies",
@@ -733,7 +764,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "814"
+      "sky_lcn": "814",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_wedotv_big_stories",
@@ -741,7 +773,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "815"
+      "sky_lcn": "815",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_videolina",
@@ -749,7 +782,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "819"
+      "sky_lcn": "819",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_canale_italia",
@@ -765,7 +799,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "822"
+      "sky_lcn": "822",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_marcopolo",
@@ -773,7 +808,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "823"
+      "sky_lcn": "823",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_telecupole",
@@ -781,7 +817,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "824"
+      "sky_lcn": "824",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_people_tv_rete_7",
@@ -789,7 +826,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "825"
+      "sky_lcn": "825",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_canzoni_napoletane",
@@ -797,7 +835,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "827"
+      "sky_lcn": "827",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_tva_vicenza",
@@ -805,7 +844,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "832"
+      "sky_lcn": "832",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_sonlife_broadcasting_network",
@@ -813,7 +853,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "850"
+      "sky_lcn": "850",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_daystar",
@@ -821,7 +862,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "851"
+      "sky_lcn": "851",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_the_word_network",
@@ -829,7 +871,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "853"
+      "sky_lcn": "853",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_parole_di_vita",
@@ -837,7 +880,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "854"
+      "sky_lcn": "854",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_ewtn_english",
@@ -845,7 +889,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "855"
+      "sky_lcn": "855",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_teleradiopace_tv",
@@ -853,7 +898,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "858"
+      "sky_lcn": "858",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_bejoy_kids",
@@ -861,7 +907,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "860"
+      "sky_lcn": "860",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_arte_investimenti",
@@ -869,7 +916,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "863"
+      "sky_lcn": "863",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_tlc_telecampione",
@@ -877,7 +925,8 @@
       "number": "",
       "group": "Satellite e emittenti tematiche",
       "premium": false,
-      "sky_lcn": "867"
+      "sky_lcn": "867",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_sat_virgin_radio_tv",
@@ -901,7 +950,8 @@
       "number": "",
       "group": "Musica e radiovisione",
       "premium": false,
-      "sky_lcn": "737"
+      "sky_lcn": "737",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_puglia_telenorba",
@@ -1289,7 +1339,8 @@
       "discovery_only": true,
       "metadata_source": "https://www.radiobruno.it/radio-bruno.tv/",
       "official_page": "https://www.radiobruno.it/radio-bruno.tv/",
-      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed"
+      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_fta_piterpan_tv",
@@ -1300,7 +1351,8 @@
       "discovery_only": true,
       "metadata_source": "https://www.piterpan.it/piterpantv-streaming/",
       "official_page": "https://www.piterpan.it/piterpantv-streaming/",
-      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed"
+      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_fta_telefriuli",
@@ -1311,7 +1363,8 @@
       "discovery_only": true,
       "metadata_source": "https://www.telefriuli.it/streaming/",
       "official_page": "https://www.telefriuli.it/streaming/",
-      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed"
+      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_fta_tv_prato",
@@ -1322,7 +1375,8 @@
       "discovery_only": true,
       "metadata_source": "https://www.tvprato.it/",
       "official_page": "https://www.tvprato.it/",
-      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed"
+      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed",
+      "catalog_excluded": true
     },
     {
       "id": "tvip_fta_telenord",
@@ -1333,7 +1387,40 @@
       "discovery_only": true,
       "metadata_source": "https://telenord.it/",
       "official_page": "https://telenord.it/",
-      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed"
+      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed",
+      "catalog_excluded": true
+    },
+    {
+      "id": "tvip_233_rtl-102-5-news",
+      "name": "RTL 102.5 News",
+      "number": "233",
+      "group": "Canali TV",
+      "premium": false,
+      "catalog_excluded": true
+    },
+    {
+      "id": "tvip_404_hell-s-kitchen-italy",
+      "name": "Hell's Kitchen Italy",
+      "number": "404",
+      "group": "Canali TV",
+      "premium": false,
+      "catalog_excluded": true
+    },
+    {
+      "id": "tvip_62_donna-tv",
+      "name": "Donna TV",
+      "number": "62",
+      "group": "Canali TV",
+      "premium": false,
+      "catalog_excluded": true
+    },
+    {
+      "id": "tvip_68_bom-channel",
+      "name": "BOM CHANNEL",
+      "number": "68",
+      "group": "Canali TV",
+      "premium": false,
+      "catalog_excluded": true
     }
   ]
 }
