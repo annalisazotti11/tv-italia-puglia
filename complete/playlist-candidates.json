@@ -102,5 +102,9 @@
   {
     "name": "TVITALIA variante smartphone",
     "url": "https://maginetweb-arch.github.io/tileoplayer/atvita.m3u"
+  },
+  {
+    "name": "IPTV-org Italia (paese)",
+    "url": "https://iptv-org.github.io/iptv/countries/it.m3u"
   }
 ]

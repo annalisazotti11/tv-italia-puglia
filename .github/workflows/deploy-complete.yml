@@ -13,6 +13,8 @@ on:
       - 'complete/prepare-brand-candidates.mjs'
       - 'complete/build_brand_assets.py'
       - 'complete/playlist-candidates.json'
+      - 'complete/build_reviewed_iptv_org.py'
+      - 'complete/reviewed-iptv-org.mjs'
       - 'complete/deploy_config.py'
       - '.github/workflows/deploy-complete.yml'
 permissions:
@@ -39,6 +41,16 @@ jobs:
           node --check complete/worker.mjs
           node --check complete/catalog.mjs
           node complete/catalog.test.mjs
+      - name: Recover previously reviewed FTA entries from IPTV-org
+        env:
+          CLOUDFLARE_API_TOKEN: ""
+          CLOUDFLARE_ACCOUNT_ID: ""
+          TV_COMPLETE_ACCESS_TOKEN: ""
+          TV_COMPLETE_PLAYLIST_SOURCES: ""
+        run: |
+          python3 -m py_compile complete/build_reviewed_iptv_org.py
+          python3 complete/build_reviewed_iptv_org.py
+          node --check complete/reviewed-iptv-org.mjs
       - name: Prepare original channel logos (no stream requests)
         env:
           CLOUDFLARE_API_TOKEN: ""

@@ -1,6 +1,7 @@
 import BRAND_REGISTRY from "./brand-registry.mjs";
 import PUGLIA_FALLBACK from "./puglia-fallback.mjs";
 import REVIEWED_UPLOAD from "./reviewed-upload.mjs";
+import REVIEWED_IPTV_ORG from "./reviewed-iptv-org.mjs";
 export function cleanName(value){
  let s=String(value||"").normalize("NFKC").replace(/[\u200b-\u200f\u202a-\u202e\u2060\ufeff©®™]/g," ").trim();
  s=s.replace(/^(?:IT|ITA|ITALY|ITALIA)\s*[:|–-]\s*/i,"").replace(/^\[(?:IT|ITA|ITALY|ITALIA)\]\s*/i,"");
@@ -162,7 +163,7 @@ export function rankedCombine(state){
    if(!a||a===b||identified(a)||geo.__brands?.[a])continue;
    if(nameKeys.has(a)&&nameKeys.get(a)!==b)ambiguousNames.add(a);else nameKeys.set(a,b);
  }
- for(const e of REVIEWED_UPLOAD){
+ for(const e of [...REVIEWED_UPLOAD,...REVIEWED_IPTV_ORG]){
    const key=canonicalKey(e.name,geo);
    if(KEEP_KEYS.has(key)&&!DROP_KEYS.has(key))prepared.push({e,base:key,region:reg(e,geo,key)});
  }
