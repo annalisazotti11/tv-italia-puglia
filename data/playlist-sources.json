@@ -407,11 +407,6 @@
       "name": "IPTV-BARI Italia Plus",
       "url": "https://raw.githubusercontent.com/IPTV-BARI/IPTV/main/iptvitaplus.m3u",
       "scope": "index_only"
-    },
-    {
-      "name": "lpaxi765 IPTV (directory dichiarata)",
-      "url": "https://raw.githubusercontent.com/lpaxi765/IPTV/refs/heads/main/IPTV_Free_Italy_Channel.m3u",
-      "scope": "index_only"
     }
   ]
 }

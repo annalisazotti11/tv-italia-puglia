@@ -108,6 +108,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           cp data/verified-streams.json /tmp/verified-streams.json
           cp data/stream-report.md /tmp/stream-report.md
+          cp data/playlist-channel-index.json /tmp/playlist-channel-index.json
           cp data/fta-index-discovery.json /tmp/fta-index-discovery.json
           if [ -f data/epg-guide.json ]; then cp data/epg-guide.json /tmp/epg-guide.json; fi
           for attempt in 1 2 3 4; do
@@ -122,9 +123,10 @@ jobs:
             fi
             cp /tmp/verified-streams.json data/verified-streams.json
             cp /tmp/stream-report.md data/stream-report.md
+            cp /tmp/playlist-channel-index.json data/playlist-channel-index.json
             cp /tmp/fta-index-discovery.json data/fta-index-discovery.json
             if [ -f /tmp/epg-guide.json ]; then cp /tmp/epg-guide.json data/epg-guide.json; fi
-            git add data/verified-streams.json data/stream-report.md data/fta-index-discovery.json
+            git add data/verified-streams.json data/stream-report.md data/fta-index-discovery.json data/playlist-channel-index.json
             if [ -f /tmp/epg-guide.json ]; then git add data/epg-guide.json; fi
             if git diff --cached --quiet; then
               echo 'No changes to publish.'

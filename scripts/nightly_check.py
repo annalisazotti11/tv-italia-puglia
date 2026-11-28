@@ -75,7 +75,6 @@ USER_AGENT = 'TVItalia-Puglia-Health/1.0 (+https://github.com/annalisazotti11/tv
 HEADERS = {'User-Agent': USER_AGENT, 'Accept': '*/*'}
 MAX_PLAYLIST_BYTES = 6_000_000
 MAX_MANIFEST_BYTES = 90_000
-MAX_CANDIDATES_PER_CHANNEL = 100
 MAX_PROBES_PER_CHANNEL = 24
 MAX_VERIFIED_PER_CHANNEL = 8
 WORKERS = 24
@@ -506,7 +505,7 @@ def assign_candidate(channels, by_name, name, attrs, url, provider):
             continue
         if not ch.get('logo') and trusted_channel_logo(logo):
             ch['logo'] = logo
-        if not allowed or not source_identity_allowed(cid, url) or (len(ch['urls']) >= MAX_CANDIDATES_PER_CHANNEL and not is_reviewed(cid, url)):
+        if not allowed or not source_identity_allowed(cid, url):
             continue
         if not any(x['url'] == url for x in ch['urls']):
             ch['urls'].append({'url': url, 'source': provider})
@@ -516,7 +515,7 @@ def assign_candidate(channels, by_name, name, attrs, url, provider):
 def diverse_channel_sources(items, limit=MAX_PROBES_PER_CHANNEL):
     """Choose distinct sources across hosts, not the first N lines of M3Us.
 
-    Source discovery is allowed to collect up to 100 per channel. Before
+    Source discovery collects every distinct eligible URL per channel. Before
     probing, preserve original broadcaster addresses and use a round-robin
     over CDN hostnames. A copied playlist URL is probed only once.
     """
@@ -579,11 +578,26 @@ def registered_playlists():
     return sources
 
 
+def playlist_labels(text):
+    """Collect all channel labels, including channels outside the playback catalog."""
+    labels = Counter()
+    for line in text.splitlines():
+        line = line.strip()
+        if line.startswith('#EXTINF:') and ',' in line:
+            name = line.split(',', 1)[1].strip()
+            if name and len(name) <= 200 and not any(ord(c) < 32 for c in name):
+                labels[name] += 1
+    return dict(labels)
+
+
 def fetch_playlist_source(source):
     name, url, scope = source['name'], source['url'], source['scope']
     group_contains = str(source.get('group_contains', '')).strip().lower()
     try:
-        raw, _ct, _final = get(url, MAX_PLAYLIST_BYTES, timeout=11)
+        raw, _ct, _final = get(url, MAX_PLAYLIST_BYTES + 1, timeout=11)
+        if len(raw) > MAX_PLAYLIST_BYTES:
+            return {'name': name, 'scope': scope, 'group_contains': group_contains, 'read': False,
+                    'entries': 0, 'candidates': [], 'reason': 'playlist_exceeds_download_safety_limit', 'truncated': True}
         data = raw.decode('utf-8-sig', errors='replace').lstrip()
         if not (data.startswith('#EXTM3U') or
                 (data.startswith('#EXTINF:') and data.count('#EXTINF:') >= 2)):
@@ -591,8 +605,8 @@ def fetch_playlist_source(source):
         count = data.count('#EXTINF:')
         entries = list(parse_m3u(data))
         return {'name': name, 'scope': scope, 'group_contains': group_contains, 'read': True,
-                'entries': count, 'candidates': entries,
-                'truncated': len(raw) >= MAX_PLAYLIST_BYTES}
+                'entries': count, 'candidates': entries, 'channel_labels': playlist_labels(data),
+                'truncated': False}
     except Exception as exc:
         return {'name': name, 'scope': scope, 'group_contains': group_contains, 'read': False,
                 'entries': 0, 'candidates': [], 'reason': type(exc).__name__}
@@ -603,9 +617,14 @@ def scan_playlists(channels, by_name):
     # all 38+ indexes. Candidate matching and deduplication stay deterministic.
     sources = registered_playlists()
     status = []
+    all_labels = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=7) as ex:
         for result in ex.map(fetch_playlist_source, sources):
             candidates = result.pop('candidates', [])
+            for label, count in result.pop('channel_labels', {}).items():
+                row = all_labels.setdefault(label, {'entries': 0, 'playlists': []})
+                row['entries'] += count
+                row['playlists'].append(result['name'])
             if result['read'] and result.get('scope') == 'index_only':
                 # Community indexes are discovery only. Never probe their unknown
                 # endpoints or change the playback catalog because of an index hit.
@@ -636,6 +655,13 @@ def scan_playlists(channels, by_name):
                        'read': True, 'entries': len(curated)})
     for name, url in EXPLICIT_PUBLIC_ALTERNATIVES:
         assign_candidate(channels, by_name, name, {}, url, 'Fonte HTTPS pubblicata')
+    archive = {'schema': 1, 'generated_at': dt.datetime.now(dt.timezone.utc).isoformat(),
+               'mode': 'all_playlist_channel_labels_metadata_only',
+               'playlists_read': sum(bool(p['read']) for p in status),
+               'channels': [{'name': name, **row} for name, row in sorted(all_labels.items(), key=lambda x: x[0].casefold())]}
+    archive_path = OUTPUT.parent / 'playlist-channel-index.json'
+    archive_path.parent.mkdir(parents=True, exist_ok=True)
+    archive_path.write_text(json.dumps(archive, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')
     return status
 
 
@@ -800,6 +826,7 @@ def main():
         for url in sorted(reviewed_routes().get(cid, set())):
             if is_reviewed(cid, url) and permitted_stream_url(channel['name'], url):
                 reviewed.setdefault(url, {'url': url, 'source': 'Registro revisionato'})
+        channel['discovered_source_count'] = len(set(x['url'] for x in available) | set(reviewed))
         selected = diverse_channel_sources(available)
         selected_urls = {x['url'] for x in selected}
         channel['urls'] = selected + [x for url, x in reviewed.items() if url not in selected_urls]
@@ -909,7 +936,7 @@ def main():
             'verified': entries, 'regional_candidates': pending,
             'candidates': tentative,
             'tested': len(ch['results']), 'visible': bool(entries or (tentative and cid != 'tvip_5_canale-5-hd')),
-            'candidate_count': len(ch['urls']), 'verified_count': len(entries),
+            'candidate_count': ch.get('discovered_source_count', len(ch['urls'])), 'verified_count': len(entries),
             'checked_at': stamped,
             'failures': dict(Counter(x.get('reason') or 'Unknown' for x in ch['results'] if not x['ok'])),
         }

@@ -213,6 +213,12 @@ class NightlyCheckTests(unittest.TestCase):
                                      'https://example.org/wrong.m3u8', 'test')
             self.assertFalse(any('wrong' in c['url'] for c in channels['tvip_sky_sky_sport_uno']['urls']))
 
+    def test_playlist_labels_include_all_channels(self):
+        raw = '#EXTM3U\n' + ''.join(f'#EXTINF:-1,Canale {i}\nhttps://example.org/{i}.m3u8\n' for i in range(250))
+        labels = nightly.playlist_labels(raw + '#EXTINF:-1,Canale 0\ninvalid\n')
+        self.assertEqual(len(labels), 250)
+        self.assertEqual(labels['Canale 0'], 2)
+
     def test_probe_validates_actual_segment(self):
         def fake_get(url, max_bytes=nightly.MAX_MANIFEST_BYTES, timeout=nightly.TIMEOUT):
             if url.endswith('master.m3u8'):
