@@ -1257,6 +1257,83 @@
       "metadata_source": "https://play.google.com/store/apps/details?hl=it&id=it.kineton.sportitalia",
       "official_page": "https://www.sportitalia.com/",
       "official_page_status": "official_app_lists_channel_no_direct_manifest_confirmed"
+    },
+    {
+      "id": "tvip_puglia_canale_salento",
+      "name": "Canale Salento",
+      "number": "",
+      "group": "TV locali Puglia",
+      "premium": false,
+      "discovery_only": true,
+      "metadata_source": "https://www.canalesalento.it/streaming/",
+      "official_page": "https://www.canalesalento.it/streaming/",
+      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed"
+    },
+    {
+      "id": "tvip_puglia_mediasud_tv",
+      "name": "MediaSud TV",
+      "number": "",
+      "group": "TV locali Puglia",
+      "premium": false,
+      "discovery_only": true,
+      "metadata_source": "https://mediasud.tv/",
+      "official_page": "https://mediasud.tv/",
+      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed"
+    },
+    {
+      "id": "tvip_fta_radio_bruno_tv",
+      "name": "Radio Bruno TV",
+      "number": "",
+      "group": "Radio TV",
+      "premium": false,
+      "discovery_only": true,
+      "metadata_source": "https://www.radiobruno.it/radio-bruno.tv/",
+      "official_page": "https://www.radiobruno.it/radio-bruno.tv/",
+      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed"
+    },
+    {
+      "id": "tvip_fta_piterpan_tv",
+      "name": "Piterpan TV",
+      "number": "",
+      "group": "Radio TV",
+      "premium": false,
+      "discovery_only": true,
+      "metadata_source": "https://www.piterpan.it/piterpantv-streaming/",
+      "official_page": "https://www.piterpan.it/piterpantv-streaming/",
+      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed"
+    },
+    {
+      "id": "tvip_fta_telefriuli",
+      "name": "Telefriuli",
+      "number": "",
+      "group": "TV locali Italia",
+      "premium": false,
+      "discovery_only": true,
+      "metadata_source": "https://www.telefriuli.it/streaming/",
+      "official_page": "https://www.telefriuli.it/streaming/",
+      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed"
+    },
+    {
+      "id": "tvip_fta_tv_prato",
+      "name": "TV Prato",
+      "number": "",
+      "group": "TV locali Italia",
+      "premium": false,
+      "discovery_only": true,
+      "metadata_source": "https://www.tvprato.it/",
+      "official_page": "https://www.tvprato.it/",
+      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed"
+    },
+    {
+      "id": "tvip_fta_telenord",
+      "name": "Telenord",
+      "number": "",
+      "group": "TV locali Italia",
+      "premium": false,
+      "discovery_only": true,
+      "metadata_source": "https://telenord.it/",
+      "official_page": "https://telenord.it/",
+      "official_page_status": "official_site_candidate_live_manifest_and_authorization_not_confirmed"
     }
   ]
 }
