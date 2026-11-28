@@ -626,8 +626,8 @@ def scan_playlists(channels, by_name):
                 row['entries'] += count
                 row['playlists'].append(result['name'])
             if result['read'] and result.get('scope') == 'index_only':
-                # Community indexes are discovery only. Never probe their unknown
-                # endpoints or change the playback catalog because of an index hit.
+                # Community indexes are metadata-only for unknown endpoints.
+                # Existing channel-scoped permitted routes may be recovered for review.
                 matched = set()
                 group_contains = str(result.get('group_contains', '')).lower()
                 for item in candidates:
@@ -637,6 +637,10 @@ def scan_playlists(channels, by_name):
                     for cid in by_name.get(normalize(item['name']), []):
                         if cid in channels:
                             matched.add(cid)
+                    # A known broadcaster URL may be recovered even from a mixed index.
+                    # Unknown endpoints remain metadata only and are never probed here.
+                    if permitted_stream_url(item['name'], item['url']):
+                        assign_candidate(channels, by_name, item['name'], item['attrs'], item['url'], result['name'])
                 result['matched_channel_count'] = len(matched)
                 result['matched_channels'] = sorted(matched)
             elif result['read']:
@@ -661,7 +665,7 @@ def scan_playlists(channels, by_name):
                'channels': [{'name': name, **row} for name, row in sorted(all_labels.items(), key=lambda x: x[0].casefold())]}
     archive_path = OUTPUT.parent / 'playlist-channel-index.json'
     archive_path.parent.mkdir(parents=True, exist_ok=True)
-    archive_path.write_text(json.dumps(archive, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')
+    archive_path.write_text(json.dumps(archive, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return status
 
 
