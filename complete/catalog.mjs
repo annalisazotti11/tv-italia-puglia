@@ -1,5 +1,6 @@
 import BRAND_REGISTRY from "./brand-registry.mjs";
 import PUGLIA_FALLBACK from "./puglia-fallback.mjs";
+import REVIEWED_UPLOAD from "./reviewed-upload.mjs";
 export function cleanName(value){
  let s=String(value||"").normalize("NFKC").replace(/[\u200b-\u200f\u202a-\u202e\u2060\ufeff©®™]/g," ").trim();
  s=s.replace(/^(?:IT|ITA|ITALY|ITALIA)\s*[:|–-]\s*/i,"").replace(/^\[(?:IT|ITA|ITALY|ITALIA)\]\s*/i,"");
@@ -160,6 +161,10 @@ export function rankedCombine(state){
    prepared.push({e,base:b,region});
    if(!a||a===b||identified(a)||geo.__brands?.[a])continue;
    if(nameKeys.has(a)&&nameKeys.get(a)!==b)ambiguousNames.add(a);else nameKeys.set(a,b);
+ }
+ for(const e of REVIEWED_UPLOAD){
+   const key=canonicalKey(e.name,geo);
+   if(KEEP_KEYS.has(key)&&!DROP_KEYS.has(key))prepared.push({e,base:key,region:reg(e,geo,key)});
  }
  for(const a of ambiguousNames)nameKeys.delete(a);
  for(const {e,base,region} of prepared){
