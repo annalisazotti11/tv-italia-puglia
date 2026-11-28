@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "mode": "reviewed_visual_gate_v1",
-  "generated_at": "2026-11-28T22:09:23.027584+00:00",
+  "generated_at": "2026-11-28T22:14:26.363900+00:00",
   "channels": {
     "tvip_101_rai-4k-hbbtv": {
       "verified": [],
@@ -65,7 +65,7 @@
         {
           "channel": "tvip_13_tg-norba-24",
           "url": "https://stream6.xdevel.com/video0s976570-1326/stream/playlist_dvr.m3u8",
-          "checked_at": "2026-11-28T22:06:19.629336+00:00",
+          "checked_at": "2026-11-28T22:10:46.173142+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -73,8 +73,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 2440,
-          "probe_ms": 2440,
+          "startup_ms": 3887,
+          "probe_ms": 3887,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 404,
@@ -84,12 +84,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 4150.6,
+          "success_runs": 20,
+          "rank_score": 4141.13,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:06:19.629336+00:00",
-          "last_ok": "2026-11-28T22:06:19.629336+00:00"
+          "playback_checked_at": "2026-11-28T22:10:46.173142+00:00",
+          "last_ok": "2026-11-28T22:10:46.173142+00:00"
         }
       ],
       "audit": {
@@ -114,7 +114,7 @@
         {
           "channel": "tvip_145_padre-pio-tv",
           "url": "https://600f07e114306.streamlock.net/PadrePioTV/livestream/playlist.m3u8",
-          "checked_at": "2026-11-28T22:06:19.630045+00:00",
+          "checked_at": "2026-11-28T22:10:46.174062+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -122,8 +122,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 2567,
-          "probe_ms": 2567,
+          "startup_ms": 3084,
+          "probe_ms": 3084,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -133,12 +133,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10909.33,
+          "success_runs": 20,
+          "rank_score": 10909.16,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:06:19.630045+00:00",
-          "last_ok": "2026-11-28T22:06:19.630045+00:00"
+          "playback_checked_at": "2026-11-28T22:10:46.174062+00:00",
+          "last_ok": "2026-11-28T22:10:46.174062+00:00"
         }
       ],
       "audit": {
@@ -161,7 +161,7 @@
         {
           "channel": "tvip_14_antenna-sud",
           "url": "https://live-antennasud.cdn.netrw.it/antennasud/hls/ccr/antennasud/master.m3u8",
-          "checked_at": "2026-11-28T22:06:39.322378+00:00",
+          "checked_at": "2026-11-28T22:11:06.762206+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -169,8 +169,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 22517,
-          "probe_ms": 22517,
+          "startup_ms": 26130,
+          "probe_ms": 26130,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 720,
@@ -180,12 +180,12 @@
             "matches": 0
           },
           "attempts": 2,
-          "success_runs": 1,
-          "rank_score": 7095.0,
+          "success_runs": 2,
+          "rank_score": 7100.0,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:06:39.322378+00:00",
-          "last_ok": "2026-11-28T22:06:39.322378+00:00"
+          "playback_checked_at": "2026-11-28T22:11:06.762206+00:00",
+          "last_ok": "2026-11-28T22:11:06.762206+00:00"
         }
       ],
       "audit": {
@@ -208,7 +208,7 @@
         {
           "channel": "tvip_158_radio-kiss-kiss-tv",
           "url": "https://kk.fluid.stream/KKMulti/smil:KissKissTV.smil/playlist.m3u8",
-          "checked_at": "2026-11-28T22:06:20.272555+00:00",
+          "checked_at": "2026-11-28T22:10:46.766316+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -216,8 +216,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 3435,
-          "probe_ms": 3435,
+          "startup_ms": 4569,
+          "probe_ms": 4569,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 720,
@@ -227,12 +227,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 7300.65,
+          "success_runs": 20,
+          "rank_score": 7294.31,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:06:20.272555+00:00",
-          "last_ok": "2026-11-28T22:06:20.272555+00:00"
+          "playback_checked_at": "2026-11-28T22:10:46.766316+00:00",
+          "last_ok": "2026-11-28T22:10:46.766316+00:00"
         }
       ],
       "audit": {
@@ -255,7 +255,7 @@
         {
           "channel": "tvip_17_telebari",
           "url": "https://w1.mediastreaming.it/telebari/livestream/playlist.m3u8",
-          "checked_at": "2026-11-28T22:06:46.430249+00:00",
+          "checked_at": "2026-11-28T22:11:15.565348+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -263,8 +263,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 3655,
-          "probe_ms": 3655,
+          "startup_ms": 8048,
+          "probe_ms": 8048,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -274,12 +274,12 @@
             "matches": 0
           },
           "attempts": 2,
-          "success_runs": 4,
-          "rank_score": 10823.45,
+          "success_runs": 5,
+          "rank_score": 10784.52,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:06:46.430249+00:00",
-          "last_ok": "2026-11-28T22:06:46.430249+00:00"
+          "playback_checked_at": "2026-11-28T22:11:15.565348+00:00",
+          "last_ok": "2026-11-28T22:11:15.565348+00:00"
         }
       ],
       "audit": {
@@ -382,7 +382,7 @@
         {
           "channel": "tvip_233_rtl-102-5-news",
           "url": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S38122967/2lyQRIAAGgRR/playlist_video.m3u8",
-          "checked_at": "2026-11-28T22:06:30.448984+00:00",
+          "checked_at": "2026-11-28T22:11:00.102328+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -390,8 +390,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 8074,
-          "probe_ms": 8074,
+          "startup_ms": 9692,
+          "probe_ms": 9692,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -401,12 +401,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 8,
-          "rank_score": 10799.26,
+          "success_runs": 9,
+          "rank_score": 10788.08,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:06:30.448984+00:00",
-          "last_ok": "2026-11-28T22:06:30.448984+00:00"
+          "playback_checked_at": "2026-11-28T22:11:00.102328+00:00",
+          "last_ok": "2026-11-28T22:11:00.102328+00:00"
         }
       ],
       "audit": {
@@ -467,7 +467,7 @@
         {
           "channel": "tvip_258_radiofreccia",
           "url": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S3160845/0tuSetc8UFkF/playlist_video.m3u8",
-          "checked_at": "2026-11-28T22:06:31.187246+00:00",
+          "checked_at": "2026-11-28T22:11:00.570903+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -475,8 +475,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 8945,
-          "probe_ms": 8945,
+          "startup_ms": 9215,
+          "probe_ms": 9215,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -486,12 +486,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 8,
-          "rank_score": 10790.55,
+          "success_runs": 9,
+          "rank_score": 10792.85,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:06:31.187246+00:00",
-          "last_ok": "2026-11-28T22:06:31.187246+00:00"
+          "playback_checked_at": "2026-11-28T22:11:00.570903+00:00",
+          "last_ok": "2026-11-28T22:11:00.570903+00:00"
         }
       ],
       "audit": {
@@ -533,7 +533,7 @@
         {
           "channel": "tvip_265_rds-social-tv",
           "url": "https://stream.rdstv.radio/index.m3u8",
-          "checked_at": "2026-11-28T22:06:36.293493+00:00",
+          "checked_at": "2026-11-28T22:11:08.964911+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -541,8 +541,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 1630,
-          "probe_ms": 1630,
+          "startup_ms": 2866,
+          "probe_ms": 2866,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -551,13 +551,13 @@
             "status": "reference_missing",
             "matches": 0
           },
-          "attempts": 1,
-          "success_runs": 13,
-          "rank_score": 10888.7,
+          "attempts": 2,
+          "success_runs": 14,
+          "rank_score": 10881.34,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:06:36.293493+00:00",
-          "last_ok": "2026-11-28T22:06:36.293493+00:00"
+          "playback_checked_at": "2026-11-28T22:11:08.964911+00:00",
+          "last_ok": "2026-11-28T22:11:08.964911+00:00"
         }
       ],
       "audit": {
@@ -580,7 +580,7 @@
         {
           "channel": "tvip_266_radio-zeta",
           "url": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S9346184/XEx1LqlYbNic/playlist_video.m3u8",
-          "checked_at": "2026-11-28T22:06:39.813187+00:00",
+          "checked_at": "2026-11-28T22:11:15.128018+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -588,8 +588,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 7627,
-          "probe_ms": 7627,
+          "startup_ms": 8784,
+          "probe_ms": 8784,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -599,12 +599,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 8,
-          "rank_score": 10803.73,
+          "success_runs": 9,
+          "rank_score": 10797.16,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:06:39.813187+00:00",
-          "last_ok": "2026-11-28T22:06:39.813187+00:00"
+          "playback_checked_at": "2026-11-28T22:11:15.128018+00:00",
+          "last_ok": "2026-11-28T22:11:15.128018+00:00"
         }
       ],
       "audit": {
@@ -666,7 +666,7 @@
         {
           "channel": "tvip_29_la7-cinema",
           "url": "https://d15umi5iaezxgx.cloudfront.net/HBBTV/LA7D/DASH/Live.mpd",
-          "checked_at": "2026-11-28T22:06:48.363259+00:00",
+          "checked_at": "2026-11-28T22:11:24.415886+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -674,8 +674,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 1825,
-          "probe_ms": 1825,
+          "startup_ms": 2408,
+          "probe_ms": 2408,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 720,
@@ -685,12 +685,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 11,
-          "rank_score": 7276.75,
+          "success_runs": 12,
+          "rank_score": 7275.92,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "DASH",
-          "playback_checked_at": "2026-11-28T22:06:48.363259+00:00",
-          "last_ok": "2026-11-28T22:06:48.363259+00:00"
+          "playback_checked_at": "2026-11-28T22:11:24.415886+00:00",
+          "last_ok": "2026-11-28T22:11:24.415886+00:00"
         }
       ],
       "audit": {
@@ -754,7 +754,7 @@
         {
           "channel": "tvip_31_real-time",
           "url": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/REALTIME/CMAF/index.m3u8",
-          "checked_at": "2026-11-28T22:06:52.397757+00:00",
+          "checked_at": "2026-11-28T22:11:29.390842+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -762,8 +762,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 3313,
-          "probe_ms": 3313,
+          "startup_ms": 3257,
+          "probe_ms": 3257,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -773,12 +773,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10901.87,
+          "success_runs": 20,
+          "rank_score": 10907.43,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:06:52.397757+00:00",
-          "last_ok": "2026-11-28T22:06:52.397757+00:00"
+          "playback_checked_at": "2026-11-28T22:11:29.390842+00:00",
+          "last_ok": "2026-11-28T22:11:29.390842+00:00"
         }
       ],
       "audit": {
@@ -801,7 +801,7 @@
         {
           "channel": "tvip_32_qvc",
           "url": "https://qrg.akamaized.net/hls/live/2017383/lsqvc1it/master.m3u8",
-          "checked_at": "2026-11-28T22:06:52.489903+00:00",
+          "checked_at": "2026-11-28T22:11:29.718511+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -809,8 +809,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 3063,
-          "probe_ms": 3063,
+          "startup_ms": 4946,
+          "probe_ms": 4946,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 720,
@@ -820,12 +820,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 7304.37,
+          "success_runs": 20,
+          "rank_score": 7290.54,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:06:52.489903+00:00",
-          "last_ok": "2026-11-28T22:06:52.489903+00:00"
+          "playback_checked_at": "2026-11-28T22:11:29.718511+00:00",
+          "last_ok": "2026-11-28T22:11:29.718511+00:00"
         }
       ],
       "audit": {
@@ -848,7 +848,7 @@
         {
           "channel": "tvip_33_food-network",
           "url": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/FOODNETWORK/CMAF/index.m3u8",
-          "checked_at": "2026-11-28T22:06:53.001778+00:00",
+          "checked_at": "2026-11-28T22:11:31.235202+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -856,8 +856,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 2957,
-          "probe_ms": 2957,
+          "startup_ms": 3063,
+          "probe_ms": 3063,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -867,12 +867,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10905.43,
+          "success_runs": 20,
+          "rank_score": 10909.37,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:06:53.001778+00:00",
-          "last_ok": "2026-11-28T22:06:53.001778+00:00"
+          "playback_checked_at": "2026-11-28T22:11:31.235202+00:00",
+          "last_ok": "2026-11-28T22:11:31.235202+00:00"
         }
       ],
       "audit": {
@@ -935,7 +935,7 @@
         {
           "channel": "tvip_36_rtl-102-5",
           "url": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tbbP8T1ZRPBL/playlist_video.m3u8",
-          "checked_at": "2026-11-28T22:07:01.541696+00:00",
+          "checked_at": "2026-11-28T22:11:38.664180+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -943,8 +943,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 7780,
-          "probe_ms": 7780,
+          "startup_ms": 9720,
+          "probe_ms": 9720,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -954,17 +954,17 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 8,
-          "rank_score": 10802.2,
+          "success_runs": 9,
+          "rank_score": 10787.8,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:01.541696+00:00",
-          "last_ok": "2026-11-28T22:07:01.541696+00:00"
+          "playback_checked_at": "2026-11-28T22:11:38.664180+00:00",
+          "last_ok": "2026-11-28T22:11:38.664180+00:00"
         },
         {
           "channel": "tvip_36_rtl-102-5",
           "url": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tbbP8T1ZRPBL/playlist.m3u8",
-          "checked_at": "2026-11-28T22:07:01.036879+00:00",
+          "checked_at": "2026-11-28T22:11:38.251128+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -972,8 +972,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 8773,
-          "probe_ms": 8773,
+          "startup_ms": 11082,
+          "probe_ms": 11082,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -983,12 +983,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 8,
-          "rank_score": 10792.27,
+          "success_runs": 9,
+          "rank_score": 10774.18,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:01.036879+00:00",
-          "last_ok": "2026-11-28T22:07:01.036879+00:00"
+          "playback_checked_at": "2026-11-28T22:11:38.251128+00:00",
+          "last_ok": "2026-11-28T22:11:38.251128+00:00"
         }
       ],
       "audit": {
@@ -1030,7 +1030,7 @@
         {
           "channel": "tvip_38_giallo",
           "url": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/GIALLO/CMAF/index.m3u8",
-          "checked_at": "2026-11-28T22:07:02.341063+00:00",
+          "checked_at": "2026-11-28T22:11:41.043773+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -1038,8 +1038,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 1782,
-          "probe_ms": 1782,
+          "startup_ms": 2578,
+          "probe_ms": 2578,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -1049,12 +1049,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10917.18,
+          "success_runs": 20,
+          "rank_score": 10914.22,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:02.341063+00:00",
-          "last_ok": "2026-11-28T22:07:02.341063+00:00"
+          "playback_checked_at": "2026-11-28T22:11:41.043773+00:00",
+          "last_ok": "2026-11-28T22:11:41.043773+00:00"
         }
       ],
       "audit": {
@@ -1196,7 +1196,7 @@
         {
           "channel": "tvip_47_super",
           "url": "https://495c5a85d9074f29acffeaea9e0215eb.msvdn.net/super/super_main/super_main_hbbtv/playlist.m3u8",
-          "checked_at": "2026-11-28T22:07:06.271482+00:00",
+          "checked_at": "2026-11-28T22:11:45.507268+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -1204,8 +1204,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 2793,
-          "probe_ms": 2793,
+          "startup_ms": 3756,
+          "probe_ms": 3756,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 720,
@@ -1215,12 +1215,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 8,
-          "rank_score": 7252.07,
+          "success_runs": 9,
+          "rank_score": 7247.44,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:06.271482+00:00",
-          "last_ok": "2026-11-28T22:07:06.271482+00:00"
+          "playback_checked_at": "2026-11-28T22:11:45.507268+00:00",
+          "last_ok": "2026-11-28T22:11:45.507268+00:00"
         }
       ],
       "audit": {
@@ -1245,7 +1245,7 @@
         {
           "channel": "tvip_48_rai-news-24",
           "url": "https://rainews1-dash-live.akamaized.net/dash/live/663981/rainews1/manifest.mpd",
-          "checked_at": "2026-11-28T22:07:06.792915+00:00",
+          "checked_at": "2026-11-28T22:11:46.620100+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 4,
           "identity_required": false,
@@ -1253,8 +1253,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 2026,
-          "probe_ms": 2026,
+          "startup_ms": 3642,
+          "probe_ms": 3642,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 720,
@@ -1264,12 +1264,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 8,
-          "rank_score": 7259.74,
+          "success_runs": 9,
+          "rank_score": 7248.58,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "DASH",
-          "playback_checked_at": "2026-11-28T22:07:06.792915+00:00",
-          "last_ok": "2026-11-28T22:07:06.792915+00:00"
+          "playback_checked_at": "2026-11-28T22:11:46.620100+00:00",
+          "last_ok": "2026-11-28T22:11:46.620100+00:00"
         }
       ],
       "audit": {
@@ -1354,7 +1354,7 @@
         {
           "channel": "tvip_52_dmax",
           "url": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/DMAX/CMAF/index.m3u8",
-          "checked_at": "2026-11-28T22:07:18.877662+00:00",
+          "checked_at": "2026-11-28T22:11:58.723999+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -1362,8 +1362,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 2203,
-          "probe_ms": 2203,
+          "startup_ms": 2507,
+          "probe_ms": 2507,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -1373,12 +1373,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10912.97,
+          "success_runs": 20,
+          "rank_score": 10914.93,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:18.877662+00:00",
-          "last_ok": "2026-11-28T22:07:18.877662+00:00"
+          "playback_checked_at": "2026-11-28T22:11:58.723999+00:00",
+          "last_ok": "2026-11-28T22:11:58.723999+00:00"
         }
       ],
       "audit": {
@@ -1440,7 +1440,7 @@
         {
           "channel": "tvip_56_hgtv",
           "url": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/HGTV/CMAF/index.m3u8",
-          "checked_at": "2026-11-28T22:07:22.004330+00:00",
+          "checked_at": "2026-11-28T22:12:03.219298+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -1448,8 +1448,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 2079,
-          "probe_ms": 2079,
+          "startup_ms": 3569,
+          "probe_ms": 3569,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -1459,12 +1459,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10914.21,
+          "success_runs": 20,
+          "rank_score": 10904.31,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:22.004330+00:00",
-          "last_ok": "2026-11-28T22:07:22.004330+00:00"
+          "playback_checked_at": "2026-11-28T22:12:03.219298+00:00",
+          "last_ok": "2026-11-28T22:12:03.219298+00:00"
         }
       ],
       "audit": {
@@ -1487,7 +1487,7 @@
         {
           "channel": "tvip_59_discovery-turbo",
           "url": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/TURBO/CMAF/index.m3u8",
-          "checked_at": "2026-11-28T22:07:22.425528+00:00",
+          "checked_at": "2026-11-28T22:12:03.502991+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -1495,8 +1495,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 1690,
-          "probe_ms": 1690,
+          "startup_ms": 3606,
+          "probe_ms": 3606,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -1506,12 +1506,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10918.1,
+          "success_runs": 20,
+          "rank_score": 10903.94,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:22.425528+00:00",
-          "last_ok": "2026-11-28T22:07:22.425528+00:00"
+          "playback_checked_at": "2026-11-28T22:12:03.502991+00:00",
+          "last_ok": "2026-11-28T22:12:03.502991+00:00"
         }
       ],
       "audit": {
@@ -1594,7 +1594,7 @@
         {
           "channel": "tvip_63_il-sole-24-ore-tv",
           "url": "https://ilsole24ore-radiovisual.akamaized.net/hls/live/2035302/persidera/master.m3u8",
-          "checked_at": "2026-11-28T22:07:27.516709+00:00",
+          "checked_at": "2026-11-28T22:12:07.031211+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -1602,8 +1602,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 975,
-          "probe_ms": 975,
+          "startup_ms": 982,
+          "probe_ms": 982,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -1613,12 +1613,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10925.25,
+          "success_runs": 20,
+          "rank_score": 10930.18,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:27.516709+00:00",
-          "last_ok": "2026-11-28T22:07:27.516709+00:00"
+          "playback_checked_at": "2026-11-28T22:12:07.031211+00:00",
+          "last_ok": "2026-11-28T22:12:07.031211+00:00"
         }
       ],
       "audit": {
@@ -1679,7 +1679,7 @@
         {
           "channel": "tvip_66_radio-105-tv",
           "url": "https://live02-seg.msr.cdn.mediaset.net/live/ch-ec/ec-clr.isml/index.m3u8",
-          "checked_at": "2026-11-28T22:07:28.489854+00:00",
+          "checked_at": "2026-11-28T22:12:10.307766+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -1687,8 +1687,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 9070,
-          "probe_ms": 9070,
+          "startup_ms": 11185,
+          "probe_ms": 11185,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -1698,12 +1698,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 11,
-          "rank_score": 10804.3,
+          "success_runs": 12,
+          "rank_score": 10788.15,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:28.489854+00:00",
-          "last_ok": "2026-11-28T22:07:28.489854+00:00"
+          "playback_checked_at": "2026-11-28T22:12:10.307766+00:00",
+          "last_ok": "2026-11-28T22:12:10.307766+00:00"
         }
       ],
       "audit": {
@@ -1728,7 +1728,7 @@
         {
           "channel": "tvip_67_r101-tv",
           "url": "https://live02-seg.msr.cdn.mediaset.net/live/ch-er/er-clr.isml/index.m3u8",
-          "checked_at": "2026-11-28T22:07:30.229179+00:00",
+          "checked_at": "2026-11-28T22:12:11.347964+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -1736,8 +1736,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 8127,
-          "probe_ms": 8127,
+          "startup_ms": 11464,
+          "probe_ms": 11464,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -1747,12 +1747,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 12,
-          "rank_score": 10818.73,
+          "success_runs": 13,
+          "rank_score": 10790.36,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:30.229179+00:00",
-          "last_ok": "2026-11-28T22:07:30.229179+00:00"
+          "playback_checked_at": "2026-11-28T22:12:11.347964+00:00",
+          "last_ok": "2026-11-28T22:12:11.347964+00:00"
         }
       ],
       "audit": {
@@ -1777,7 +1777,7 @@
         {
           "channel": "tvip_69_deejay-tv-hd",
           "url": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S85984808/sMO0tz9Sr2Rk/playlist.m3u8",
-          "checked_at": "2026-11-28T22:07:33.379104+00:00",
+          "checked_at": "2026-11-28T22:12:15.436298+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -1785,8 +1785,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 7526,
-          "probe_ms": 7526,
+          "startup_ms": 10056,
+          "probe_ms": 10056,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -1796,12 +1796,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 8,
-          "rank_score": 10804.74,
+          "success_runs": 9,
+          "rank_score": 10784.44,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:33.379104+00:00",
-          "last_ok": "2026-11-28T22:07:33.379104+00:00"
+          "playback_checked_at": "2026-11-28T22:12:15.436298+00:00",
+          "last_ok": "2026-11-28T22:12:15.436298+00:00"
         }
       ],
       "audit": {
@@ -1844,7 +1844,7 @@
         {
           "channel": "tvip_70_radioitaliatv",
           "url": "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioitaliaTV/stream03/streamPlaylist.m3u8",
-          "checked_at": "2026-11-28T22:07:44.679673+00:00",
+          "checked_at": "2026-11-28T22:12:33.383760+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -1852,8 +1852,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 282,
-          "probe_ms": 282,
+          "startup_ms": 1027,
+          "probe_ms": 1027,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 576,
@@ -1863,17 +1863,17 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 5892.18,
+          "success_runs": 20,
+          "rank_score": 5889.73,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:44.679673+00:00",
-          "last_ok": "2026-11-28T22:07:44.679673+00:00"
+          "playback_checked_at": "2026-11-28T22:12:33.383760+00:00",
+          "last_ok": "2026-11-28T22:12:33.383760+00:00"
         },
         {
           "channel": "tvip_70_radioitaliatv",
           "url": "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioitaliaTV/master.m3u8",
-          "checked_at": "2026-11-28T22:07:35.846873+00:00",
+          "checked_at": "2026-11-28T22:12:18.149703+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -1881,8 +1881,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 3546,
-          "probe_ms": 3546,
+          "startup_ms": 9882,
+          "probe_ms": 9882,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 576,
@@ -1892,12 +1892,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 5859.54,
+          "success_runs": 20,
+          "rank_score": 5801.18,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:35.846873+00:00",
-          "last_ok": "2026-11-28T22:07:35.846873+00:00"
+          "playback_checked_at": "2026-11-28T22:12:18.149703+00:00",
+          "last_ok": "2026-11-28T22:12:18.149703+00:00"
         }
       ],
       "audit": {
@@ -1920,7 +1920,7 @@
         {
           "channel": "tvip_713_radio-capital-tv",
           "url": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S35394734/Z6U2wGoDYANk/playlist.m3u8",
-          "checked_at": "2026-11-28T22:07:44.944225+00:00",
+          "checked_at": "2026-11-28T22:12:34.619920+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -1928,8 +1928,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 7510,
-          "probe_ms": 7510,
+          "startup_ms": 9230,
+          "probe_ms": 9230,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 720,
@@ -1939,12 +1939,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 8,
-          "rank_score": 7204.9,
+          "success_runs": 9,
+          "rank_score": 7192.7,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:44.944225+00:00",
-          "last_ok": "2026-11-28T22:07:44.944225+00:00"
+          "playback_checked_at": "2026-11-28T22:12:34.619920+00:00",
+          "last_ok": "2026-11-28T22:12:34.619920+00:00"
         }
       ],
       "audit": {
@@ -1967,7 +1967,7 @@
         {
           "channel": "tvip_715_m2o-tv",
           "url": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S62628868/uhdWBlkC1AoO/playlist.m3u8",
-          "checked_at": "2026-11-28T22:07:46.239250+00:00",
+          "checked_at": "2026-11-28T22:12:35.567952+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -1975,8 +1975,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 7295,
-          "probe_ms": 7295,
+          "startup_ms": 10030,
+          "probe_ms": 10030,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -1986,12 +1986,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 8,
-          "rank_score": 10807.05,
+          "success_runs": 9,
+          "rank_score": 10784.7,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:46.239250+00:00",
-          "last_ok": "2026-11-28T22:07:46.239250+00:00"
+          "playback_checked_at": "2026-11-28T22:12:35.567952+00:00",
+          "last_ok": "2026-11-28T22:12:35.567952+00:00"
         }
       ],
       "audit": {
@@ -2014,7 +2014,7 @@
         {
           "channel": "tvip_772_radio-montecarlo-tv",
           "url": "https://live02-seg.msr.cdn.mediaset.net/live/ch-bb/bb-clr.isml/index.m3u8",
-          "checked_at": "2026-11-28T22:07:46.583252+00:00",
+          "checked_at": "2026-11-28T22:12:36.632936+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2022,8 +2022,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 8549,
-          "probe_ms": 8549,
+          "startup_ms": 11196,
+          "probe_ms": 11196,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -2033,12 +2033,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 11,
-          "rank_score": 10809.51,
+          "success_runs": 12,
+          "rank_score": 10788.04,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:07:46.583252+00:00",
-          "last_ok": "2026-11-28T22:07:46.583252+00:00"
+          "playback_checked_at": "2026-11-28T22:12:36.632936+00:00",
+          "last_ok": "2026-11-28T22:12:36.632936+00:00"
         }
       ],
       "audit": {
@@ -2064,7 +2064,7 @@
         {
           "channel": "tvip_7_la7-hd",
           "url": "https://d15umi5iaezxgx.cloudfront.net/HBBTV/LA7/DASH/Live.mpd",
-          "checked_at": "2026-11-28T22:08:07.033693+00:00",
+          "checked_at": "2026-11-28T22:12:58.495395+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2072,8 +2072,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 1932,
-          "probe_ms": 1932,
+          "startup_ms": 2365,
+          "probe_ms": 2365,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 720,
@@ -2082,13 +2082,13 @@
             "status": "reference_missing",
             "matches": 0
           },
-          "attempts": 2,
-          "success_runs": 11,
-          "rank_score": 7275.68,
+          "attempts": 1,
+          "success_runs": 12,
+          "rank_score": 7276.35,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "DASH",
-          "playback_checked_at": "2026-11-28T22:08:07.033693+00:00",
-          "last_ok": "2026-11-28T22:08:07.033693+00:00"
+          "playback_checked_at": "2026-11-28T22:12:58.495395+00:00",
+          "last_ok": "2026-11-28T22:12:58.495395+00:00"
         }
       ],
       "audit": {
@@ -2149,7 +2149,7 @@
         {
           "channel": "tvip_9_nove",
           "url": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/NOVE/CMAF/index.m3u8",
-          "checked_at": "2026-11-28T22:08:08.352412+00:00",
+          "checked_at": "2026-11-28T22:13:01.353955+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2157,8 +2157,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 1676,
-          "probe_ms": 1676,
+          "startup_ms": 2715,
+          "probe_ms": 2715,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -2168,12 +2168,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10918.24,
+          "success_runs": 20,
+          "rank_score": 10912.85,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:08.352412+00:00",
-          "last_ok": "2026-11-28T22:08:08.352412+00:00"
+          "playback_checked_at": "2026-11-28T22:13:01.353955+00:00",
+          "last_ok": "2026-11-28T22:13:01.353955+00:00"
         }
       ],
       "audit": {
@@ -2220,12 +2220,16 @@
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
           "playback_checked_at": "2026-11-28T22:08:28.566309+00:00",
-          "last_ok": "2026-11-28T22:08:28.566309+00:00"
+          "last_ok": "2026-11-28T22:08:28.566309+00:00",
+          "retained": true,
+          "retained_reason": "ffprobe_timeout"
         }
       ],
       "audit": {
         "tested": 1,
-        "failed": {},
+        "failed": {
+          "ffprobe_timeout": 1
+        },
         "availability": "verified",
         "preliminary_av_count": 0,
         "preliminary_candidate_count": 3,
@@ -2262,7 +2266,7 @@
         {
           "channel": "tvip_puglia_tele_dehon",
           "url": "https://64b16f23efbee.streamlock.net/teledehonapp/ngrp:teledehonapp_all/playlist.m3u8",
-          "checked_at": "2026-11-28T22:08:18.523977+00:00",
+          "checked_at": "2026-11-28T22:13:11.807577+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2270,8 +2274,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 2525,
-          "probe_ms": 2525,
+          "startup_ms": 3443,
+          "probe_ms": 3443,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -2281,12 +2285,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 4,
-          "rank_score": 10834.75,
+          "success_runs": 5,
+          "rank_score": 10830.57,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:18.523977+00:00",
-          "last_ok": "2026-11-28T22:08:18.523977+00:00"
+          "playback_checked_at": "2026-11-28T22:13:11.807577+00:00",
+          "last_ok": "2026-11-28T22:13:11.807577+00:00"
         }
       ],
       "audit": {
@@ -2331,7 +2335,7 @@
         {
           "channel": "tvip_puglia_telerama",
           "url": "https://58d921499d3d3.streamlock.net/TeleRama/livestream/playlist.m3u8",
-          "checked_at": "2026-11-28T22:08:27.581118+00:00",
+          "checked_at": "2026-11-28T22:13:14.771320+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2339,8 +2343,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 2271,
-          "probe_ms": 2271,
+          "startup_ms": 2941,
+          "probe_ms": 2941,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 576,
@@ -2350,12 +2354,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 5872.29,
+          "success_runs": 20,
+          "rank_score": 5870.59,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:27.581118+00:00",
-          "last_ok": "2026-11-28T22:08:27.581118+00:00"
+          "playback_checked_at": "2026-11-28T22:13:14.771320+00:00",
+          "last_ok": "2026-11-28T22:13:14.771320+00:00"
         }
       ],
       "audit": {
@@ -2397,7 +2401,7 @@
         {
           "channel": "tvip_puglia_telesveva",
           "url": "https://live2.telesveva.com/hls/svevahd.m3u8",
-          "checked_at": "2026-11-28T22:08:29.283163+00:00",
+          "checked_at": "2026-11-28T22:13:18.069758+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2405,8 +2409,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 1943,
-          "probe_ms": 1943,
+          "startup_ms": 2184,
+          "probe_ms": 2184,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -2416,12 +2420,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10915.57,
+          "success_runs": 20,
+          "rank_score": 10918.16,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:29.283163+00:00",
-          "last_ok": "2026-11-28T22:08:29.283163+00:00"
+          "playback_checked_at": "2026-11-28T22:13:18.069758+00:00",
+          "last_ok": "2026-11-28T22:13:18.069758+00:00"
         }
       ],
       "audit": {
@@ -2444,7 +2448,7 @@
         {
           "channel": "tvip_sat_aci_sport_tv",
           "url": "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8",
-          "checked_at": "2026-11-28T22:08:29.785831+00:00",
+          "checked_at": "2026-11-28T22:13:19.892259+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2452,8 +2456,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 2744,
-          "probe_ms": 2744,
+          "startup_ms": 3348,
+          "probe_ms": 3348,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 720,
@@ -2463,12 +2467,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 7307.56,
+          "success_runs": 20,
+          "rank_score": 7306.52,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:29.785831+00:00",
-          "last_ok": "2026-11-28T22:08:29.785831+00:00"
+          "playback_checked_at": "2026-11-28T22:13:19.892259+00:00",
+          "last_ok": "2026-11-28T22:13:19.892259+00:00"
         }
       ],
       "audit": {
@@ -2491,7 +2495,7 @@
         {
           "channel": "tvip_sat_al_arabiya",
           "url": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
-          "checked_at": "2026-11-28T22:08:32.350216+00:00",
+          "checked_at": "2026-11-28T22:13:23.970004+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2499,8 +2503,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 1257,
-          "probe_ms": 1257,
+          "startup_ms": 1947,
+          "probe_ms": 1947,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -2510,12 +2514,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10922.43,
+          "success_runs": 20,
+          "rank_score": 10920.53,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:32.350216+00:00",
-          "last_ok": "2026-11-28T22:08:32.350216+00:00"
+          "playback_checked_at": "2026-11-28T22:13:23.970004+00:00",
+          "last_ok": "2026-11-28T22:13:23.970004+00:00"
         }
       ],
       "audit": {
@@ -2538,7 +2542,7 @@
         {
           "channel": "tvip_sat_al_jazeera_arabic",
           "url": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
-          "checked_at": "2026-11-28T22:08:34.838600+00:00",
+          "checked_at": "2026-11-28T22:13:24.544339+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2546,8 +2550,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 2309,
-          "probe_ms": 2309,
+          "startup_ms": 3215,
+          "probe_ms": 3215,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -2557,12 +2561,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10911.91,
+          "success_runs": 20,
+          "rank_score": 10907.85,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:34.838600+00:00",
-          "last_ok": "2026-11-28T22:08:34.838600+00:00"
+          "playback_checked_at": "2026-11-28T22:13:24.544339+00:00",
+          "last_ok": "2026-11-28T22:13:24.544339+00:00"
         }
       ],
       "audit": {
@@ -2585,7 +2589,7 @@
         {
           "channel": "tvip_sat_al_jazeera_english",
           "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
-          "checked_at": "2026-11-28T22:08:41.991814+00:00",
+          "checked_at": "2026-11-28T22:13:36.232865+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2593,8 +2597,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 1656,
-          "probe_ms": 1656,
+          "startup_ms": 7094,
+          "probe_ms": 7094,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -2604,12 +2608,12 @@
             "matches": 0
           },
           "attempts": 2,
-          "success_runs": 11,
-          "rank_score": 10878.44,
+          "success_runs": 12,
+          "rank_score": 10829.06,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:41.991814+00:00",
-          "last_ok": "2026-11-28T22:08:41.991814+00:00"
+          "playback_checked_at": "2026-11-28T22:13:36.232865+00:00",
+          "last_ok": "2026-11-28T22:13:36.232865+00:00"
         }
       ],
       "audit": {
@@ -2632,7 +2636,7 @@
         {
           "channel": "tvip_sat_bejoy_kids",
           "url": "https://stream.paroledivita.org/bejoy.m3u8",
-          "checked_at": "2026-11-28T22:08:39.798157+00:00",
+          "checked_at": "2026-11-28T22:13:31.427050+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2640,8 +2644,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 6455,
-          "probe_ms": 6455,
+          "startup_ms": 7334,
+          "probe_ms": 7334,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -2651,12 +2655,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10870.45,
+          "success_runs": 20,
+          "rank_score": 10866.66,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:39.798157+00:00",
-          "last_ok": "2026-11-28T22:08:39.798157+00:00"
+          "playback_checked_at": "2026-11-28T22:13:31.427050+00:00",
+          "last_ok": "2026-11-28T22:13:31.427050+00:00"
         }
       ],
       "audit": {
@@ -2679,7 +2683,7 @@
         {
           "channel": "tvip_sat_bloomberg_television",
           "url": "https://bloomberg.com/media-manifest/streams/eu.m3u8",
-          "checked_at": "2026-11-28T22:08:40.896065+00:00",
+          "checked_at": "2026-11-28T22:13:34.300662+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2687,8 +2691,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 1378,
-          "probe_ms": 1378,
+          "startup_ms": 3041,
+          "probe_ms": 3041,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 720,
@@ -2698,12 +2702,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 8,
-          "rank_score": 7266.22,
+          "success_runs": 9,
+          "rank_score": 7254.59,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:40.896065+00:00",
-          "last_ok": "2026-11-28T22:08:40.896065+00:00"
+          "playback_checked_at": "2026-11-28T22:13:34.300662+00:00",
+          "last_ok": "2026-11-28T22:13:34.300662+00:00"
         }
       ],
       "audit": {
@@ -2726,7 +2730,7 @@
         {
           "channel": "tvip_sat_camera_dei_deputati",
           "url": "https://video-ar.radioradicale.it/diretta/camera2/playlist.m3u8",
-          "checked_at": "2026-11-28T22:08:43.874671+00:00",
+          "checked_at": "2026-11-28T22:13:35.460668+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2734,8 +2738,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 3776,
-          "probe_ms": 3776,
+          "startup_ms": 4270,
+          "probe_ms": 4270,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 360,
@@ -2745,12 +2749,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 3697.24,
+          "success_runs": 20,
+          "rank_score": 3697.3,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:43.874671+00:00",
-          "last_ok": "2026-11-28T22:08:43.874671+00:00"
+          "playback_checked_at": "2026-11-28T22:13:35.460668+00:00",
+          "last_ok": "2026-11-28T22:13:35.460668+00:00"
         }
       ],
       "audit": {
@@ -2773,7 +2777,7 @@
         {
           "channel": "tvip_sat_dw_english",
           "url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8",
-          "checked_at": "2026-11-28T22:08:45.926922+00:00",
+          "checked_at": "2026-11-28T22:13:38.720653+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2781,8 +2785,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 6303,
-          "probe_ms": 6303,
+          "startup_ms": 7920,
+          "probe_ms": 7920,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -2792,12 +2796,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 8,
-          "rank_score": 10816.97,
+          "success_runs": 9,
+          "rank_score": 10805.8,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:45.926922+00:00",
-          "last_ok": "2026-11-28T22:08:45.926922+00:00"
+          "playback_checked_at": "2026-11-28T22:13:38.720653+00:00",
+          "last_ok": "2026-11-28T22:13:38.720653+00:00"
         }
       ],
       "audit": {
@@ -2820,7 +2824,7 @@
         {
           "channel": "tvip_sat_euronews_english",
           "url": "https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8",
-          "checked_at": "2026-11-28T22:08:46.876788+00:00",
+          "checked_at": "2026-11-28T22:13:39.773919+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2828,8 +2832,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 6619,
-          "probe_ms": 6619,
+          "startup_ms": 9034,
+          "probe_ms": 9034,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 720,
@@ -2839,12 +2843,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 7268.81,
+          "success_runs": 20,
+          "rank_score": 7249.66,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:46.876788+00:00",
-          "last_ok": "2026-11-28T22:08:46.876788+00:00"
+          "playback_checked_at": "2026-11-28T22:13:39.773919+00:00",
+          "last_ok": "2026-11-28T22:13:39.773919+00:00"
         }
       ],
       "audit": {
@@ -2867,7 +2871,7 @@
         {
           "channel": "tvip_sat_euronews_italiano",
           "url": "https://cdn-euronews.akamaized.net/live/eds/euronews-it/25085/index.m3u8",
-          "checked_at": "2026-11-28T22:08:53.832709+00:00",
+          "checked_at": "2026-11-28T22:13:48.149562+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2875,23 +2879,23 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 2358,
-          "probe_ms": 2358,
+          "startup_ms": 8875,
+          "probe_ms": 8875,
           "video_codec": "h264",
           "audio_codec": "aac",
-          "playback_height": 720,
+          "playback_height": 360,
           "reason": "audio_video_packets",
           "watermark": {
             "status": "reference_missing",
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 11,
-          "rank_score": 7271.42,
+          "success_runs": 12,
+          "rank_score": 3611.25,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:53.832709+00:00",
-          "last_ok": "2026-11-28T22:08:53.832709+00:00"
+          "playback_checked_at": "2026-11-28T22:13:48.149562+00:00",
+          "last_ok": "2026-11-28T22:13:48.149562+00:00"
         }
       ],
       "audit": {
@@ -2914,7 +2918,7 @@
         {
           "channel": "tvip_sat_france_24_english",
           "url": "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8",
-          "checked_at": "2026-11-28T22:08:54.704903+00:00",
+          "checked_at": "2026-11-28T22:13:49.699392+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2922,8 +2926,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 289,
-          "probe_ms": 289,
+          "startup_ms": 576,
+          "probe_ms": 576,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -2933,12 +2937,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10932.11,
+          "success_runs": 20,
+          "rank_score": 10934.24,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:54.704903+00:00",
-          "last_ok": "2026-11-28T22:08:54.704903+00:00"
+          "playback_checked_at": "2026-11-28T22:13:49.699392+00:00",
+          "last_ok": "2026-11-28T22:13:49.699392+00:00"
         }
       ],
       "audit": {
@@ -2961,7 +2965,7 @@
         {
           "channel": "tvip_sat_france_24_francais",
           "url": "https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_5000.m3u8",
-          "checked_at": "2026-11-28T22:08:55.541742+00:00",
+          "checked_at": "2026-11-28T22:13:52.238426+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -2969,8 +2973,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 441,
-          "probe_ms": 441,
+          "startup_ms": 997,
+          "probe_ms": 997,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -2980,12 +2984,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10930.59,
+          "success_runs": 20,
+          "rank_score": 10930.03,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:55.541742+00:00",
-          "last_ok": "2026-11-28T22:08:55.541742+00:00"
+          "playback_checked_at": "2026-11-28T22:13:52.238426+00:00",
+          "last_ok": "2026-11-28T22:13:52.238426+00:00"
         }
       ],
       "audit": {
@@ -3008,7 +3012,7 @@
         {
           "channel": "tvip_sat_nhk_world_japan",
           "url": "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8",
-          "checked_at": "2026-11-28T22:08:57.780415+00:00",
+          "checked_at": "2026-11-28T22:13:52.276595+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -3016,8 +3020,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 3142,
-          "probe_ms": 3142,
+          "startup_ms": 2588,
+          "probe_ms": 2588,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -3027,12 +3031,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10903.58,
+          "success_runs": 20,
+          "rank_score": 10914.12,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:57.780415+00:00",
-          "last_ok": "2026-11-28T22:08:57.780415+00:00"
+          "playback_checked_at": "2026-11-28T22:13:52.276595+00:00",
+          "last_ok": "2026-11-28T22:13:52.276595+00:00"
         }
       ],
       "audit": {
@@ -3055,7 +3059,7 @@
         {
           "channel": "tvip_sat_parole_di_vita",
           "url": "https://stream.paroledivita.org/paroledivita.m3u8",
-          "checked_at": "2026-11-28T22:08:58.362399+00:00",
+          "checked_at": "2026-11-28T22:13:54.398884+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -3063,8 +3067,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 7792,
-          "probe_ms": 7792,
+          "startup_ms": 8049,
+          "probe_ms": 8049,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -3074,12 +3078,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 12,
-          "rank_score": 10822.08,
+          "success_runs": 13,
+          "rank_score": 10824.51,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:58.362399+00:00",
-          "last_ok": "2026-11-28T22:08:58.362399+00:00"
+          "playback_checked_at": "2026-11-28T22:13:54.398884+00:00",
+          "last_ok": "2026-11-28T22:13:54.398884+00:00"
         }
       ],
       "audit": {
@@ -3102,7 +3106,7 @@
         {
           "channel": "tvip_sat_rtl_102_5_caliente",
           "url": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S8448465/zTYa1Z5Op9ue/playlist_video.m3u8",
-          "checked_at": "2026-11-28T22:08:59.163630+00:00",
+          "checked_at": "2026-11-28T22:13:55.169398+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -3110,8 +3114,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 8772,
-          "probe_ms": 8772,
+          "startup_ms": 9471,
+          "probe_ms": 9471,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -3121,12 +3125,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 8,
-          "rank_score": 10792.28,
+          "success_runs": 9,
+          "rank_score": 10790.29,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:59.163630+00:00",
-          "last_ok": "2026-11-28T22:08:59.163630+00:00"
+          "playback_checked_at": "2026-11-28T22:13:55.169398+00:00",
+          "last_ok": "2026-11-28T22:13:55.169398+00:00"
         }
       ],
       "audit": {
@@ -3169,7 +3173,7 @@
         {
           "channel": "tvip_sat_sky_news_arabia",
           "url": "https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8",
-          "checked_at": "2026-11-28T22:08:59.873809+00:00",
+          "checked_at": "2026-11-28T22:13:58.807530+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -3177,8 +3181,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 1410,
-          "probe_ms": 1410,
+          "startup_ms": 2640,
+          "probe_ms": 2640,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -3188,12 +3192,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 10920.9,
+          "success_runs": 20,
+          "rank_score": 10913.6,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:08:59.873809+00:00",
-          "last_ok": "2026-11-28T22:08:59.873809+00:00"
+          "playback_checked_at": "2026-11-28T22:13:58.807530+00:00",
+          "last_ok": "2026-11-28T22:13:58.807530+00:00"
         }
       ],
       "audit": {
@@ -3216,7 +3220,7 @@
         {
           "channel": "tvip_sat_uninettuno_university_tv",
           "url": "https://stream6-rai-it.akamaized.net/live/uninettuno/playlist.m3u8",
-          "checked_at": "2026-11-28T22:09:01.555902+00:00",
+          "checked_at": "2026-11-28T22:14:00.178449+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -3224,8 +3228,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 886,
-          "probe_ms": 886,
+          "startup_ms": 956,
+          "probe_ms": 956,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 720,
@@ -3235,12 +3239,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 19,
-          "rank_score": 7326.14,
+          "success_runs": 20,
+          "rank_score": 7330.44,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:09:01.555902+00:00",
-          "last_ok": "2026-11-28T22:09:01.555902+00:00"
+          "playback_checked_at": "2026-11-28T22:14:00.178449+00:00",
+          "last_ok": "2026-11-28T22:14:00.178449+00:00"
         }
       ],
       "audit": {
@@ -3339,7 +3343,7 @@
         {
           "channel": "tvip_sat_senato_tv",
           "url": "https://senato-live.morescreens.com/SENATO_1_001/playlist.m3u8",
-          "checked_at": "2026-11-28T22:09:07.065583+00:00",
+          "checked_at": "2026-11-28T22:14:06.895904+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -3347,8 +3351,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 6958,
-          "probe_ms": 6958,
+          "startup_ms": 8969,
+          "probe_ms": 8969,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -3358,12 +3362,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 3,
-          "rank_score": 10785.42,
+          "success_runs": 4,
+          "rank_score": 10770.31,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:09:07.065583+00:00",
-          "last_ok": "2026-11-28T22:09:07.065583+00:00"
+          "playback_checked_at": "2026-11-28T22:14:06.895904+00:00",
+          "last_ok": "2026-11-28T22:14:06.895904+00:00"
         }
       ],
       "audit": {
@@ -3386,7 +3390,7 @@
         {
           "channel": "tvip_sat_cgtn",
           "url": "https://english-livebkali.cgtn.com/live/encgtn.m3u8",
-          "checked_at": "2026-11-28T22:09:07.683164+00:00",
+          "checked_at": "2026-11-28T22:14:06.905879+00:00",
           "content_status": "no_high_confidence_flag",
           "sampled_frames": 5,
           "identity_required": false,
@@ -3394,8 +3398,8 @@
           "playback_ready": true,
           "has_video": true,
           "has_audio": true,
-          "startup_ms": 702,
-          "probe_ms": 702,
+          "startup_ms": 2430,
+          "probe_ms": 2430,
           "video_codec": "h264",
           "audio_codec": "aac",
           "playback_height": 1080,
@@ -3405,12 +3409,12 @@
             "matches": 0
           },
           "attempts": 1,
-          "success_runs": 3,
-          "rank_score": 10847.98,
+          "success_runs": 4,
+          "rank_score": 10835.7,
           "source": "Percorso emittente/CDN già revisionato",
           "kind": "HLS",
-          "playback_checked_at": "2026-11-28T22:09:07.683164+00:00",
-          "last_ok": "2026-11-28T22:09:07.683164+00:00"
+          "playback_checked_at": "2026-11-28T22:14:06.905879+00:00",
+          "last_ok": "2026-11-28T22:14:06.905879+00:00"
         }
       ],
       "audit": {
@@ -6162,8 +6166,8 @@
     "reviewed_channels": 97,
     "tested": 161,
     "visible": 53,
-    "passed": 55,
-    "retained_recent": 0,
+    "passed": 54,
+    "retained_recent": 1,
     "excluded": {
       "http_403": 49,
       "ffprobe_error": 3,
@@ -6171,7 +6175,7 @@
       "no_packets": 3,
       "manifest_unavailable": 38,
       "channel_identity_unconfirmed": 4,
-      "ffprobe_timeout": 3,
+      "ffprobe_timeout": 4,
       "http_404": 2,
       "http_503": 1
     },
