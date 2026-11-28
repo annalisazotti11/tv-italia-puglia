@@ -32,10 +32,11 @@ jobs:
       TV_COMPLETE_ACCESS_TOKEN: ${{ secrets.TV_COMPLETE_ACCESS_TOKEN }}
       TV_COMPLETE_PLAYLIST_SOURCES: ${{ secrets.TV_COMPLETE_PLAYLIST_SOURCES }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: '22'
+          node-version: '24'
+          package-manager-cache: false
       - name: Check syntax and channel identity (no stream tests)
         run: |
           node --check complete/worker.mjs
@@ -69,21 +70,39 @@ jobs:
       - name: Verify published manifest version (no playback requests)
         run: |
           python3 - <<'PY'
-          import json, os, pathlib, re, time, urllib.request
+          import json, os, pathlib, re, time, urllib.request, urllib.error
           expected = re.search(r'version:"([^"]+)"', pathlib.Path("complete/worker.mjs").read_text()).group(1)
-          url = "https://tv-italia-complete.annalisazotti11.workers.dev/" + os.environ["TV_COMPLETE_ACCESS_TOKEN"] + "/manifest.json"
-          for attempt in range(6):
+          # Verify with exactly the credential sent to Wrangler, not raw secret text.
+          secret_file = pathlib.Path(os.environ["RUNNER_TEMP"]) / "tv-complete-secrets.json"
+          token = json.loads(secret_file.read_text())["ACCESS_TOKEN"]
+          if not re.fullmatch(r"[A-Za-z0-9_-]{32,128}", token):
+              raise SystemExit("Invalid verification credential")
+          url = "https://tv-italia-complete.annalisazotti11.workers.dev/" + token + "/manifest.json"
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+          for attempt in range(12):
               try:
-                  with urllib.request.urlopen(url, timeout=15) as response:
-                      manifest = json.load(response)
-                  if manifest.get("version") == expected and manifest.get("id") == "it.personal.tvitaliacomplete":
+                  request = urllib.request.Request(
+                      url + "?verify=" + str(time.time_ns()),
+                      headers={"Cache-Control": "no-cache", "Accept": "application/json",
+                               "User-Agent": "TVItaliaComplete-deploy-check/1.0"})
+                  with opener.open(request, timeout=15) as response:
+                      status = response.status
+                      manifest = json.loads(response.read(65536))
+                  if isinstance(manifest, dict) and manifest.get("version") == expected and manifest.get("id") == "it.personal.tvitaliacomplete":
                       print("Manifest verified: " + expected)
                       break
-              except Exception:
-                  pass
-              if attempt < 5: time.sleep(5)
+                  # Never print a response body, request URL, credentials or exception text.
+                  print(f"Attempt {attempt+1}: HTTP {status}; unexpected manifest identity/version")
+              except urllib.error.HTTPError as exc:
+                  print(f"Attempt {attempt+1}: HTTP {exc.code}")
+              except Exception as exc:
+                  print(f"Attempt {attempt+1}: {type(exc).__name__}")
+              if attempt < 11: time.sleep(10)
           else:
-              raise SystemExit("Published manifest could not be verified; check deployment.")
+              raise SystemExit("Published manifest could not be verified; see sanitized diagnostics above.")
           PY
       - name: Remove temporary secrets
         if: always()
