@@ -33,3 +33,7 @@ Avvia manualmente il workflow **TV Italia Complete - deploy separato** dalla sch
 ## Versione 1.6.1
 
 TGR Puglia, Rai 1–Canale 5, locali pugliesi e poi restanti canali per ascolto medio mensile Auditel; dati mancanti in fondo, non esclusi. Il numero LCN resta distinto dalla posizione del catalogo. Aggregazione con alias e metadati, indice URL per gruppo e cache breve. Loghi originali PNG centrati, senza alterare le proporzioni. Lo status privato riporta conteggi effettivi, errori, nomi unificati, conflitti e loghi mancanti. Le nuove raccolte della ricerca cumulativa sono candidate da verificare prima dell'importazione. La disponibilità del file M3U non certifica i diritti, il funzionamento del flusso o l'attualità. Il nuovo storico distingue cambiamenti osservati nel contenuto da date di modifica dichiarate. Nessun nuovo filtro dei canali, nessun test video. Il deployment effettivo va confermato in Actions.
+
+## Versione 1.6.9 — catalogo personale
+
+Tredici emittenti barrate nello screenshot rimosse; mantenuti TGR Puglia, Telenorba, Radionorba TV, Teledue, TG Norba 24, Antenna Sud e Telebari. Catalogo limitato a emittenti nazionali principali e canali Sky/pay distinti, esclusi FAST, emittenti estere e canali locali non selezionati. Gli alias tecnici confluiscono nello stesso ID, senza unire programmazioni editoriali differenti. Le playlist autorizzate configurate restano intatte. Nessuna nuova fonte Sky a pagamento importata automaticamente; l'abbonamento non implica la disponibilità di una playlist M3U autorizzata. Deploy da verificare in Actions.

@@ -20,7 +20,7 @@ const remaining=ordered.groups.filter(g=>g.orderBlock===4);
 for(let i=1;i<remaining.length;i++)assert.ok((remaining[i-1].audience??-1)>=(remaining[i].audience??-1),"Audience order");
 assert.notEqual(canonicalKey("Sky Uno",{}),canonicalKey("Sky Uno +",{}));
 assert.equal(ordered.groups.filter(g=>g.key==="raimovie").length,1);
-assert.ok(remaining.some(g=>g.name==="Unknown Station"),"Unknown audience is not excluded");
+assert.ok(!ordered.groups.some(g=>g.name==="Unknown Station"),"Unselected station must be excluded");
 console.log("Fixed opening, audience ordering and unknown audience checks passed.");
 
 const many=rankedCombine({geo:{},lists:{a:Array.from({length:5000},(_,i)=>e(i%2?"Rai Movie G":"Rai Movie HD",i%250))}});
@@ -37,7 +37,7 @@ e("Local Puglia Test Station",204,{info:'#EXTINF:-1 tvg-chno="6" group-title="Pu
 assert.equal(regional.groups.find(g=>g.key==="italia1").regional,false);
 assert.equal(regional.groups.find(g=>g.key==="telenorba").regional,true);
 assert.equal(regional.groups.find(g=>g.key==="italia1").number,6);
-assert.notEqual(regional.groups.find(g=>g.key==="localpugliateststation").number,6);
+assert.ok(!regional.groups.some(g=>g.key==="localpugliateststation"));
 const equalQuality=[e("Rai Movie HD",301,{source:"B"}),e("Rai Movie HD",302,{source:"A"})];
 const best=list=>rankedCombine({geo:{},lists:{a:list}}).groups.find(g=>g.key==="raimovie").entries[0].source;
 assert.equal(best(equalQuality),"A");
@@ -88,15 +88,21 @@ const fastAliases=[["Affare Fatto – Pluto TV","Affare Fatto"],["Affare Fatto (
 for(const [a,b] of fastAliases)assert.equal(canonicalKey(a,{}),canonicalKey(b,{}),a);
 for(const [a,b] of [["Andromeda English","Andromeda"],["Affare Fatto +1","Affare Fatto"],["Pluto TV Cinema","Pluto TV Serie"],["Antenna Sud Extra","Antenna Sud"]])assert.notEqual(canonicalKey(a,{}),canonicalKey(b,{}),a);
 const fast=rankedCombine({geo:{},lists:{a:fastAliases.flatMap(([a,b],i)=>[e(a,i+5100),e(b,i+5200)])}});
-assert.equal(fast.groups.filter(g=>g.key==="affarefatto").length,1);
-assert.equal(fast.groups.filter(g=>g.key==="andromeda").length,1);
-assert.equal(fast.groups.find(g=>g.key==="andromeda").name,"Andromeda");
+assert.ok(!fast.groups.some(g=>["affarefatto","andromeda"].includes(g.key)),"FAST-only stations are not in the selected lineup");
 const logoShared=rankedCombine({geo:{},lists:{a:[e("Test Alpha",5300,{logo:"https://example.invalid/logo.png"}),e("Test Beta",5301,{logo:"https://example.invalid/logo.png"})]}});
-assert.ok(logoShared.sharedLogoGroups.some(v=>v.includes("Test Alpha")&&v.includes("Test Beta")));
-assert.ok(logoShared.groups.some(g=>g.key==="testalpha")&&logoShared.groups.some(g=>g.key==="testbeta"));
+assert.ok(!logoShared.groups.some(g=>g.key==="testalpha"||g.key==="testbeta"));
 console.log("FAST platform variants, distinct programming and shared-logo diagnostics passed.");
 
 assert.equal(screenshot.priorityDiagnostics.find(g=>g.name==="Sky Uno").reason,"not_found_in_loaded_collections");
 assert.equal(sky.priorityDiagnostics.find(g=>g.name==="Sky Uno").observedEntries,2);
 assert.equal(sky.priorityDiagnostics.find(g=>g.name==="Sky Uno").reason,"present");
 console.log("Priority presence diagnostics passed; no stream URLs inspected.");
+
+const removed=["TeleRama","TRM H24","Telesveva","Tele Dehon","Padre Pio TV","Teleregione Color","TeleMajg","La Nuova TV","Delta TV","Tele Foggia","Antenna Sud Extra","Studio 100","Tele Sud Puglia"];
+const keep=["Rai 3 TGR Puglia","Telenorba","Radionorba TV","Teledue","TG Norba 24","Antenna Sud","Telebari"];
+const cleaned=rankedCombine({geo:{},lists:{a:[...removed.flatMap(n=>[n,n+' HD']),...keep,'Sky Cinema Uno','Sky Cinema 1 HD','Sky Sport Uno','Sky Sport 1','Sky Atlantic','Sky Atlantic FHD','Rai 1','Rai Uno HD','Canale 5','Canale Cinque HD','Andromeda','Random FAST','BBC Arabic'].map((name,i)=>e(name,6000+i))}});
+for(const n of removed)assert.ok(!cleaned.groups.some(g=>g.key===canonicalKey(n,{})),n);
+for(const n of keep)assert.ok(cleaned.groups.some(g=>g.key===canonicalKey(n,{})),n);
+for(const n of ['Sky Cinema Uno','Sky Sport Uno','Sky Atlantic','Rai 1','Canale 5'])assert.equal(cleaned.groups.filter(g=>g.key===canonicalKey(n,{})).length,1,n);
+assert.ok(!cleaned.groups.some(g=>['Andromeda','Random FAST','BBC Arabic'].includes(g.name)));
+console.log('Personal channel exclusions, national and Sky aliases passed.');

@@ -50,8 +50,13 @@ for(const [a,b] of [["20","20 Mediaset"],["Italia 2 Mediaset","Mediaset Italia 2
 for(const [a,b] of [["Sky 1","Sky Uno"],["Sky Uno Italia","Sky Uno"],["Sky Uno Italy","Sky Uno"]])alias.set(flat(a),flat(b));
 // Explicit aliases for the Italian FAST brands observed in the catalogue.
 for(const [a,b] of [["Affare Fatto Pluto TV","Affare Fatto"],["Affare Fatto Italia","Affare Fatto"],["Affare Fatto Italy","Affare Fatto"],["Affare Fatto IT","Affare Fatto"],["Andromeda Pluto TV","Andromeda"],["Andromeda Italia","Andromeda"],["Andromeda Italy","Andromeda"],["Andromeda IT","Andromeda"],["Andromeda (Italia)","Andromeda"],["Andromeda (Italy)","Andromeda"],["Andromeda (IT)","Andromeda"],["Andromeda [IT]","Andromeda"]])alias.set(flat(a),flat(b));
+for(const [a,b] of [["Tele Foggia TV","Tele Foggia"],["Tele Foggia Italia","Tele Foggia"],["Tele Sud","Tele Sud Puglia"],["Teleregione","Teleregione Color"],["Tele Regione","Teleregione Color"],["Tele Majg","TeleMajg"],["Studio100 TV","Studio 100"],["Telenorba HD Italia","Telenorba"],["Rai Radio 2","Radio 2 Visual"],["Rai Radio2","Radio 2 Visual"],["Sky Sport 1","Sky Sport Uno"],["Sky Sport Uno Italia","Sky Sport Uno"],["Sky Sport 24 Italia","Sky Sport 24"],["Sky Cinema 1","Sky Cinema Uno"],["Sky Cinema Uno Italia","Sky Cinema Uno"],["Sky Uno Plus","Sky Uno +"],["Sky Cinema Uno 24","Sky Cinema Uno +24"],["Sky Cinema Uno Plus 24","Sky Cinema Uno +24"],["Sky Sport MotoGP","Sky Sport Moto GP"],["Rai Sport+","Rai Sport"],["SkyTG24","Sky TG24"],["Italia Uno","Italia 1"],["La 7 Cinema","LA7 Cinema"],["Warner TV Italia","Warner TV"],["Home Garden TV","HGTV"],["Mediaset 27","27 Twentyseven"],["Radio Italia TV HD Italia","RadioItaliaTV"]])alias.set(flat(a),flat(b));
 const SKY_MAIN=new Set(["Sky Sport Uno","Sky Sport 24","Sky TG24","Sky Cinema Uno","Sky Atlantic","Sky Serie","Sky Sport F1","Sky Sport Moto GP","Sky Sport Tennis","Sky Sport Arena","Sky Sport Max","Sky Sport Basket","Sky Cinema Due","Sky Cinema Action","Sky Cinema Comedy","Sky Cinema Family","Sky Cinema Collection","Sky Cinema Stories","Sky Cinema Romance","Sky Cinema Drama","Sky Cinema Suspense","Sky Investigation","Sky Crime","Sky Nature","Sky Documentaries","Sky Arte"].map(flat));
-const knownNames=new Set([...lcnMap.keys(),...localMap.keys(),...SKY_MAIN,...alias.values(),...BRAND_REGISTRY.map(b=>flat(b.name))]);
+const PERSONAL_LOCAL=["Rai 3 TGR Puglia","Telenorba","Radionorba TV","Teledue","TG Norba 24","Antenna Sud","Telebari"];
+const PERSONAL_NATIONAL=["Rai 1","Rai 2","Rai 3","Rai 4","Rai 5","Rai Movie","Rai Premium","Rai News 24","Rai Sport","Rai Storia","Rai Scuola","Rai Gulp","Rai YoYo","Rai 4K","Rai Radio 2 Visual","Rete 4","Canale 5","Italia 1","20 Mediaset","Iris","27 Twentyseven","La5","Cine34","Focus","Top Crime","Mediaset Italia 2","Mediaset Extra","TGCOM24","Boing","Boing Plus","Cartoonito","LA7","LA7 Cinema","TV8","NOVE","Cielo","Real Time","DMAX","Food Network","Giallo","HGTV","Warner TV","K2","Frisbee","Super!","TV2000","QVC","Sportitalia","SuperTennis","RadioItaliaTV","Radio 105 TV","Deejay TV","RTL 102.5","R101 TV","Radio Kiss Kiss TV","Radiofreccia","Radio Zeta","RDS Social TV","Radio Capital TV","M2O TV","Radio Montecarlo TV"];
+const PERSONAL_PAY=["Sky Uno","Sky Uno +","Sky Atlantic","Sky Serie","Sky Investigation","Sky Collection","Sky Crime","Sky Voices","Sky Nature","Sky Arte","Sky Adventure","Sky Documentaries","Sky Classica","Sky Sport Uno","Sky Sport 24","Sky Sport Calcio","Sky Sport Tennis","Sky Sport Arena","Sky Sport Basket","Sky Sport Max","Sky Sport F1","Sky Sport Moto GP","Sky Sport Golf","Sky Sport Legend","Sky Sport Mix","Sky Sport 4K","Sky Sport 251","Sky Sport 252","Sky Sport 253","Sky Sport 254","Sky Sport 255","Sky Sport 256","Sky Sport 257","Sky Sport 258","Sky Sport 259","Sky Cinema Uno","Sky Cinema Stories","Sky Cinema Collection","Sky Cinema Suspense","Sky Cinema Uno +24","Sky Cinema Family","Sky Cinema Action","Sky Cinema Comedy","Sky Cinema Romance","Sky Cinema Drama","Sky Cinema Due","Sky TG24","History","Discovery","Discovery Turbo","Gambero Rosso","Comedy Central","MTV","Nickelodeon","Nick Jr.","Disney Junior","DeaKids","DeaJunior","Cartoon Network","Boomerang","Eurosport 1","Eurosport 2","DAZN 1","DAZN 2","Milan TV","Inter TV"];
+const PERSONAL_REMOVED=["TeleRama","TRM H24","Telesveva","Tele Dehon","Padre Pio TV","Teleregione Color","TeleMajg","La Nuova TV","Delta TV","Tele Foggia","Antenna Sud Extra","Studio 100","Tele Sud Puglia"];
+const knownNames=new Set([...lcnMap.keys(),...localMap.keys(),...SKY_MAIN,...alias.values(),...BRAND_REGISTRY.map(b=>flat(b.name)),...PERSONAL_LOCAL.map(flat),...PERSONAL_NATIONAL.map(flat),...PERSONAL_PAY.map(flat),...PERSONAL_REMOVED.map(flat)]);
 const keyOf=n=>{
  let s=cleanName(n);
  let k=flat(s);
@@ -75,14 +80,16 @@ const keyOf=n=>{
  if(glued&&isKnown(glued[1]))return alias.get(glued[1])||glued[1];
  return alias.get(k)||k;
 };
+const KEEP_KEYS=new Set([...PERSONAL_LOCAL,...PERSONAL_NATIONAL,...PERSONAL_PAY].map(keyOf));
+const DROP_KEYS=new Set(PERSONAL_REMOVED.map(keyOf));
 const curated=new Map(BRAND_REGISTRY.map(b=>[keyOf(b.name),{name:cleanName(b.name),logo:b.logo}]));
 const preferred=new Map([["rai1","Rai 1"],["rai2","Rai 2"],["rai3","Rai 3"],["rete4","Rete 4"],["canale5","Canale 5"],["italia1","Italia 1"],["raimovie","Rai Movie"],["raipremium","Rai Premium"],["rai3tgrpuglia","Rai 3 TGR Puglia"],["la7","LA7"],["tv8","TV8"],["nove","NOVE"],["skyuno","Sky Uno"],["affarefatto","Affare Fatto"],["andromeda","Andromeda"]]);
 export const canonicalKey=(n,geo)=>{
  const k=keyOf(n);
- if(lcnMap.has(k)||localMap.has(k)||preferred.has(k)||SKY_MAIN.has(k))return k;
+ if(lcnMap.has(k)||localMap.has(k)||preferred.has(k)||SKY_MAIN.has(k)||KEEP_KEYS.has(k)||DROP_KEYS.has(k))return k;
  return keyOf(geo?.__identities?.[k]||k);
 };
-const identified=k=>lcnMap.has(k)||localMap.has(k)||curated.has(k)||preferred.has(k)||SKY_MAIN.has(k);
+const identified=k=>lcnMap.has(k)||localMap.has(k)||curated.has(k)||preferred.has(k)||SKY_MAIN.has(k)||KEEP_KEYS.has(k)||DROP_KEYS.has(k);
 export function entryKey(e,geo={}){
  const key=canonicalKey(e.name,geo);
  const named=e.info?.match(/(?:^|\s)tvg-name="([^"]+)"/i)?.[1];
@@ -123,19 +130,15 @@ function reg(e,geo,k=entryKey(e,geo)){
  const labels=e.name+" "+group;
  if(localMap.has(k)||k==="rai3tgrpuglia")return "puglia";
  if(geo[e.id]==="other"&&!puglia.test(e.name))return "other";
- if((lcnMap.has(k)||k==="skyuno"||SKY_MAIN.has(k))&&!localMap.has(k)&&geo[e.id]!=="puglia")return "national";
+ if((lcnMap.has(k)||KEEP_KEYS.has(k)||SKY_MAIN.has(k))&&!localMap.has(k)&&geo[e.id]!=="puglia")return "national";
  if(puglia.test(labels))return "puglia";
  if(regions.test(labels)||/\b(?:regional|regionali|locali|local tv|regional dvb-t)\b/i.test(group))return geo[e.id]==="puglia"||geo[k]==="puglia"?"puglia":"other";
  return geo[e.id]||geo[k]||"national";
 }
-// Personal catalogue exclusions: requested Medjugorje variants and non-programming extras.
-// Keep Italian terrestrial/local channels and unknown-audience broadcasters.
+// Explicit personal TV lineup; source discovery remains independent.
 export function unwantedChannel(g){
- const names=[g.name,...(g.originalNames||g.entries.map(e=>e.name))].map(n=>String(n||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase());
- if(names.some(n=>/medj?ugorj[ei]|medugorje|međugorje|medjugorie/i.test(n)))return true;
- if(g.section!==3)return false;
- return names.some(n=>/^(?:test(?: channel| card| pattern| stream| signal)?|no signal|segnale assente|canale test|monoscopio|test tecnico)(?:\s*[- #]?\d+)?$/i.test(cleanName(n))||
- /\b(?:web\s*cam|live\s*cam|telecamera)\b.*\b(?:santuario|santuari|chiesa|basilica|grotta|cappella|lourdes|fatima)\b|\b(?:santuario|santuari|chiesa|basilica|grotta|cappella|lourdes|fatima)\b.*\b(?:web\s*cam|live\s*cam|telecamera)\b/i.test(n));
+ const key=g.key||keyOf(g.name);
+ return DROP_KEYS.has(key)||!KEEP_KEYS.has(key);
 }
 export function rankedCombine(state){
  const groups=new Map();
@@ -174,7 +177,7 @@ export function rankedCombine(state){
  // Sorgenti singole di riserva solo per canali pugliesi non presenti nelle playlist.
  for(const e of PUGLIA_FALLBACK){
    const key=canonicalKey(e.name,geo);
-   if(!groups.has(key))groups.set(key,{id:"tvic:"+encodeURIComponent(key),name:cleanName(e.name),poster:"",entries:[e],regional:true,number:0,key});
+   if(KEEP_KEYS.has(key)&&!DROP_KEYS.has(key)&&!groups.has(key))groups.set(key,{id:"tvic:"+encodeURIComponent(key),name:cleanName(e.name),poster:"",entries:[e],regional:true,number:0,key});
  }
  let all=[...groups.values()];
  for(const g of all){
@@ -190,7 +193,7 @@ export function rankedCombine(state){
    g.number=known||(g.regional||dtt?g.number:0);
    g.section=g.key==="rai3tgrpuglia"?-1:known>=1&&known<=5?0:g.regional?1:known||dtt?2:3;
  }
- const excluded=all.filter(unwantedChannel).map(g=>g.name);
+ const excluded=all.filter(unwantedChannel).map(g=>g.name).sort((a,b)=>a.localeCompare(b,"it"));
  all=all.filter(g=>!unwantedChannel(g));
  // Ordine richiesto, indipendente dal numero LCN: 1–5, Puglia, DTT, extra.
  // Auditel Total Audience, 4–31 ottobre 2026, AM giornata intera (02:00–25:59).
@@ -217,7 +220,7 @@ export function rankedCombine(state){
  const sharedLogoGroups=[...sameLogo.values()].filter(v=>v.length>1);
  const priorityMissing=["rai3tgrpuglia","rai1","rai2","rai3","rete4","canale5","skyuno"].filter(k=>!all.some(g=>g.key===k)).map(k=>preferred.get(k)||k);
  const priorityDiagnostics=["rai3tgrpuglia","rai1","rai2","rai3","rete4","canale5","skyuno"].map(k=>{const g=all.find(x=>x.key===k),o=observed.get(k);return {name:preferred.get(k)||k,present:!!g,position:g?.position??null,alternatives:g?.entries.length??0,observedEntries:o?.entries??0,observedCollections:o?.sourceNames.size??0,excludedByRegion:o?.excludedRegion??0,reason:g?"present":!o?"not_found_in_loaded_collections":o.excludedRegion===o.entries?"regional_classification":"not_in_final_catalogue"};});
- return {groups:all,displayConflicts,sharedLogoGroups,priorityMissing,priorityDiagnostics,entries:all.map(g=>({...g.entries[0],number:g.number,displayName:g.name,brandLogo:g.poster})),alternatives:all.reduce((sum,g)=>sum+g.entries.length,0),mergedNames:all.map(g=>({name:g.name,variants:g.originalNames||[]})).filter(g=>g.variants.length>1),identityConflicts:[...ambiguousNames],excluded,regionalMissing:[...localMap.keys()].filter(k=>!groups.has(k))};
+ return {groups:all,displayConflicts,sharedLogoGroups,priorityMissing,priorityDiagnostics,entries:all.map(g=>({...g.entries[0],number:g.number,displayName:g.name,brandLogo:g.poster})),alternatives:all.reduce((sum,g)=>sum+g.entries.length,0),mergedNames:all.map(g=>({name:g.name,variants:g.originalNames||[]})).filter(g=>g.variants.length>1),identityConflicts:[...ambiguousNames],excluded,regionalMissing:PERSONAL_LOCAL.map(keyOf).filter(k=>!all.some(g=>g.key===k))};
 }
 export async function loadGeo(previous={}){
  try{
