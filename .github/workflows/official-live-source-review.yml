@@ -65,6 +65,30 @@ jobs:
               'RTL 102.5': 'https://play.rtl.it/live/1/radiovisione/',
               'R101 TV': 'https://www.r101.it/r101-tv/',
               'Radiofreccia': 'https://play.rtl.it/live/17/radiofreccia-radiovisione/',
+              'Canale Salento': 'https://www.canalesalento.it/streaming/',
+              'MediaSud TV': 'https://mediasud.tv/',
+              'Radio Bruno TV': 'https://www.radiobruno.it/radio-bruno.tv/',
+              'Piterpan TV': 'https://www.piterpan.it/piterpantv-streaming/',
+              'Telefriuli': 'https://www.telefriuli.it/streaming/',
+              'TV Prato': 'https://www.tvprato.it/',
+              'Telenord': 'https://telenord.it/',
+              'Telebari': 'https://www.telebari.it/diretta-tv',
+              'Studio 100': 'https://www.studio100.it/',
+              'Teletrullo': 'https://www.teletrullo.info/',
+              'Telesveva': 'https://telesveva.it/live/',
+              'TRC Puglia': 'https://www.trcpuglia.com/',
+              'Padre Pio TV': 'https://www.teleradiopadrepio.it/live-streaming/',
+              'Radio Margherita TV': 'https://www.radiomargherita.com/streaming-radio/streaming/',
+              'TeleRama - official page only': 'https://trnews.it/guarda-la-tv',
+              'Discovery+ - official catalogue': 'https://www.discoveryplus.com/it/it',
+              'QVC - official directory': 'https://www.qvc.it/content/dove-seguirci.html',
+          }
+          METADATA_ONLY = {
+              'Sky Go - catalogo canali', 'Sky - catalogo canali',
+              'NOW - catalogo servizio', 'Samsung TV Plus - catalogo',
+              'LG Channels - guida ufficiale', 'Rakuten TV - canali TV',
+              'Discovery+ - official catalogue', 'QVC - official directory',
+              'TeleRama - official page only', 'MediaSud TV',
           }
           class NoRedirect(HTTPRedirectHandler):
               def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -92,8 +116,8 @@ jobs:
                       'User-Agent':'TVItaliaOfficialReview/1.0', 'Accept':'text/html'}), timeout=10) as response:
                       data = response.read(2_000_000).decode('utf-8', errors='replace')
                       result['http'] = response.status
-                  urls = extract(data)
-                  result.update(status='page_read', candidates=urls[:30], candidate_count=len(urls))
+                  urls = [] if name in METADATA_ONLY else extract(data)
+                  result.update(status='page_read', metadata_only=name in METADATA_ONLY, candidates=urls[:30], candidate_count=len(urls))
               except Exception as exc:
                   result.update(status='page_unavailable', error_type=type(exc).__name__, candidates=[], candidate_count=0)
               return result
