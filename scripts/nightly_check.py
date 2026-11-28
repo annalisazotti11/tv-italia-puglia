@@ -570,7 +570,7 @@ def registered_playlists():
         url = str(item.get('url', ''))
         name = str(item.get('name', '')).strip()[:100]
         scope = str(item.get('scope', 'fta'))
-        if (scope not in ('fta', 'mixed', 'index_only') or not name or
+        if (scope not in ('fta', 'mixed', 'index_only', 'official_candidates') or not name or
                 not url.startswith('https://') or not safe_url(url) or url in seen_urls):
             continue
         seen_urls.add(url)
@@ -622,6 +622,8 @@ def scan_playlists(channels, by_name):
                 result['matched_channels'] = sorted(matched)
             elif result['read']:
                 for item in candidates:
+                    if result.get('scope') == 'official_candidates' and not permitted_stream_url(item['name'], item['url']):
+                        continue
                     assign_candidate(channels, by_name, item['name'], item['attrs'],
                                      item['url'], result['name'])
             status.append(result)

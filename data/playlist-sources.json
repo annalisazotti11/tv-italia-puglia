@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "Playlist registrate: ogni notte GitHub Actions scarica gli indici, deduplica per URL e sottopone a verifica soltanto flussi pubblici FTA autorizzati dalle regole del progetto. La sola presenza in un indice non rende legale o funzionante una diretta.",
+  "description": "Playlist registrate: ogni notte GitHub Actions scarica gli indici, deduplica per URL e sottopone a verifica soltanto flussi pubblici FTA autorizzati dalle regole del progetto. La sola presenza in un indice non rende legale o funzionante una diretta. Il profilo official_candidates importa per verifica esclusivamente URL già ammessi dalla policy di provenienza per il singolo canale; la revisione indipendente resta obbligatoria.",
   "sources": [
     {
       "name": "nicolofajette/Canali",
@@ -325,17 +325,17 @@
     {
       "name": "Nanobuo Italia completa",
       "url": "https://raw.githubusercontent.com/Nanobuo/iptv-italia/main/lista_italia.m3u",
-      "scope": "index_only"
+      "scope": "official_candidates"
     },
     {
       "name": "Nanobuo nazionali",
       "url": "https://raw.githubusercontent.com/Nanobuo/iptv-italia/main/lista_nazionali.m3u",
-      "scope": "index_only"
+      "scope": "official_candidates"
     },
     {
       "name": "OnAirTV Italia",
       "url": "https://raw.githubusercontent.com/gcardinale/onairtv-playlist/main/lista.m3u",
-      "scope": "index_only"
+      "scope": "official_candidates"
     },
     {
       "name": "Reefquiet Italia",
@@ -406,6 +406,11 @@
     {
       "name": "IPTV-BARI Italia Plus",
       "url": "https://raw.githubusercontent.com/IPTV-BARI/IPTV/main/iptvitaplus.m3u",
+      "scope": "index_only"
+    },
+    {
+      "name": "lpaxi765 IPTV (directory dichiarata)",
+      "url": "https://raw.githubusercontent.com/lpaxi765/IPTV/refs/heads/main/IPTV_Free_Italy_Channel.m3u",
       "scope": "index_only"
     }
   ]
