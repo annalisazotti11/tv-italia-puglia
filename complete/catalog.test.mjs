@@ -106,3 +106,7 @@ for(const n of keep)assert.ok(cleaned.groups.some(g=>g.key===canonicalKey(n,{}))
 for(const n of ['Sky Cinema Uno','Sky Sport Uno','Sky Atlantic','Rai 1','Canale 5'])assert.equal(cleaned.groups.filter(g=>g.key===canonicalKey(n,{})).length,1,n);
 assert.ok(!cleaned.groups.some(g=>['Andromeda','Random FAST','BBC Arabic'].includes(g.name)));
 console.log('Personal channel exclusions, national and Sky aliases passed.');
+
+assert.equal(cleaned.premiumCoverage.find(g=>g.name==='Sky Cinema Uno').distinctSources,2);
+assert.deepEqual(cleaned.premiumCoverage.find(g=>g.name==='Sky Cinema Uno').collectionNames,['fixture']);
+assert.equal(cleaned.premiumCoverage.find(g=>g.name==='Sky Serie').reason,'not_found_in_loaded_collections');

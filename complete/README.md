@@ -37,3 +37,5 @@ TGR Puglia, Rai 1–Canale 5, locali pugliesi e poi restanti canali per ascolto 
 ## Versione 1.6.9 — catalogo personale
 
 Tredici emittenti barrate nello screenshot rimosse; mantenuti TGR Puglia, Telenorba, Radionorba TV, Teledue, TG Norba 24, Antenna Sud e Telebari. Catalogo limitato a emittenti nazionali principali e canali Sky/pay distinti, esclusi FAST, emittenti estere e canali locali non selezionati. Gli alias tecnici confluiscono nello stesso ID, senza unire programmazioni editoriali differenti. Le playlist autorizzate configurate restano intatte. Nessuna nuova fonte Sky a pagamento importata automaticamente; l'abbonamento non implica la disponibilità di una playlist M3U autorizzata. Deploy da verificare in Actions.
+
+Lo status privato include `premiumCoverage`: canali premium ammessi, presenza, numero di sorgenti distinte e nomi delle raccolte autorizzate configurate nelle quali sono comparsi. Nessun URL o token di riproduzione nel report; non certifica qualità, disponibilità o diritti.
