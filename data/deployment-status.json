@@ -7,7 +7,7 @@
     "deployment": "success",
     "production_verification": "success"
   },
-  "source_commit": "0295e935225927b0fa9bdfff22690780aca67a44",
+  "source_commit": "0066d3ba686e79d00e3b6ba7f9b4ce3a55d0e197",
   "worker_url": "https://tv-italia-puglia.annalisazotti11.workers.dev",
-  "updated_at": "2026-11-29T08:17:24.729Z"
+  "updated_at": "2026-11-29T08:21:30.650Z"
 }
