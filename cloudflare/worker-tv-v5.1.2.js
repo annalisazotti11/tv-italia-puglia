@@ -1100,7 +1100,7 @@ export default {
 
       const visible = all
         .filter(c =>
-          sourceList(snap, c.id).length
+          c.id === 'tvip_103_rai-3-tgr-puglia' || sourceList(snap, c.id).length
         )
         .sort(
           (a, b) =>
