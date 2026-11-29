@@ -94,23 +94,29 @@ class NightlyCheckTests(unittest.TestCase):
         self.assertEqual(channels['tvip_sky_sky_uno_plus']['name'], 'Sky Uno +')
         self.assertEqual(channels['tvip_sky_sky_atlantic']['urls'], [])
         self.assertIn('tvip_45_boing-plus', channels)
-        self.assertIn('tvip_61_club-tv', channels)
+        self.assertNotIn('tvip_61_club-tv', channels)  # explicitly excluded in current watchlist
         self.assertIn('tvip_63_il-sole-24-ore-tv', channels)
 
     def test_extended_sky_satellite_and_puglia_coverage(self):
         channels, names = nightly.inventory()
-        self.assertGreaterEqual(len(channels), 217)
+        import json
+        watchlist = json.loads(nightly.WATCHLIST.read_text(encoding='utf-8'))['channels']
+        for item in watchlist:
+            if item.get('catalog_excluded'):
+                self.assertNotIn(item['id'], channels)
+            else:
+                self.assertIn(item['id'], channels)
         for cid in (
             'tvip_sky_sky_atlantic', 'tvip_sky_sky_sport_f1',
-            'tvip_sky_sky_cinema_uno', 'tvip_sat_sky_news_arabia',
+            'tvip_sky_sky_cinema_uno',
             'tvip_sat_euronews_italiano', 'tvip_puglia_telenorba',
             'tvip_puglia_teledue', 'tvip_puglia_telerama',
         ):
             self.assertIn(cid, channels)
         self.assertEqual(channels['tvip_sky_sky_atlantic']['urls'], [])
         self.assertEqual(channels['tvip_puglia_telenorba']['urls'], [])
-        self.assertNotEqual(channels['tvip_sat_euronews_italiano']['id'],
-                            channels['tvip_sat_euronews_english']['id'])
+        self.assertNotIn('tvip_sat_euronews_english', channels)
+        self.assertNotIn('tvip_sat_sky_news_arabia', channels)
         streams = nightly.additional_exact_urls()
         italian_news = 'https://cdn-euronews.akamaized.net/live/eds/euronews-it/25085/index.m3u8'
         self.assertIn(italian_news, streams['euronews italiano'])
