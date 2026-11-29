@@ -47,3 +47,7 @@ I due indici IPTV-org (Italia e lingua italiana) sono letti al deployment. Si ag
 ## Versione 1.6.12 — Free-TV IPTV
 
 Aggiunta la playlist globale Free-TV alla compilazione delle corrispondenze FTA già revisionate. File ispezionato: 2.190 voci, 443 nel gruppo Italy; 19 URL coincidono con il registro/audit e i filtri del catalogo attuale. Le fonti duplicate fra playlist vengono unite. Nessuna importazione integrale dell'indice globale, nessun nuovo flusso premium, nessun test dei flussi. Il conteggio delle sorgenti realmente aggiuntive rispetto alle due liste IPTV-org sarà verificato durante il deploy.
+
+## Versione 1.6.13 — playlist fornita in chat
+
+Aggiunte 30 rotte FTA al registro locale degli upload (15 presenti anche nell'audit di riproduzione disponibile; 15 solo nel registro di revisione). Nessuna nuova prova video; i duplicati con le raccolte dinamiche sono unificati. Esclusi host incompleti, token firmati, canali rimossi e flussi premium non autorizzati. Manifest da verificare dopo il deploy.
