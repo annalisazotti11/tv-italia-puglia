@@ -149,7 +149,8 @@ export function recoverSources(measured,audit,legacy,review,policy,geo={},now=Da
     if(!key||measured.has(key))continue;
     const failures=Object.keys(ch.audit?.failed||{});
     // Never downgrade a positive content/identity rejection or a known dead/protected route.
-    if(failures.some(x=>!recoverableFailures.has(x)))continue;
+    if(failures.some(x=>!recoverableFailures.has(x)&&
+      !(x==="channel_identity_unconfirmed"&&Object.keys(review.identity_required?.[cid]||{}).length)))continue;
     const recent=(legacy.channels?.[cid]?.verified||[]).filter(s=>{
       const age=now-Date.parse(s.playback_checked_at||"");
       return approved(cid,s.url)&&!s.stale&&Number.isFinite(age)&&age>=0&&age<AUDIT_AGE&&
@@ -163,11 +164,11 @@ export function recoverSources(measured,audit,legacy,review,policy,geo={},now=Da
     if(!LOCAL_CHANNELS.has(cid)||now<LOCAL_DATE||now-LOCAL_DATE>72*3600000)continue;
     const routes=(review.channels?.[cid]||[]).filter(url=>localOfficial(cid,url));
     const url=routes.find(u=>u.endsWith("/manifest.mpd"))||routes[0];
-    if(url)measured.set(key,[{key,name:ch.name||legacy.channels?.[cid]?.name,url,playback_height:0,tier:"local_candidate"}]);
+    if(url)measured.set(key,[{key,name:ch.name||legacy.channels?.[cid]?.name,url,playback_height:0,tier:cid==="tvip_1_rai-1-hd"&&routes.length===1?"local_reported":"local_candidate"}]);
   }
   return measured;
 }
-const qualityLabel=s=>s.tier==="local_candidate"?"Diretta emittente · prova locale necessaria":s.tier==="recent_av"?s.playback_height+"p · A/V recente, verifica visiva non conclusiva":s.playback_height+"p · audio/video verificati";
+const qualityLabel=s=>s.tier==="local_reported"?"Diretta emittente · riproduzione locale già confermata":s.tier==="local_candidate"?"Diretta emittente · prova locale necessaria":s.tier==="recent_av"?s.playback_height+"p · A/V recente, verifica visiva non conclusiva":s.playback_height+"p · "+(s.retained?"ultimo controllo positivo, nuovo test inconclusivo":"audio/video verificati");
 const auditedEntry=s=>({name:s.name,id:"",logo:"",info:"#EXTINF:-1,"+s.name,opts:[],source:"Diretta TV",url:s.url,measured:s});
 
 // Short per-isolate cache; requests still require the access token.
