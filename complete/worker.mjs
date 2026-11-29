@@ -181,7 +181,7 @@ async function getCatalogue(env){
     const s=await readState(env);
     const allowed=new Set(configured.map(x=>x.name));
     const geo=s.geo||{};
-    const [audit,review,policy,legacy]=await Promise.all(["audited-streams.json","source-identity-review.json","source-quarantine.json","verified-streams.json"].map(auditJson));
+    const [audit,review,policy,legacy,epg]=await Promise.all([...["audited-streams.json","source-identity-review.json","source-quarantine.json","verified-streams.json"].map(auditJson),auditJson("epg-guide.json").catch(()=>null)]);
     if(!audit.channels||!review.channels||!Array.isArray(policy.blocked_hosts)||!policy.blocked_by_channel||!policy.approved_only)throw Error("Invalid audit");
     const measured=recoverSources(measuredSources(audit,review,policy,geo),audit,legacy,review,policy,geo);
     const lists=Object.fromEntries(Object.entries(s.lists).filter(([k])=>allowed.has(k)));
@@ -194,19 +194,45 @@ async function getCatalogue(env){
       return best?[{...g,entries:[{...auditedEntry(best),number:g.number,displayName:g.name,brandLogo:g.poster||""}]}]:[];
     });
     const data={...original,groups,entries:groups.flatMap(g=>g.entries),alternatives:0};
-    return {s,allowed,data};
+    return {s,allowed,data,guide:guideByChannel(epg,audit,legacy,geo)};
   })();
   cached={key,binding:env.PLAYLISTS,until:now+20000,promise};
   try{return await promise;}catch(e){if(cached?.promise===promise)cached=undefined;throw e;}
 }
-const manifest={id:"it.personal.tvitaliacomplete",version:"1.7.1",name:"TV Italia Complete",description:"Una diretta per canale; priorità agli audit A/V, recupero prudente delle fonti emittente.",types:["tv"],resources:["catalog","meta","stream"],idPrefixes:["tvic:"],catalogs:[{type:"tv",id:"italia",name:"TV Italia Complete",extra:[{name:"search",isRequired:false}]}]};
+const manifest={id:"it.personal.tvitaliacomplete",version:"1.7.2",name:"TV Italia Complete",description:"Una diretta per canale; priorità agli audit A/V, recupero prudente delle fonti emittente.",types:["tv"],resources:["catalog","meta","stream"],idPrefixes:["tvic:"],catalogs:[{type:"tv",id:"italia",name:"TV Italia Complete",extra:[{name:"search",isRequired:false}]}]};
 function brand(g,origin){
   const asset=BRAND_ASSETS[g.key];
   const original=asset?.logo||g.poster||undefined;
   // Only public branding is served on this path. No private addon token.
   return {poster:asset?origin+asset.path+"?v=167":(g.publicLogo?posterUrl(g.publicLogo):undefined)||original,logo:original};
 }
-const meta=(g,origin)=>({id:g.id,type:"tv",name:g.number+" · "+g.name,...brand(g,origin),posterShape:"square",description:qualityLabel(g.entries[0].measured)});
+// EPG is independent of source ranking and must never hide playable channels.
+const clockRome=new Intl.DateTimeFormat("it-IT",{timeZone:"Europe/Rome",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+export function guideDescription(programmes,now=Date.now()){
+  const list=(Array.isArray(programmes)?programmes:[]).flatMap(p=>{
+    const a=Date.parse(p.start),b=Date.parse(p.stop),title=typeof p.title==="string"?p.title.trim():"";
+    return Number.isFinite(a)&&Number.isFinite(b)&&b>a&&title&&b>now?[{a,b,title}]:[];
+  }).sort((a,b)=>a.a-b.a);
+  const current=list.find(p=>p.a<=now&&now<p.b);
+  const next=list.find(p=>p.a>now&&(!current||p.a>=current.b));
+  const rows=[];
+  if(current)rows.push("Ora in onda · "+clockRome.format(current.a)+"–"+clockRome.format(current.b)+" · "+current.title);
+  if(next)rows.push("A seguire · "+clockRome.format(next.a)+" · "+next.title);
+  return rows.join("\n")||"Guida TV non disponibile";
+}
+export function guideByChannel(guide,audit,legacy,geo={}){
+  const map=new Map(),ambiguous=new Set();
+  for(const [cid,entry] of Object.entries(guide?.channels||{})){
+    const name=audit.channels?.[cid]?.name||legacy.channels?.[cid]?.name;
+    const key=name?canonicalKey(name,geo):"";
+    if(!key||!Array.isArray(entry.programmes))continue;
+    if(map.has(key)){ambiguous.add(key);continue;}
+    map.set(key,entry.programmes);
+  }
+  for(const key of ambiguous)map.delete(key);
+  return map;
+}
+const meta=(g,origin,guide)=>({id:g.id,type:"tv",name:g.number+" · "+g.name,...brand(g,origin),posterShape:"square",description:guideDescription(guide.get(g.key))});
 async function handle(req,env){
   const u=new URL(req.url),parts=u.pathname.split("/").filter(Boolean);
   if(!env.ACCESS_TOKEN||env.ACCESS_TOKEN.length<32||parts.shift()!==env.ACCESS_TOKEN)return json({error:"Not found"},404);
@@ -215,18 +241,18 @@ async function handle(req,env){
   const p=parts.join("/");
   if(p==="manifest.json")return json(manifest);
   if(!env.PLAYLISTS)return json({error:"KV non configurato"},503);
-  const {s,allowed,data}=await getCatalogue(env);
+  const {s,allowed,data,guide}=await getCatalogue(env);
   if(p==="status.json")return json({updated:s.updated,configuredPlaylists:allowed.size,readablePlaylists:Object.values(s.status).filter(x=>x.count>0&&!x.retained).length,retainedPlaylists:Object.values(s.status).filter(x=>x.retained).length,pendingPlaylists:Object.values(s.status).filter(x=>x.pending).length,entries:data.entries.length,channels:data.groups.length,alternatives:data.alternatives,excludedChannels:data.excluded,mergedNames:data.mergedNames,identityConflicts:data.identityConflicts,displayConflicts:data.displayConflicts,sharedLogoGroups:data.sharedLogoGroups,priorityMissing:data.priorityMissing,priorityDiagnostics:data.priorityDiagnostics,premiumCoverage:data.premiumCoverage,channelsWithAudience:data.groups.filter(g=>g.audience!==null).length,channelsWithoutAudience:data.groups.filter(g=>g.audience===null).length,firstChannels:data.groups.slice(0,20).map(g=>g.name),audiencePeriod:"2026-10",catalogOrder:data.groups.map(g=>({name:g.name,position:g.position,orderBlock:g.orderBlock,lcn:g.lcn??null,displayNumber:g.number,averageAudience:g.audience})),regionalMissing:data.regionalMissing,missingLogos:data.groups.filter(g=>!BRAND_ASSETS[g.key]&&!g.poster).map(g=>g.name),generatedLogos:data.groups.filter(g=>BRAND_ASSETS[g.key]).length,sources:Object.fromEntries(Object.entries(s.status).filter(([k])=>allowed.has(k)))});
   if(p==="italia-completa.m3u")return new Response("#EXTM3U\n"+data.entries.map(e=>{let info=e.info;let q=false,i=0;for(;i<info.length;i++){if(info[i]==='"')q=!q;if(!q&&info[i]===",")break;}let head=info.slice(0,i).replace(/\s+(?:tvg-chno|tvg-lcn|channel-number|lcn|tvg-logo)="[^"]*"/gi,"");return [head+(e.brandLogo?' tvg-logo="'+e.brandLogo.replace(/"/g,"%22")+'"':"")+' tvg-chno="'+e.number+'",'+e.number+" · "+e.displayName,...e.opts,e.url].join("\n");}).join("\n")+"\n",{headers:{...cors,"Content-Type":"audio/x-mpegurl","Cache-Control":"no-store"}});
   if(/^catalog\/tv\/italia(?:\/.*)?\.json$/.test(p)){
     const q=new URLSearchParams(p.replace(/^catalog\/tv\/italia\/?/,"").replace(/\.json$/,"")).get("search")||u.searchParams.get("search")||"";
-    return json({metas:data.groups.filter(g=>!q||[g.name,...(g.originalNames||[])].some(n=>normalize(n).includes(normalize(q)))||g.key===canonicalKey(q,s.geo||{})||(/^\d+$/.test(q.trim())&&String(g.number)===q.trim())).map(g=>meta(g,u.origin))});
+    return json({metas:data.groups.filter(g=>!q||[g.name,...(g.originalNames||[])].some(n=>normalize(n).includes(normalize(q)))||g.key===canonicalKey(q,s.geo||{})||(/^\d+$/.test(q.trim())&&String(g.number)===q.trim())).map(g=>meta(g,u.origin,guide))});
   }
   const m=p.match(/^(meta|stream)\/tv\/(.+)\.json$/);if(m){
     let id;try{id=decodeURIComponent(m[2]);}catch{return json({error:"ID non valido"},400);}
     const legacyKey=canonicalKey(id.replace(/^tvic:/,""),s.geo||{});
     const g=data.groups.find(x=>x.id===m[2]||decodeURIComponent(x.id)===id||x.id===id||x.key===legacyKey);
-    return m[1]==="meta"?json({meta:g?meta(g,u.origin):null}):json({streams:g?.entries.slice(0,1).map(e=>({name:"Diretta TV · migliore disponibile",title:e.name+" · "+qualityLabel(e.measured),url:e.url,behaviorHints:{notWebReady:true}}))||[]});
+    return m[1]==="meta"?json({meta:g?meta(g,u.origin,guide):null}):json({streams:g?.entries.slice(0,1).map(e=>({name:"Diretta TV · migliore disponibile",title:guideDescription(guide.get(g.key)),url:e.url,behaviorHints:{notWebReady:true}}))||[]});
   }return json({error:"Not found"},404);
 }
 export default {fetch:handle,scheduled(_e,env,ctx){const i=Math.floor(new Date(_e.scheduledTime).getUTCMinutes()/12);ctx.waitUntil(refreshShard(env,i));}};
