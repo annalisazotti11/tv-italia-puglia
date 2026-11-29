@@ -21,6 +21,19 @@ class PlaybackQualityTests(unittest.TestCase):
         self.assertEqual(video['index'],4)
         self.assertEqual(audio['index'],3)
         self.assertEqual(p.packet_tracks({'streams':data['streams'],'packets':[]}), (None,None))
+    def test_decoded_frames_require_both_sustained_tracks(self):
+        streams = [{'index': 0, 'codec_type': 'video', 'height': 1080},
+                   {'index': 1, 'codec_type': 'audio', 'codec_name': 'aac'}]
+        frames = [{'stream_index': i, 'media_type': kind,
+                   'best_effort_timestamp_time': str(t / 10), 'nb_samples': 1024}
+                  for i, kind in [(0, 'video'), (1, 'audio')] for t in range(31)]
+        v, a, seconds = p.decoded_tracks({'streams': streams, 'frames': frames})
+        self.assertEqual((v['index'], a['index'], seconds), (0, 1, 3.0))
+        self.assertIsNone(p.decoded_tracks({'streams': streams, 'frames': frames[:31]})[1])
+        self.assertEqual(p.decoded_tracks({'streams': streams, 'frames': []}), (None, None, 0))
+        short = [f for f in frames if float(f['best_effort_timestamp_time']) < 1]
+        self.assertEqual(p.decoded_tracks({'streams': streams, 'frames': short}), (None, None, 0))
+
     def test_real_av_beats_fast_manifest_only_hd(self):
         slow1080 = dict(last_ok="2026-11-20T08:00:00Z", audio=True,
                         height=1080, latency_ms=300, bandwidth=9000000,
