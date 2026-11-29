@@ -407,6 +407,11 @@
       "name": "IPTV-BARI Italia Plus",
       "url": "https://raw.githubusercontent.com/IPTV-BARI/IPTV/main/iptvitaplus.m3u",
       "scope": "index_only"
+    },
+    {
+      "name": "TivuStream (indice community, disponibilità da verificare)",
+      "url": "https://tivustream.website/urls/listm3u",
+      "scope": "index_only"
     }
   ]
 }
