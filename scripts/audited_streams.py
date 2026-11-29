@@ -170,6 +170,8 @@ def rank(row):
     runs = min(max(int(row.get('success_runs') or 0), 0), 30)
     delay = min(max(float(row.get('startup_ms') or 15000), 0), 15000)
     return (h * 10 + runs * 5 - delay / 100
+            - 25000 * bool(row.get('retained'))
+            - 25000 * (row.get('attempts', 1) > 1)
             + 20 * (row.get('video_codec') == 'h264')
             + 20 * (row.get('audio_codec') == 'aac'))
 
@@ -207,8 +209,9 @@ def build(review, policy, previous=None, inspect_fn=inspect_retry):
                     except (KeyError, TypeError, ValueError):
                         age = GRACE_SECONDS + 1
                     if 0 <= age < GRACE_SECONDS:
-                        channels[cid]['verified'].append(dict(old, retained=True,
-                            retained_reason=reason))
+                        retained = dict(old, retained=True, retained_reason=reason)
+                        retained['rank_score'] = rank(retained)
+                        channels[cid]['verified'].append(retained)
                 continue
             row['success_runs'] = min(prior.get((cid, row['url']), 0) + 1, 30)
             row['rank_score'] = rank(row)
