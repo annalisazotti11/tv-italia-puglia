@@ -1,23 +1,183 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-29T08:19:18.658888+00:00",
+  "generated_at": "2026-11-29T10:28:20.443521+00:00",
   "mode": "metadata_only",
   "queries": 14,
   "errors": [],
   "repositories": [
     {
-      "repository": "k2-fsa/sherpa-onnx",
-      "updated_at": "2026-11-29T08:17:47Z",
+      "repository": "Seagey/couch-tv",
+      "updated_at": "2026-11-29T10:27:09Z",
       "state": "review_required"
     },
     {
-      "repository": "public-apis/public-apis",
-      "updated_at": "2026-11-29T08:17:07Z",
+      "repository": "avelino/awesome-go",
+      "updated_at": "2026-11-29T10:26:07Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "0xShug0/audio.cpp",
+      "updated_at": "2026-11-29T10:25:59Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "storytold/wordcraft",
+      "updated_at": "2026-11-29T10:24:58Z",
       "state": "review_required"
     },
     {
       "repository": "kajisho5/ffmpeg-skill",
-      "updated_at": "2026-11-29T08:16:58Z",
+      "updated_at": "2026-11-29T10:24:52Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "public-apis/public-apis",
+      "updated_at": "2026-11-29T10:23:37Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "superuser404notfound/Sodalite",
+      "updated_at": "2026-11-29T10:17:03Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "HuskerMinion/techo5",
+      "updated_at": "2026-11-29T10:15:35Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "OwnerPlugins/OpenSkin-Designer",
+      "updated_at": "2026-11-29T10:14:54Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "Developer-Y/cs-video-courses",
+      "updated_at": "2026-11-29T10:10:02Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "majorleeevil/imd-tv",
+      "updated_at": "2026-11-29T10:08:38Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "conorbronsdon/avoid-ai-writing",
+      "updated_at": "2026-11-29T10:06:48Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "fif7y/dimble",
+      "updated_at": "2026-11-29T09:58:02Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "HeyPuter/puter",
+      "updated_at": "2026-11-29T09:56:21Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "LLazyEmail/awesome-email-marketing",
+      "updated_at": "2026-11-29T09:54:42Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "cirosantilli/china-dictatroship-7",
+      "updated_at": "2026-11-29T09:51:52Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "piermark/omarchytv",
+      "updated_at": "2026-11-29T09:51:50Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "3zwr1/AMD-NR---OptiScaler",
+      "updated_at": "2026-11-29T09:51:20Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "kitknox/rootshell",
+      "updated_at": "2026-11-29T09:37:26Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "storytold/cadcraft",
+      "updated_at": "2026-11-29T09:35:03Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "storytold/vectorcraft",
+      "updated_at": "2026-11-29T09:34:27Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "DrewThomasson/ebook2audiobook",
+      "updated_at": "2026-11-29T09:33:27Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "adventists-ai/sophon-realtime",
+      "updated_at": "2026-11-29T09:25:08Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "sobirboboyorov9-boop/Newtech",
+      "updated_at": "2026-11-29T09:22:10Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "igorbrigadir/twitter-advanced-search",
+      "updated_at": "2026-11-29T09:19:22Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "llm4s/llm4s",
+      "updated_at": "2026-11-29T09:19:20Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "nexonic-technologies/nexonic-iptv",
+      "updated_at": "2026-11-29T09:19:15Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "marcolino/easymedia",
+      "updated_at": "2026-11-29T09:14:05Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "spupuz/VibeNVR",
+      "updated_at": "2026-11-29T09:06:44Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "k2-fsa/sherpa-onnx",
+      "updated_at": "2026-11-29T08:58:57Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "xigh/herbert-olala",
+      "updated_at": "2026-11-29T08:50:30Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "NiREvil/vless",
+      "updated_at": "2026-11-29T08:31:28Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "Quincunx33/Ai-jailbreak",
+      "updated_at": "2026-11-29T08:30:14Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "cipher387/osint_stuff_tool_collection",
+      "updated_at": "2026-11-29T08:29:26Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "threadingtest/x6-fw-build",
+      "updated_at": "2026-11-29T08:21:10Z",
       "state": "review_required"
     },
     {
@@ -31,33 +191,8 @@
       "state": "review_required"
     },
     {
-      "repository": "Developer-Y/cs-video-courses",
-      "updated_at": "2026-11-29T08:12:30Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "storytold/cadcraft",
-      "updated_at": "2026-11-29T08:11:18Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "avelino/awesome-go",
-      "updated_at": "2026-11-29T08:11:15Z",
-      "state": "review_required"
-    },
-    {
       "repository": "keptaduona/wickline",
       "updated_at": "2026-11-29T08:11:03Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "conorbronsdon/avoid-ai-writing",
-      "updated_at": "2026-11-29T08:10:18Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "threadingtest/x6-fw-build",
-      "updated_at": "2026-11-29T08:09:08Z",
       "state": "review_required"
     },
     {
@@ -68,11 +203,6 @@
     {
       "repository": "Yudaotor/lyrimuse",
       "updated_at": "2026-11-29T08:03:58Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "storytold/wordcraft",
-      "updated_at": "2026-11-29T08:02:42Z",
       "state": "review_required"
     },
     {
@@ -111,11 +241,6 @@
       "state": "review_required"
     },
     {
-      "repository": "piermark/omarchytv",
-      "updated_at": "2026-11-29T07:25:51Z",
-      "state": "review_required"
-    },
-    {
       "repository": "datadrivenconstruction/OpenConstructionERP",
       "updated_at": "2026-11-29T07:25:05Z",
       "state": "review_required"
@@ -136,33 +261,13 @@
       "state": "review_required"
     },
     {
-      "repository": "storytold/vectorcraft",
-      "updated_at": "2026-11-29T06:53:34Z",
-      "state": "review_required"
-    },
-    {
       "repository": "remsky/Kokoro-FastAPI",
       "updated_at": "2026-11-29T06:52:43Z",
       "state": "review_required"
     },
     {
-      "repository": "DrewThomasson/ebook2audiobook",
-      "updated_at": "2026-11-29T06:40:11Z",
-      "state": "review_required"
-    },
-    {
       "repository": "ajstrick81/morphe-androidtv-patches",
       "updated_at": "2026-11-29T06:32:02Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "3zwr1/AMD-NR---OptiScaler",
-      "updated_at": "2026-11-29T06:27:57Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "adventists-ai/sophon-realtime",
-      "updated_at": "2026-11-29T06:27:10Z",
       "state": "review_required"
     },
     {
@@ -191,11 +296,6 @@
       "state": "review_required"
     },
     {
-      "repository": "kitknox/rootshell",
-      "updated_at": "2026-11-29T06:12:06Z",
-      "state": "review_required"
-    },
-    {
       "repository": "lasharor/cleanyourtv-WebOS",
       "updated_at": "2026-11-29T06:10:06Z",
       "state": "review_required"
@@ -208,11 +308,6 @@
     {
       "repository": "deadlock-mod-manager/deadlock-mod-manager",
       "updated_at": "2026-11-29T06:05:42Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "nexonic-technologies/nexonic-iptv",
-      "updated_at": "2026-11-29T06:04:36Z",
       "state": "review_required"
     },
     {
@@ -241,8 +336,8 @@
       "state": "review_required"
     },
     {
-      "repository": "Seagey/couch-tv",
-      "updated_at": "2026-11-29T05:04:07Z",
+      "repository": "juhaodong/stayfix-hackathon",
+      "updated_at": "2026-11-29T05:05:07Z",
       "state": "review_required"
     },
     {
@@ -261,11 +356,6 @@
       "state": "review_required"
     },
     {
-      "repository": "cipher387/osint_stuff_tool_collection",
-      "updated_at": "2026-11-29T04:53:37Z",
-      "state": "review_required"
-    },
-    {
       "repository": "Indras-Mirror/Xolotl",
       "updated_at": "2026-11-29T04:52:30Z",
       "state": "review_required"
@@ -278,11 +368,6 @@
     {
       "repository": "SliDeeN/MG4Control",
       "updated_at": "2026-11-29T04:20:18Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "superuser404notfound/Sodalite",
-      "updated_at": "2026-11-29T04:15:34Z",
       "state": "review_required"
     },
     {
@@ -301,21 +386,6 @@
       "state": "review_required"
     },
     {
-      "repository": "majorleeevil/imd-tv",
-      "updated_at": "2026-11-29T03:41:02Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "0xShug0/audio.cpp",
-      "updated_at": "2026-11-29T03:38:33Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "HeyPuter/puter",
-      "updated_at": "2026-11-29T03:31:31Z",
-      "state": "review_required"
-    },
-    {
       "repository": "benmaster82/Pith_OS",
       "updated_at": "2026-11-29T03:29:13Z",
       "state": "review_required"
@@ -323,11 +393,6 @@
     {
       "repository": "BuddyChewChew/pluto",
       "updated_at": "2026-11-29T03:23:02Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "HuskerMinion/techo5",
-      "updated_at": "2026-11-29T03:22:39Z",
       "state": "review_required"
     },
     {
@@ -441,11 +506,6 @@
       "state": "review_required"
     },
     {
-      "repository": "llm4s/llm4s",
-      "updated_at": "2026-11-29T00:06:11Z",
-      "state": "review_required"
-    },
-    {
       "repository": "tin2tin/Pallaidium",
       "updated_at": "2026-11-29T00:04:27Z",
       "state": "review_required"
@@ -463,11 +523,6 @@
     {
       "repository": "bvis/aegis-hass",
       "updated_at": "2026-11-28T23:46:48Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "fif7y/dimble",
-      "updated_at": "2026-11-28T23:37:31Z",
       "state": "review_required"
     },
     {
@@ -563,11 +618,6 @@
     {
       "repository": "PiratesIRC/Stream-Mapparr",
       "updated_at": "2026-11-28T21:09:03Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "Quincunx33/Ai-jailbreak",
-      "updated_at": "2026-11-28T21:00:41Z",
       "state": "review_required"
     },
     {
@@ -723,11 +773,6 @@
     {
       "repository": "DerMilderJoghurt/mirrorsync",
       "updated_at": "2026-11-28T15:11:09Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "igorbrigadir/twitter-advanced-search",
-      "updated_at": "2026-11-28T14:43:22Z",
       "state": "review_required"
     },
     {
@@ -908,11 +953,6 @@
     {
       "repository": "Knikt/APL-TV",
       "updated_at": "2026-11-28T06:49:34Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "NiREvil/vless",
-      "updated_at": "2026-11-28T06:25:45Z",
       "state": "review_required"
     },
     {
@@ -1316,11 +1356,6 @@
       "state": "review_required"
     },
     {
-      "repository": "LLazyEmail/awesome-email-marketing",
-      "updated_at": "2026-11-27T08:28:31Z",
-      "state": "review_required"
-    },
-    {
       "repository": "lorenzocampaner/logprime",
       "updated_at": "2026-11-27T08:28:26Z",
       "state": "review_required"
@@ -1428,11 +1463,6 @@
     {
       "repository": "mRFWq7LwNPZjaVv5v6eo/cihna-dictattorshrip-8",
       "updated_at": "2026-11-27T02:41:59Z",
-      "state": "review_required"
-    },
-    {
-      "repository": "cirosantilli/china-dictatroship-7",
-      "updated_at": "2026-11-27T02:41:51Z",
       "state": "review_required"
     },
     {
@@ -2066,6 +2096,11 @@
       "state": "review_required"
     },
     {
+      "repository": "simone-agliano-dev/ireland-reels",
+      "updated_at": "2026-11-25T12:52:45Z",
+      "state": "review_required"
+    },
+    {
       "repository": "beardypig/tv-stream-db",
       "updated_at": "2026-11-25T12:37:52Z",
       "state": "review_required"
@@ -2211,8 +2246,8 @@
       "state": "review_required"
     },
     {
-      "repository": "spupuz/VibeNVR",
-      "updated_at": "2026-11-25T01:08:24Z",
+      "repository": "open-edge-lab/demogen",
+      "updated_at": "2026-11-25T00:25:50Z",
       "state": "review_required"
     },
     {
@@ -2258,6 +2293,11 @@
     {
       "repository": "tingon11/EditSimple",
       "updated_at": "2026-11-24T18:39:11Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "RichardLitt/low-resource-languages",
+      "updated_at": "2026-11-24T18:19:17Z",
       "state": "review_required"
     },
     {
@@ -3131,6 +3171,11 @@
       "state": "review_required"
     },
     {
+      "repository": "Reiko45/Reiko-s-furniture-mod",
+      "updated_at": "2026-11-17T23:54:20Z",
+      "state": "review_required"
+    },
+    {
       "repository": "martinsaul/blite",
       "updated_at": "2026-11-17T23:27:07Z",
       "state": "review_required"
@@ -3193,6 +3238,11 @@
     {
       "repository": "zxibizz/snake-game",
       "updated_at": "2026-11-17T08:09:27Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "Tuteliq/swift",
+      "updated_at": "2026-11-17T06:35:00Z",
       "state": "review_required"
     },
     {
@@ -5786,6 +5836,11 @@
       "state": "review_required"
     },
     {
+      "repository": "roydufek/failovarr",
+      "updated_at": "2026-11-08T18:34:21Z",
+      "state": "review_required"
+    },
+    {
       "repository": "lorenzballe/knowit",
       "updated_at": "2026-11-08T18:17:42Z",
       "state": "review_required"
@@ -5963,6 +6018,11 @@
     {
       "repository": "BlitzWallet/BlitzWallet",
       "updated_at": "2026-11-06T07:04:12Z",
+      "state": "review_required"
+    },
+    {
+      "repository": "mlhollestelle/lammap",
+      "updated_at": "2026-11-06T06:31:05Z",
       "state": "review_required"
     },
     {

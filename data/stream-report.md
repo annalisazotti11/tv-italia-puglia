@@ -1,6 +1,6 @@
 # TV Italia + Puglia — controllo notturno
 
-Generato: 2026-11-29T08:20:02Z UTC
+Generato: 2026-11-29T10:29:01Z UTC
 
 Playlist lette: 80 · Link testati: 384 · Canali verificati: 108/190
 
@@ -8,80 +8,80 @@ Playlist lette: 80 · Link testati: 384 · Canali verificati: 108/190
 
 | Canale | Stato | Sorgente migliore | Risoluzione | Latenza test | Riserve |
 |---|---|---|---:|---:|---|
-| Rai 1 HD | Verificato | Free-TV Italia | 1080p | 623 ms | iptv-org Italia, DuckKota globale |
-| Rai 2 HD | Verificato | Free-TV Italia | 1080p | 1074 ms | DuckKota globale |
-| Rai 3 HD | Verificato | Free-TV Italia | 1080p | 765 ms | iptv-org original Italy stream catalogue, DuckKota globale |
+| Rai 1 HD | Verificato | Free-TV Italia | 1080p | 533 ms | iptv-org Italia, DuckKota globale |
+| Rai 2 HD | Verificato | Free-TV Italia | 1080p | 209 ms | DuckKota globale |
+| Rai 3 HD | Verificato | Free-TV Italia | 1080p | 517 ms | iptv-org original Italy stream catalogue, DuckKota globale |
 | Rai 3 TGR Puglia | Da verificare in Italia | — | — | — | — |
-| Rete 4 HD | Verificato | iptv-org Italia | 720p | 1370 ms | — |
+| Rete 4 HD | Verificato | iptv-org Italia | 720p | 844 ms | — |
 | Canale 5 HD | Da verificare in Italia | — | — | — | — |
-| Italia 1 HD | Verificato | iptv-org Italia | 720p | 1375 ms | — |
-| LA7 HD | Verificato | TvIt Italia | 1080p | 749 ms | iptv-org Italia, DuckKota globale, Free-TV Italia |
+| Italia 1 HD | Verificato | iptv-org Italia | 720p | 837 ms | — |
+| LA7 HD | Verificato | TvIt Italia | 1080p | 419 ms | iptv-org Italia, DuckKota globale, Free-TV Italia |
 | TV8 | Da verificare in Italia | — | — | — | — |
-| NOVE | Verificato | Playlist originale | 1080p | 1451 ms | TvIt Italia |
-| Radionorba TV | Verificato | Playlist originale | 1080p | 3978 ms | iptv-org Italia |
-| TG Norba 24 | Verificato | Free-TV Italia | 1080p | 3846 ms | Playlist originale |
-| Antenna Sud | Verificato | Playlist originale | 1080p | 3033 ms | — |
-| Telebari | Verificato | Playlist originale | 1080p | 3021 ms | OpenIPTVItaly |
+| NOVE | Verificato | Playlist originale | 1080p | 882 ms | TvIt Italia |
+| Radionorba TV | Verificato | Playlist originale | 1080p | 3187 ms | iptv-org Italia |
+| TG Norba 24 | Verificato | Free-TV Italia | 1080p | 2664 ms | Playlist originale |
+| Antenna Sud | Verificato | Playlist originale | 1080p | 1614 ms | — |
+| Telebari | Verificato | Playlist originale | 1080p | 1796 ms | OpenIPTVItaly |
 | 20 Mediaset HD | Da verificare in Italia | — | — | — | — |
 | Rai 4 | Da verificare in Italia | — | — | — | — |
 | Iris | Da verificare in Italia | — | — | — | — |
 | Rai 5 | Da verificare in Italia | — | — | — | — |
 | Rai Movie | Da verificare in Italia | — | — | — | — |
-| Cielo | Verificato | iptv-org globale | 1080p | 1377 ms | — |
+| Cielo | Verificato | iptv-org globale | 1080p | 380 ms | — |
 | 27 Twentyseven | Da verificare in Italia | — | — | — | — |
 | La5 | Da verificare in Italia | — | — | — | — |
-| Real Time | Verificato | Playlist originale | 1080p | 673 ms | TvIt Italia |
-| Food Network | Verificato | Playlist originale | 1080p | 1183 ms | — |
+| Real Time | Verificato | Playlist originale | 1080p | 685 ms | TvIt Italia |
+| Food Network | Verificato | Playlist originale | 1080p | 831 ms | — |
 | Cine34 | Da verificare in Italia | — | — | — | — |
 | Focus | Da verificare in Italia | — | — | — | — |
-| RTL 102.5 | Verificato | Playlist originale | 1080p | 2164 ms | Free-TV Italia |
-| Rai News 24 | Verificato | Free-TV Italia | 1080p | 1017 ms | Open TV Atlas Italia, OpenIPTVItaly |
+| RTL 102.5 | Verificato | Playlist originale | 1080p | 1370 ms | Free-TV Italia |
+| Rai News 24 | Verificato | Free-TV Italia | 1080p | 149 ms | Open TV Atlas Italia, OpenIPTVItaly |
 | Sky TG24 | Da verificare in Italia | — | — | — | — |
-| TGCOM24 | Verificato | Free-TV Italia | 1080p | 1027 ms | DuckKota globale, Swiss WebTV |
-| DMAX | Verificato | Playlist originale | 1080p | 1204 ms | TvIt Italia |
-| Rai Storia | Verificato | Free-TV Italia | 1080p | 1031 ms | — |
-| HGTV | Verificato | Playlist originale | 1080p | 942 ms | Swiss WebTV, DuckKota globale, IPTV By Shovo |
-| Radio 105 TV | Verificato | Playlist originale | 1080p | 2288 ms | TvIt Italia, OpenIPTVItaly |
-| Deejay TV HD | Riserva precedente | Playlist originale | 1080p | 1392 ms | — |
-| RadioItaliaTV | Verificato | Playlist originale | 576p | 1614 ms | Swiss WebTV |
-| Radio Kiss Kiss TV | Verificato | Playlist originale | 720p | 1403 ms | — |
-| Gambero Rosso | Verificato | OpenIPTVItaly | 1080p | 1455 ms | — |
+| TGCOM24 | Verificato | Free-TV Italia | 1080p | 438 ms | DuckKota globale, Swiss WebTV |
+| DMAX | Verificato | Playlist originale | 1080p | 725 ms | TvIt Italia |
+| Rai Storia | Verificato | Free-TV Italia | 1080p | 475 ms | — |
+| HGTV | Verificato | Playlist originale | 1080p | 527 ms | DuckKota globale, IPTV By Shovo, Swiss WebTV |
+| Radio 105 TV | Verificato | Playlist originale | 1080p | 1326 ms | TvIt Italia, OpenIPTVItaly |
+| Deejay TV HD | Verificato | Playlist originale | 1080p | 1429 ms | Swiss WebTV, CANALI-IPTV Italia |
+| RadioItaliaTV | Verificato | Playlist originale | 576p | 383 ms | Swiss WebTV |
+| Radio Kiss Kiss TV | Verificato | Playlist originale | 720p | 866 ms | — |
+| Gambero Rosso | Verificato | OpenIPTVItaly | 1080p | 1333 ms | — |
 | Rai Premium | Da verificare in Italia | — | — | — | — |
-| TV2000 | Verificato | Tundrak canali aggiuntivi | 1080p | 2389 ms | — |
-| LA7 Cinema | Verificato | TvIt Italia | 720p | 1570 ms | TVITALIA |
-| QVC | Verificato | Tundrak canali aggiuntivi | 720p | 2143 ms | — |
-| Warner TV | Verificato | TvIt Italia | 1080p | 1132 ms | — |
-| Giallo | Verificato | TvIt Italia | 1080p | 581 ms | Free-TV Italia |
+| TV2000 | Non verificato | — | — | — | — |
+| LA7 Cinema | Verificato | TvIt Italia | 720p | 1114 ms | TVITALIA |
+| QVC | Verificato | Tundrak canali aggiuntivi | 720p | 665 ms | — |
+| Warner TV | Verificato | TvIt Italia | 1080p | 1095 ms | — |
+| Giallo | Verificato | Free-TV Italia | 1080p | 426 ms | TvIt Italia |
 | Top Crime | Da verificare in Italia | — | — | — | — |
-| Boing | Verificato | iptv-org Italia | 720p | 993 ms | — |
+| Boing | Verificato | iptv-org Italia | 720p | 594 ms | — |
 | K2 | Da verificare in Italia | — | — | — | — |
 | Rai Gulp | Da verificare in Italia | — | — | — | — |
-| Rai Yoyo | Verificato | Swiss WebTV | 540p | 1996 ms | — |
+| Rai Yoyo | Verificato | Swiss WebTV | 540p | 1466 ms | — |
 | Frisbee | Da verificare in Italia | — | — | — | — |
-| Cartoonito | Verificato | iptv-org Italia | 720p | 932 ms | — |
-| Super! | Riserva precedente | Free-TV Italia | 720p | 1223 ms | — |
-| Italia 2 | Verificato | DuckKota Italia | 720p | 1782 ms | — |
-| Mediaset Extra | Verificato | Open TV Atlas Italia | 540p | 1980 ms | — |
-| Rai Scuola | Verificato | Free-TV Italia | 1080p | 1025 ms | — |
+| Cartoonito | Verificato | iptv-org Italia | 720p | 247 ms | — |
+| Super! | Verificato | nicolofajette/Canali | 720p | 1389 ms | giovanni69 Italia |
+| Italia 2 | Verificato | DuckKota Italia | 720p | 1174 ms | — |
+| Mediaset Extra | Verificato | Open TV Atlas Italia | 540p | 1276 ms | — |
+| Rai Scuola | Verificato | Free-TV Italia | 1080p | 458 ms | — |
 | Rai Sport + HD | Non verificato | — | — | — | — |
-| Discovery Turbo | Verificato | Tundrak canali aggiuntivi | 1080p | 760 ms | — |
-| Sportitalia | Verificato | giovanni69 Italia | 1080p | 685 ms | OpenIPTVItaly, TVITALIA, Swiss WebTV, TvIt Italia |
+| Discovery Turbo | Verificato | Tundrak canali aggiuntivi | 1080p | 267 ms | — |
+| Sportitalia | Verificato | giovanni69 Italia | 1080p | 384 ms | OpenIPTVItaly, TvIt Italia, TVITALIA, Swiss WebTV |
 | Supertennis | Da verificare in Italia | — | — | — | — |
-| ALMA TV | Verificato | TVITALIA | 576p | 3120 ms | Free-TV Italia |
-| R101 TV | Verificato | Free-TV Italia | 1080p | 2098 ms | Tundrak canali aggiuntivi |
+| ALMA TV | Verificato | Free-TV Italia | 576p | 2003 ms | TVITALIA |
+| R101 TV | Verificato | Free-TV Italia | 1080p | 1101 ms | Tundrak canali aggiuntivi |
 | Rai 4K (HbbTV) | Da verificare in Italia | — | — | — | — |
-| Padre Pio TV | Verificato | Tundrak canali aggiuntivi | 1080p | 1614 ms | — |
+| Padre Pio TV | Verificato | Tundrak canali aggiuntivi | 1080p | 1046 ms | — |
 | Rai Radio 2 Visual | Non verificato | — | — | — | — |
-| RADIOFRECCIA | Verificato | DuckKota Italia | 1080p | 1529 ms | Tundrak canali aggiuntivi |
+| RADIOFRECCIA | Verificato | DuckKota Italia | 1080p | 910 ms | Tundrak canali aggiuntivi, Free-TV Italia |
 | Byoblu | Da verificare in Italia | — | — | — | — |
-| RDS Social TV | Verificato | Tundrak canali aggiuntivi | 1080p | 937 ms | iptv-org Italia |
-| RADIO ZETA | Verificato | DuckKota Italia | 1080p | 1387 ms | Tundrak canali aggiuntivi |
-| Radio Capital TV | Verificato | Tundrak canali aggiuntivi | 720p | 1983 ms | — |
-| M2O TV | Verificato | Tundrak canali aggiuntivi | 1080p | 1968 ms | — |
-| Radio Montecarlo TV | Verificato | peppenamir Italia | 1080p | 2093 ms | Tundrak canali aggiuntivi, OpenIPTVItaly |
+| RDS Social TV | Verificato | Tundrak canali aggiuntivi | 1080p | 487 ms | iptv-org Italia |
+| RADIO ZETA | Verificato | DuckKota Italia | 1080p | 891 ms | Tundrak canali aggiuntivi, Free-TV Italia |
+| Radio Capital TV | Verificato | Tundrak canali aggiuntivi | 720p | 1255 ms | — |
+| M2O TV | Verificato | Tundrak canali aggiuntivi | 1080p | 1243 ms | — |
+| Radio Montecarlo TV | Verificato | peppenamir Italia | 1080p | 1316 ms | Tundrak canali aggiuntivi, OpenIPTVItaly |
 | RTV San Marino | Nessuna sorgente verificata | — | — | — | — |
 | Radio TV Serie A con RDS | Da verificare in Italia | — | — | — | — |
-| Il Sole 24 ORE TV | Verificato | Tundrak canali aggiuntivi | 1080p | 508 ms | — |
+| Il Sole 24 ORE TV | Verificato | Tundrak canali aggiuntivi | 1080p | 766 ms | — |
 | Sky Uno + | Nessuna sorgente verificata | — | — | — | — |
 | Sky Atlantic | Nessuna sorgente verificata | — | — | — | — |
 | Sky Serie | Nessuna sorgente verificata | — | — | — | — |
@@ -122,47 +122,47 @@ Playlist lette: 80 · Link testati: 384 · Canali verificati: 108/190
 | Sky Cinema Collection | Nessuna sorgente verificata | — | — | — | — |
 | Sky Cinema Suspense | Nessuna sorgente verificata | — | — | — | — |
 | Sky Cinema Uno +24 | Nessuna sorgente verificata | — | — | — | — |
-| Comedy Central | Verificato | dearbulut tutte | 720p | 2014 ms | dearbulut tutte |
-| MTV | Verificato | dearbulut tutte | 720p | 2157 ms | — |
-| CNN International | Verificato | dearbulut tutte | 1080p | 1290 ms | iptv-org globale |
-| Nickelodeon | Verificato | dearbulut tutte | 720p | 2104 ms | — |
+| Comedy Central | Verificato | dearbulut tutte | 720p | 1226 ms | dearbulut tutte |
+| MTV | Verificato | dearbulut tutte | 720p | 1225 ms | — |
+| CNN International | Verificato | iptv-org globale | 1080p | 775 ms | dearbulut tutte |
+| Nickelodeon | Verificato | dearbulut tutte | 720p | 1259 ms | — |
 | Nick Jr. | Nessuna sorgente verificata | — | — | — | — |
 | Disney Junior | Non verificato | — | — | — | — |
 | DeaKids | Nessuna sorgente verificata | — | — | — | — |
 | DeaJunior | Nessuna sorgente verificata | — | — | — | — |
 | Cartoon Network | Non verificato | — | — | — | — |
 | Boomerang | Nessuna sorgente verificata | — | — | — | — |
-| Eurosport 1 | Verificato | iptv-org globale | 1080p | 2021 ms | dearbulut tutte, iptv-org Italia |
-| Eurosport 2 | Verificato | iptv-org globale | 1080p | 2039 ms | dearbulut tutte, Open TV Atlas Italia |
-| Class CNBC | Verificato | Free-TV Italia | 1080p | 556 ms | — |
+| Eurosport 1 | Verificato | iptv-org globale | 1080p | 1230 ms | dearbulut tutte, iptv-org Italia |
+| Eurosport 2 | Verificato | iptv-org globale | 1080p | 1490 ms | dearbulut tutte, Open TV Atlas Italia |
+| Class CNBC | Verificato | Free-TV Italia | 1080p | 347 ms | — |
 | Milan TV | Nessuna sorgente verificata | — | — | — | — |
-| Inter TV | Verificato | iptv-org Italia | 1080p | 1027 ms | RubioTV Italia, dearbulut tutte |
+| Inter TV | Verificato | iptv-org Italia | 1080p | 561 ms | RubioTV Italia, dearbulut tutte |
 | DAZN 1 | Nessuna sorgente verificata | — | — | — | — |
 | DAZN 2 | Nessuna sorgente verificata | — | — | — | — |
 | Bike | Non verificato | — | — | — | — |
-| Horse TV | Verificato | OpenIPTVItaly | 720p | 393 ms | dearbulut tutte |
+| Horse TV | Verificato | dearbulut tutte | 720p | 372 ms | OpenIPTVItaly |
 | Caccia e Pesca | Nessuna sorgente verificata | — | — | — | — |
-| Discovery Italy | Verificato | OpenIPTVItaly | 1080p | 1116 ms | — |
+| Discovery Italy | Verificato | OpenIPTVItaly | 1080p | 748 ms | — |
 | Boing Plus | Non verificato | — | — | — | — |
-| Sky News | Verificato | iptv-org globale | ?p | 1185 ms | — |
-| ACI Sport TV | Verificato | nicolofajette/Canali | 720p | 2176 ms | OpenIPTVItaly |
+| Sky News | Verificato | iptv-org globale | ?p | 741 ms | — |
+| ACI Sport TV | Verificato | nicolofajette/Canali | 720p | 1665 ms | OpenIPTVItaly |
 | TRM h24 | Nessuna sorgente verificata | — | — | — | — |
-| Euronews Italiano | Verificato | FTA curate (iptv-org) | 720p | 1985 ms | — |
+| Euronews Italiano | Verificato | FTA curate (iptv-org) | 720p | 422 ms | — |
 | Canale Italia | Non verificato | — | — | — | — |
-| Virgin Radio TV | Verificato | Free-TV Italia | 1080p | 2393 ms | — |
-| Radio Italia Live | Verificato | Swiss WebTV | ?p | 1273 ms | — |
-| Telenorba | Verificato | Free-TV Italia | 1080p | 2467 ms | — |
+| Virgin Radio TV | Verificato | Free-TV Italia | 1080p | 1066 ms | — |
+| Radio Italia Live | Verificato | Swiss WebTV | ?p | 846 ms | — |
+| Telenorba | Verificato | Free-TV Italia | 1080p | 1702 ms | — |
 | Teledue | Nessuna sorgente verificata | — | — | — | — |
-| Telerama | Verificato | Free-TV Italia | 576p | 1548 ms | OpenIPTVItaly |
-| Tele Dehon | Verificato | OpenIPTVItaly | 1080p | 2427 ms | — |
+| Telerama | Verificato | Free-TV Italia | 576p | 992 ms | OpenIPTVItaly |
+| Tele Dehon | Verificato | OpenIPTVItaly | 1080p | 1605 ms | — |
 | Canale 7 Puglia | Nessuna sorgente verificata | — | — | — | — |
 | Delta TV | Verificato | iptv-org globale | ?p | 719 ms | — |
 | Teleregione Color | Non verificato | — | — | — | — |
-| Antenna Sud Extra | Verificato | Free-TV Italia | 720p | 1924 ms | — |
+| Antenna Sud Extra | Verificato | Free-TV Italia | 720p | 2216 ms | — |
 | 7 Gold Puglia | Nessuna sorgente verificata | — | — | — | — |
-| BTV | Verificato | dearbulut tutte | 1080p | 2132 ms | — |
-| La Nuova TV | Verificato | iptv-org Italia | 720p | 1262 ms | — |
-| Telesveva | Verificato | OpenIPTVItaly | ?p | 1471 ms | — |
+| BTV | Verificato | dearbulut tutte | 1080p | 2714 ms | — |
+| La Nuova TV | Verificato | iptv-org Italia | 720p | 724 ms | — |
+| Telesveva | Riserva precedente | OpenIPTVItaly | ?p | 1471 ms | — |
 | Tele Sud Puglia | Nessuna sorgente verificata | — | — | — | — |
 | Sky Cinema Due | Nessuna sorgente verificata | — | — | — | — |
 | Zona DAZN | Non verificato | — | — | — | — |
@@ -172,17 +172,17 @@ Playlist lette: 80 · Link testati: 384 · Canali verificati: 108/190
 | DAZN Serie A | Nessuna sorgente verificata | — | — | — | — |
 | DAZN Serie B | Nessuna sorgente verificata | — | — | — | — |
 | TRC Puglia | Nessuna sorgente verificata | — | — | — | — |
-| TeleMajg | Verificato | Free-TV Italia | 720p | 1652 ms | — |
+| TeleMajg | Verificato | Free-TV Italia | 720p | 1119 ms | — |
 | Teletrullo | Nessuna sorgente verificata | — | — | — | — |
 | Easy TV | Nessuna sorgente verificata | — | — | — | — |
 | Political TV | Nessuna sorgente verificata | — | — | — | — |
 | Mediterranea TV - Video M Italia | Nessuna sorgente verificata | — | — | — | — |
 | Canale 2 TV | Nessuna sorgente verificata | — | — | — | — |
 | Amica 9 | Nessuna sorgente verificata | — | — | — | — |
-| Azzurra TV Italia | Verificato | Open TV Atlas Italia | 576p | 3811 ms | — |
+| Azzurra TV Italia | Verificato | Open TV Atlas Italia | 576p | 3125 ms | — |
 | StarTV | Nessuna sorgente verificata | — | — | — | — |
-| Studio 100 | Verificato | Free-TV Italia | 1080p | 1034 ms | — |
-| Tele Foggia | Verificato | Free-TV Italia | 720p | 1691 ms | — |
+| Studio 100 | Verificato | Free-TV Italia | 1080p | 1304 ms | — |
+| Tele Foggia | Verificato | Free-TV Italia | 720p | 1069 ms | — |
 | Cittadella TV | Nessuna sorgente verificata | — | — | — | — |
 | SI SoloCalcio HD | Nessuna sorgente verificata | — | — | — | — |
 | SI Motori HD | Nessuna sorgente verificata | — | — | — | — |
