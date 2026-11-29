@@ -23,6 +23,7 @@ DIRS=[
  ("Free-Codecs","https://www.free-codecs.com/app/iptv-finder/playlist/?c=it"),
  ("IPTVTips","https://www.iptvtips.com/it/lista-m3u-canali-italiani"),
  ("IPTV-org project","https://github.com/iptv-org/iptv"),
+ ("Gazibo TV (IPTV-org frontend; not independent source)","https://github.com/wadekarg/Gazibo-TV"),
  ("Free-TV project","https://github.com/Free-TV/IPTV"),
  ("Tivùsat channel directory","https://www.tivusat.tv/canali/canali-televisivi.aspx"),
  ("RaiPlay live directory","https://www.raiplay.it/dirette/"),
