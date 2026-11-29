@@ -90,7 +90,7 @@ export function measuredSources(audit,review,policy,geo={},now=Date.now()){
          (policy.blocked_by_channel?.[cid]||[]).includes(s.url)||
          (Object.hasOwn(policy.approved_only||{},cid)&&!policy.approved_only[cid].includes(s.url)))continue;
       const age=now-Date.parse(s.checked_at);
-      if(!Number.isFinite(age)||age<0||age>=AUDIT_AGE||s.retained||
+      if(!Number.isFinite(age)||age<0||age>=AUDIT_AGE||
          s.playback_ready!==true||s.has_audio!==true||s.has_video!==true||
          s.content_status!=="no_high_confidence_flag"||!(s.sampled_frames>=3)||
          !(Number(s.playback_height)>0))continue;
@@ -104,7 +104,7 @@ export function measuredSources(audit,review,policy,geo={},now=Date.now()){
   const num=(v,f=0)=>Number.isFinite(Number(v))&&v!=null?Number(v):f;
   // Clean first attempt before a recovered timeout; then actual resolution,
   // consecutive successes, compatibility and measured probe duration.
-  const cmp=(a,b)=>(num(a.attempts,1)-num(b.attempts,1))||
+  const cmp=(a,b)=>(Number(!!a.retained)-Number(!!b.retained))||(num(a.attempts,1)-num(b.attempts,1))||
     (num(b.playback_height)-num(a.playback_height))||
     (num(b.success_runs)-num(a.success_runs))||
     (Number(b.video_codec==="h264"&&b.audio_codec==="aac")-Number(a.video_codec==="h264"&&a.audio_codec==="aac"))||
@@ -116,7 +116,59 @@ export function measuredSources(audit,review,policy,geo={},now=Date.now()){
   }
   return out;
 }
-const auditedEntry=s=>({name:s.name,id:"",logo:"",info:"#EXTINF:-1,"+s.name,opts:[],source:"Diretta TV · verificata",url:s.url,measured:s});
+// Conservative recovery: verified broadcaster routes only, never unknown
+// playlist URLs or routes requiring third-party identity corroboration.
+const LOCAL_CHANNELS=new Set(["tvip_1_rai-1-hd","tvip_2_rai-2-hd","tvip_3_rai-3-hd","tvip_101_rai-4k-hbbtv","tvip_21_rai-4","tvip_23_rai-5","tvip_24_rai-movie","tvip_54_rai-storia","tvip_4_rete-4-hd","tvip_5_canale-5-hd","tvip_6_italia-1-hd","tvip_20_20-mediaset-hd","tvip_22_iris","tvip_27_27-twentyseven","tvip_30_la5","tvip_34_cine34","tvip_35_focus","tvip_39_top-crime","tvip_40_boing","tvip_46_cartoonito","tvip_49_italia-2","tvip_55_mediaset-extra","tvip_11_radionorba-tv","tvip_14_antenna-sud","tvip_28_tv2000"]);
+const LOCAL_DATE=Date.parse("2026-11-28T09:20:42Z");
+const recoverableFailures=new Set(["http_403","http_302","http_502","http_503","http_504","ffprobe_error","ffprobe_timeout","manifest_unavailable","decode_timeout","decode_failed","short_sample"]);
+export function recoverSources(measured,audit,legacy,review,policy,geo={},now=Date.now()){
+  const owners=new Map();
+  for(const [cid,urls] of Object.entries(review.channels||{}))for(const url of new Set(urls)){
+    if(!owners.has(url))owners.set(url,new Set());owners.get(url).add(cid);
+  }
+  const approved=(cid,url)=>{
+    let u;try{u=new URL(url);}catch{return false;}
+    return u.protocol==="https:"&&!u.username&&!u.password&&!u.search&&!u.hash&&
+      owners.get(url)?.size===1&&owners.get(url).has(cid)&&
+      !review.identity_required?.[cid]?.[url]&&
+      !(policy.blocked_hosts||[]).includes(u.hostname)&&
+      !(policy.blocked_by_channel?.[cid]||[]).includes(url)&&
+      (!Object.hasOwn(policy.approved_only||{},cid)||policy.approved_only[cid].includes(url));
+  };
+  const localOfficial=(cid,url)=>{
+    if(!approved(cid,url))return false;
+    const u=new URL(url);
+    return (cid.includes("_rai-")||cid.includes("_rai_"))&&/^(?:rai[a-z0-9]+-live|raievent[0-9]+-elem-live)\.akamaized\.net$/.test(u.hostname)||
+      /^(?:live[0-9]+(?:-seg|-col)?\.msf\.cdn\.mediaset\.net|live[0-9]+-mediaset-it\.akamaized\.net)$/.test(u.hostname)||
+      (cid==="tvip_11_radionorba-tv"&&u.hostname==="router.xdevel.com")||
+      (cid==="tvip_14_antenna-sud"&&u.hostname==="live-antennasud.cdn.netrw.it")||
+      (cid==="tvip_28_tv2000"&&u.hostname==="hls-live-tv2000.akamaized.net");
+  };
+  for(const [cid,ch] of Object.entries(audit.channels||{})){
+    const key=canonicalKey(ch.name||legacy.channels?.[cid]?.name||"",geo);
+    if(!key||measured.has(key))continue;
+    const failures=Object.keys(ch.audit?.failed||{});
+    // Never downgrade a positive content/identity rejection or a known dead/protected route.
+    if(failures.some(x=>!recoverableFailures.has(x)))continue;
+    const recent=(legacy.channels?.[cid]?.verified||[]).filter(s=>{
+      const age=now-Date.parse(s.playback_checked_at||"");
+      return approved(cid,s.url)&&!s.stale&&Number.isFinite(age)&&age>=0&&age<AUDIT_AGE&&
+        s.playback_ready===true&&s.has_audio===true&&s.has_video===true&&Number(s.playback_height)>0;
+    }).sort((a,b)=>Number(b.playback_height)-Number(a.playback_height)||Number(b.success_runs||0)-Number(a.success_runs||0)||Number(a.startup_ms||60000)-Number(b.startup_ms||60000));
+    if(recent.length){measured.set(key,[{...recent[0],key,name:ch.name||legacy.channels[cid].name,tier:"recent_av"}]);continue;}
+    // Previously reported local A/V at channel level. The historic report does
+    // not bind numbered routes to URLs, so do NOT assert a measured resolution.
+    // Temporary direct broadcaster candidate only; no proxy, token, spoofing
+    // or workaround. Expires unless fresh evidence is obtained.
+    if(!LOCAL_CHANNELS.has(cid)||now<LOCAL_DATE||now-LOCAL_DATE>72*3600000)continue;
+    const routes=(review.channels?.[cid]||[]).filter(url=>localOfficial(cid,url));
+    const url=routes.find(u=>u.endsWith("/manifest.mpd"))||routes[0];
+    if(url)measured.set(key,[{key,name:ch.name||legacy.channels?.[cid]?.name,url,playback_height:0,tier:"local_candidate"}]);
+  }
+  return measured;
+}
+const qualityLabel=s=>s.tier==="local_candidate"?"Diretta emittente · prova locale necessaria":s.tier==="recent_av"?s.playback_height+"p · A/V recente, verifica visiva non conclusiva":s.playback_height+"p · audio/video verificati";
+const auditedEntry=s=>({name:s.name,id:"",logo:"",info:"#EXTINF:-1,"+s.name,opts:[],source:"Diretta TV",url:s.url,measured:s});
 
 // Short per-isolate cache; requests still require the access token.
 let cached;
@@ -128,9 +180,9 @@ async function getCatalogue(env){
     const s=await readState(env);
     const allowed=new Set(configured.map(x=>x.name));
     const geo=s.geo||{};
-    const [audit,review,policy]=await Promise.all(["audited-streams.json","source-identity-review.json","source-quarantine.json"].map(auditJson));
+    const [audit,review,policy,legacy]=await Promise.all(["audited-streams.json","source-identity-review.json","source-quarantine.json","verified-streams.json"].map(auditJson));
     if(!audit.channels||!review.channels||!Array.isArray(policy.blocked_hosts)||!policy.blocked_by_channel||!policy.approved_only)throw Error("Invalid audit");
-    const measured=measuredSources(audit,review,policy,geo);
+    const measured=recoverSources(measuredSources(audit,review,policy,geo),audit,legacy,review,policy,geo);
     const lists=Object.fromEntries(Object.entries(s.lists).filter(([k])=>allowed.has(k)));
     lists["__verified_audit__"]=[...measured.values()].flat().map(auditedEntry);
     const original=combine({geo,lists});
@@ -146,14 +198,14 @@ async function getCatalogue(env){
   cached={key,binding:env.PLAYLISTS,until:now+20000,promise};
   try{return await promise;}catch(e){if(cached?.promise===promise)cached=undefined;throw e;}
 }
-const manifest={id:"it.personal.tvitaliacomplete",version:"1.7.0",name:"TV Italia Complete",description:"Una diretta per canale, selezionata da audit audio/video recenti e risoluzione misurata.",types:["tv"],resources:["catalog","meta","stream"],idPrefixes:["tvic:"],catalogs:[{type:"tv",id:"italia",name:"TV Italia Complete",extra:[{name:"search",isRequired:false}]}]};
+const manifest={id:"it.personal.tvitaliacomplete",version:"1.7.1",name:"TV Italia Complete",description:"Una diretta per canale; priorità agli audit A/V, recupero prudente delle fonti emittente.",types:["tv"],resources:["catalog","meta","stream"],idPrefixes:["tvic:"],catalogs:[{type:"tv",id:"italia",name:"TV Italia Complete",extra:[{name:"search",isRequired:false}]}]};
 function brand(g,origin){
   const asset=BRAND_ASSETS[g.key];
   const original=asset?.logo||g.poster||undefined;
   // Only public branding is served on this path. No private addon token.
   return {poster:asset?origin+asset.path+"?v=167":(g.publicLogo?posterUrl(g.publicLogo):undefined)||original,logo:original};
 }
-const meta=(g,origin)=>({id:g.id,type:"tv",name:g.number+" · "+g.name,...brand(g,origin),posterShape:"square",description:g.entries[0].measured.playback_height+"p · audio/video verificati"});
+const meta=(g,origin)=>({id:g.id,type:"tv",name:g.number+" · "+g.name,...brand(g,origin),posterShape:"square",description:qualityLabel(g.entries[0].measured)});
 async function handle(req,env){
   const u=new URL(req.url),parts=u.pathname.split("/").filter(Boolean);
   if(!env.ACCESS_TOKEN||env.ACCESS_TOKEN.length<32||parts.shift()!==env.ACCESS_TOKEN)return json({error:"Not found"},404);
@@ -173,7 +225,7 @@ async function handle(req,env){
     let id;try{id=decodeURIComponent(m[2]);}catch{return json({error:"ID non valido"},400);}
     const legacyKey=canonicalKey(id.replace(/^tvic:/,""),s.geo||{});
     const g=data.groups.find(x=>x.id===m[2]||decodeURIComponent(x.id)===id||x.id===id||x.key===legacyKey);
-    return m[1]==="meta"?json({meta:g?meta(g,u.origin):null}):json({streams:g?.entries.slice(0,1).map(e=>({name:"Diretta TV · migliore verificata",title:e.name+" · "+e.measured.playback_height+"p · audio/video verificati",url:e.url,behaviorHints:{notWebReady:true}}))||[]});
+    return m[1]==="meta"?json({meta:g?meta(g,u.origin):null}):json({streams:g?.entries.slice(0,1).map(e=>({name:"Diretta TV · migliore disponibile",title:e.name+" · "+qualityLabel(e.measured),url:e.url,behaviorHints:{notWebReady:true}}))||[]});
   }return json({error:"Not found"},404);
 }
 export default {fetch:handle,scheduled(_e,env,ctx){const i=Math.floor(new Date(_e.scheduledTime).getUTCMinutes()/12);ctx.waitUntil(refreshShard(env,i));}};
