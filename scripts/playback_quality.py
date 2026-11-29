@@ -3,7 +3,7 @@
 
 Run after nightly_check.py. An HTTPS URL returning a manifest is NOT proof
 that video/audio can be decoded; a stream labelled 'playback_ready' must
-expose both video and audio packets to FFprobe. The runner is outside Italy:
+expose sustained decoded audio and video frames to FFprobe. The runner is outside Italy:
 geo-denied results remain unconfirmed backups, never labelled playable.
 """
 from __future__ import annotations
@@ -37,17 +37,42 @@ def packet_tracks(data):
     return video, audio
 
 
-def probe_stream(url: str, *, extended: bool = False) -> dict:
-    """Inspect actual *packets*, not only manifest metadata.
+def decoded_tracks(data):
+    """Require sustained decoded frames, not merely advertised tracks or packets."""
+    by_index = {}
+    for frame in data.get('frames', []):
+        try:
+            stamp = float(frame['best_effort_timestamp_time'])
+            if not __import__('math').isfinite(stamp):
+                continue
+        except (KeyError, TypeError, ValueError):
+            continue
+        if frame.get('media_type') == 'audio' and int(frame.get('nb_samples') or 0) <= 0:
+            continue
+        by_index.setdefault(frame.get('stream_index'), []).append(stamp)
+    def duration(stream):
+        times = by_index.get(stream.get('index'), [])
+        return max(times) - min(times) if len(times) >= 10 else 0
+    videos = [s for s in data.get('streams', []) if s.get('codec_type') == 'video'
+              and int(s.get('height') or 0) > 0 and duration(s) >= 2]
+    audios = [s for s in data.get('streams', []) if s.get('codec_type') == 'audio'
+              and duration(s) >= 2]
+    v = max(videos, key=lambda s: int(s.get('height') or 0), default=None)
+    a = next((s for s in audios if s.get('codec_name') == 'aac'), None) or next(iter(audios), None)
+    return v, a, round(min(duration(v), duration(a)), 2) if v and a else 0
 
-    FFprobe opens the stream and reads up to 2s of audio/video packets.
+
+def probe_stream(url: str, *, extended: bool = False) -> dict:
+    """Inspect actual decoded audio and video frames, not only metadata.
+
+    FFprobe opens the stream and decodes a short sample of audio/video frames.
     Failures do not prove the stream unavailable on a different network.
     """
     start = time.monotonic()
     result = {
         'playback_ready': False, 'has_video': False, 'has_audio': False,
         'startup_ms': None, 'probe_ms': None, 'video_codec': None,
-        'audio_codec': None, 'playback_height': 0, 'reason': 'unknown'
+        'audio_codec': None, 'playback_height': 0, 'decode_verified': False, 'sample_seconds': 0, 'reason': 'unknown'
     }
     try:
         u = urllib.parse.urlsplit(url)
@@ -60,32 +85,34 @@ def probe_stream(url: str, *, extended: bool = False) -> dict:
             '-rw_timeout', '18000000' if extended else '8000000',
             '-probesize', '2097152' if extended else '524288',
             '-analyzeduration', '8000000' if extended else '2500000',
-            '-read_intervals', '%+5' if extended else '%+2',
+            '-read_intervals', '%+10' if extended else '%+6',
             '-show_entries',
-            'stream=index,codec_type,codec_name,width,height:packet=stream_index',
-            '-of', 'json', url
+            'stream=index,codec_type,codec_name,width,height:frame=stream_index,media_type,best_effort_timestamp_time,nb_samples',
+            '-show_frames', '-of', 'json', url
         ]
         run = subprocess.run(
             cmd, capture_output=True, text=True, timeout=EXTENDED_FFPROBE_TIMEOUT if extended else FFPROBE_TIMEOUT,
             check=False
         )
         result['probe_ms'] = int((time.monotonic() - start) * 1000)
-        if run.returncode != 0 or not run.stdout.strip():
+        if run.returncode != 0 or run.stderr.strip() or not run.stdout.strip():
             result['reason'] = 'ffprobe_error'
             return result
         data = json.loads(run.stdout)
-        video, audio = packet_tracks(data)
+        video, audio, seconds = decoded_tracks(data)
+        result['sample_seconds'] = seconds
+        result['decode_verified'] = video is not None and audio is not None
         result['has_video'] = video is not None
         result['has_audio'] = audio is not None
         result['video_codec'] = video.get('codec_name') if video else None
         result['audio_codec'] = audio.get('codec_name') if audio else None
         result['playback_height'] = int((video or {}).get('height') or 0)
         result['playback_ready'] = result['has_video'] and result['has_audio']
-        result['reason'] = 'audio_video_packets' if result['playback_ready'] else (
+        result['reason'] = 'audio_video_decoded' if result['playback_ready'] else (
             'video_only' if result['has_video'] else 'audio_only' if
             result['has_audio'] else 'no_packets'
         )
-        # Probe time includes analysis of up to two seconds of media: use as a
+        # Probe time includes analysis of a short decoded media sample: use as a
         # comparative speed indicator, not as literal time-to-first-frame.
         result['startup_ms'] = result['probe_ms'] if result['playback_ready'] else None
     except subprocess.TimeoutExpired:
