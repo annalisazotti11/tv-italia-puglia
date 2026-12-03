@@ -111,7 +111,7 @@ jobs:
             : steps.production_verification === 'failure' ? 'production_verification'
             : 'simple_playlist_deployment';
           const data = {
-            version: '5.2.0',
+            version: '5.2.1',
             status: process.env.RUN_RESULT || 'unknown',
             stage,
             steps,
