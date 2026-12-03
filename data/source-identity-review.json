@@ -232,7 +232,8 @@
       "https://live02-seg.msf.cdn.mediaset.net/live/ch-i1/i1-clr.isml/index.m3u8",
       "https://live03-col.msf.cdn.mediaset.net/live/ch-i1/i1-clr.isml/manifest.mpd",
       "https://live2-mediaset-it.akamaized.net/content/hls_h0_clr_vos/live/channel(i1)/index.m3u8",
-      "https://live3-mediaset-it.akamaized.net/Content/hls_h0_clr_vos/live/channel(i1)/index.m3u8"
+      "https://live3-mediaset-it.akamaized.net/Content/hls_h0_clr_vos/live/channel(i1)/index.m3u8",
+      "https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/italia_1/live.livx/playlist.m3u8"
     ],
     "tvip_70_radioitaliatv": [
       "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioitaliaTV/master.m3u8",
@@ -474,6 +475,23 @@
       "page": "https://www.canale7.tv/",
       "status": "channel_scoped_av_and_identity_checked",
       "note": "2026-12-03: exact HLS source on broadcaster homepage, TG7 Allnews from Castellana and CANALE 7 HD logo; H.264 720p and AAC."
+    }
+  },
+  "manual_user_overrides": {
+    "tvip_6_italia-1-hd": {
+      "url": "https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/italia_1/live.livx/playlist.m3u8",
+      "source": "iptv-org Italia (playlist community)",
+      "channel_label": "Italia 1 HD (720p), tvg-id Italia1.it@HD",
+      "technical_verification": {
+        "status": "audio_video_decoded",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "height": 720,
+        "success_runs": 30,
+        "last_checked": "2026-12-03T00:37:20.236615Z"
+      },
+      "identity_caveat": "L'etichetta e il tvg-id provengono dalla playlist upstream; non è registrata una verifica visiva indipendente del logo/contenuto.",
+      "rights_caveat": "La provenienza contrattuale e i diritti di redistribuzione non sono stati verificati. Sorgente community, non ufficiale; inserita su esplicita richiesta dell'utente il 03/12/2026."
     }
   }
 }

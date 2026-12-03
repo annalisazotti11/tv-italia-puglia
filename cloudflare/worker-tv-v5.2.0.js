@@ -1,19 +1,17 @@
 
-// TV Italia + Puglia 5.2.1 — playlist IPTV-org e integrazioni pubbliche
+// TV Italia + Puglia 5.2.2 — Italia 1 HLS diretto
 // Una sola sorgente per canale, preferendo la playlist principale.
 // Nessun audit remoto di riproduzione richiesto per mostrare il catalogo.
 
-const VERSION = '5.2.1';
+const VERSION = '5.2.2';
 const C5_ID = 'tvip_5_canale-5-hd';
 const R4_ID = 'tvip_4_rete-4-hd';
 const I1_ID = 'tvip_6_italia-1-hd';
 const R4_OFFICIAL_PAGE = 'https://mediasetinfinity.mediaset.it/diretta/rete4_cR4';
 const C5_OFFICIAL_PAGE = 'https://mediasetinfinity.mediaset.it/diretta/canale5_cC5';
-const I1_OFFICIAL_PAGE = 'https://mediasetinfinity.mediaset.it/diretta/italia1_cI1';
 const OFFICIAL_EXTERNAL = Object.freeze({
   [C5_ID]: C5_OFFICIAL_PAGE,
-  [R4_ID]: R4_OFFICIAL_PAGE,
-  [I1_ID]: I1_OFFICIAL_PAGE
+  [R4_ID]: R4_OFFICIAL_PAGE
 });
 function officialExternalUrl(id) {
   return OFFICIAL_EXTERNAL[id] || null;
@@ -511,7 +509,15 @@ async function streams(snap,id) {
     });
   }
   const s=sourceList(snap,id)[0];
-  const result=s?[{name:'Diretta TV · '+s.source,description:'Sorgente configurata · '+s.kind+' · riproduzione non verificata in tempo reale',url:s.url,behaviorHints:{notWebReady:true}}]:[];
+  const isItalia1 = id === I1_ID;
+  const result=s?[{
+    name:'Diretta TV · '+s.source,
+    description:isItalia1
+      ? 'Sorgente community HLS IPTV-org · riproduzione diretta in Nuvio · non ufficiale.'
+      : 'Sorgente configurata · '+s.kind+' · riproduzione non verificata in tempo reale',
+    url:s.url,
+    behaviorHints:{notWebReady:true}
+  }]:[];
   return reply({streams:result,cacheMaxAge:0,sourceCount:result.length});
 }
 
