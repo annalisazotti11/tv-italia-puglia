@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "entryCount": 369,
+  "channels": {
+    "tvip_145_padre-pio-tv": {
+      "url": "https://600f07e114306.streamlock.net/PadrePioTV/livestream/playlist.m3u8",
+      "tvgId": "PadrePioTV.it@SD"
+    },
+    "tvip_20_20-mediaset-hd": {
+      "url": "https://live3-mediaset-it.akamaized.net/Content/hls_h0_clr_vos/live/channel(lb)/index.m3u8",
+      "tvgId": "20.it@SD"
+    },
+    "tvip_22_iris": {
+      "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-ki/ki-clr.isml/index.m3u8",
+      "tvgId": "Iris.it@HD"
+    },
+    "tvip_258_radiofreccia": {
+      "url": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S3160845/0tuSetc8UFkF/playlist_video.m3u8",
+      "tvgId": "Radiofreccia.it@SD"
+    },
+    "tvip_266_radio-zeta": {
+      "url": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S9346184/XEx1LqlYbNic/playlist_video.m3u8",
+      "tvgId": "RadioZeta.it@SD"
+    },
+    "tvip_27_27-twentyseven": {
+      "url": "https://live03-col.msf.cdn.mediaset.net/live/ch-ts/ts-clr.isml/manifest.mpd",
+      "tvgId": "Twentyseven.it@HD"
+    },
+    "tvip_28_tv2000": {
+      "url": "https://hls-live-tv2000.akamaized.net/hls/live/2028510/tv2000/master.m3u8",
+      "tvgId": "TV2000.it@SD"
+    },
+    "tvip_31_real-time": {
+      "url": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/REALTIME/CMAF/index.m3u8",
+      "tvgId": "RealTime.it@SD"
+    },
+    "tvip_32_qvc": {
+      "url": "https://qrg.akamaized.net/hls/live/2017383/lsqvc1it/master.m3u8",
+      "tvgId": "QVC.it@SD"
+    },
+    "tvip_33_food-network": {
+      "url": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/FOODNETWORK/CMAF/index.m3u8",
+      "tvgId": "FoodNetwork.it@SD"
+    },
+    "tvip_34_cine34": {
+      "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-b6/b6-clr.isml/index.m3u8",
+      "tvgId": "Cine34.it@HD"
+    },
+    "tvip_36_rtl-102-5": {
+      "url": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tbbP8T1ZRPBL/playlist_video.m3u8",
+      "tvgId": "RTL1025TV.it@SD"
+    },
+    "tvip_38_giallo": {
+      "url": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/GIALLO/CMAF/index.m3u8",
+      "tvgId": "Giallo.it@SD"
+    },
+    "tvip_39_top-crime": {
+      "url": "https://live3-mediaset-it.akamaized.net/content/hls_h0_clr_vos/live/channel(lt)/index.m3u8",
+      "tvgId": "TopCrime.it@SD"
+    },
+    "tvip_47_super": {
+      "url": "https://495c5a85d9074f29acffeaea9e0215eb.msvdn.net/super/super_main/super_main_hbbtv/playlist.m3u8",
+      "tvgId": "Super.it@SD"
+    },
+    "tvip_48_rai-news-24": {
+      "url": "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8",
+      "tvgId": "RaiNews24.it@SD"
+    },
+    "tvip_49_italia-2": {
+      "url": "https://live3-mediaset-it.akamaized.net/Content/hls_h0_clr_vos/live/channel(i2)/index.m3u8",
+      "tvgId": "Italia2.it@SD"
+    },
+    "tvip_51_tgcom24": {
+      "url": "https://live2-mediaset-it.akamaized.net/Content/hls_h0_clr_vos/live/channel(kf)/index.m3u8",
+      "tvgId": "TGCom24.it@SD"
+    },
+    "tvip_52_dmax": {
+      "url": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/DMAX/CMAF/index.m3u8",
+      "tvgId": "DMAX.it@SD"
+    },
+    "tvip_55_mediaset-extra": {
+      "url": "https://live3-mediaset-it.akamaized.net/Content/hls_h0_clr_vos/live/channel(kq)/index.m3u8",
+      "tvgId": "MediasetExtra.it@SD"
+    },
+    "tvip_56_hgtv": {
+      "url": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/HGTV/CMAF/index.m3u8",
+      "tvgId": "HGTV.it@SD"
+    },
+    "tvip_59_discovery-turbo": {
+      "url": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/TURBO/CMAF/index.m3u8",
+      "tvgId": "DiscoveryTurbo.it@SD"
+    },
+    "tvip_5_canale-5-hd": {
+      "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-c5/c5-clr.isml/index.m3u8",
+      "tvgId": "Canale5.it@HD"
+    },
+    "tvip_69_deejay-tv-hd": {
+      "url": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S85984808/sMO0tz9Sr2Rk/playlist.m3u8",
+      "tvgId": "DeejayTV.it@SD"
+    },
+    "tvip_6_italia-1-hd": {
+      "url": "https://live3-mediaset-it.akamaized.net/Content/hls_h0_clr_vos/live/channel(i1)/index.m3u8",
+      "tvgId": "Italia1.it@SD"
+    },
+    "tvip_713_radio-capital-tv": {
+      "url": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S35394734/Z6U2wGoDYANk/playlist.m3u8",
+      "tvgId": "RadioCapitalTiVu.it@HD"
+    },
+    "tvip_715_m2o-tv": {
+      "url": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S62628868/uhdWBlkC1AoO/playlist.m3u8",
+      "tvgId": "m2oTV.it@SD"
+    },
+    "tvip_9_nove": {
+      "url": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/NOVE/CMAF/index.m3u8",
+      "tvgId": "Nove.it@SD"
+    },
+    "tvip_puglia_la_nuova_tv": {
+      "url": "https://5dcabf026b188.streamlock.net/lanuovatvbas/livestream/playlist.m3u8",
+      "tvgId": "LaNuovaTV.it@SD"
+    },
+    "tvip_puglia_telerama": {
+      "url": "https://58d921499d3d3.streamlock.net/TeleRama/livestream/playlist.m3u8",
+      "tvgId": "TeleRama.it@SD"
+    },
+    "tvip_sat_aci_sport_tv": {
+      "url": "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8",
+      "tvgId": "ACISportTV.it@SD"
+    }
+  },
+  "updated": "2026-12-03T08:25:32.087580+00:00"
+}

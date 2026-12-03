@@ -2,8 +2,6 @@ name: TV Italia + Puglia - pilota identità contenuto
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '37 * * * *'
   push:
     branches: [main]
     paths:
@@ -12,7 +10,6 @@ on:
       - 'data/content-identity-pilot-config.json'
       - 'data/source-quarantine.json'
       - 'data/source-identity-review.json'
-      - '.github/workflows/content-identity-pilot.yml'
 
 permissions:
   contents: read

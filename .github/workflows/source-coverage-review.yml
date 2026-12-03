@@ -1,14 +1,11 @@
 name: TV Italia + Puglia - copertura nuove playlist
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '47 4 * * *'
   push:
     branches: [main]
     paths:
       - 'scripts/source_coverage_review.py'
       - 'data/playlist-sources.json'
-      - '.github/workflows/source-coverage-review.yml'
 permissions:
   contents: read
 concurrency:

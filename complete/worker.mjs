@@ -167,29 +167,12 @@ const auditedEntry=s=>({name:s.name,id:"",logo:"",info:"#EXTINF:-1,"+s.name,opts
 
 // One public index, one curated supplement per channel. No remote playback
 // audit, timestamp expiration or private playlist imports in this mode.
-const PRIMARY_CACHE_KEY="complete-simple-primary-v1";
-async function primaryState(env){
-  const previous=await env.PLAYLISTS.get(PRIMARY_CACHE_KEY,"json").catch(()=>null);
-  if(previous?.entries?.length&&Date.now()-Date.parse(previous.updated)<15*60000)
-    return previous;
-  try{
-    const r=await fetch(PRIMARY,{signal:AbortSignal.timeout(10000),cf:{cacheTtl:900}});
-    if(!r.ok)throw Error("HTTP "+r.status);
-    const entries=parse(await r.text(),"IPTV-org Italia",PRIMARY);
-    if(!entries.length)throw Error("Empty playlist");
-    const state={entries,updated:new Date().toISOString()};
-    await env.PLAYLISTS.put(PRIMARY_CACHE_KEY,JSON.stringify(state)).catch(()=>{});
-    return state;
-  }catch{
-    return {entries:previous?.entries||[],updated:previous?.updated||null,retained:!!previous?.entries?.length,error:"Playlist temporarily unavailable"};
-  }
-}
 export function simpleEntries(config,review,policy,primary){
   if(config?.schema!==1||config.primary!==PRIMARY||!config.channels||
       review?.schema!==1||!review.channels||policy?.schema!==1||
       !Array.isArray(policy.blocked_hosts)||!policy.blocked_by_channel||!policy.approved_only)
     throw Error("Invalid configuration");
-  const primaryUrls=new Set(primary.map(e=>e.url));
+
   const owners=new Map(),ambiguous=new Set();
   for(const [cid,urls] of Object.entries(review.channels)){
     for(const url of urls){
@@ -201,17 +184,26 @@ export function simpleEntries(config,review,policy,primary){
   for(const [cid,ch] of Object.entries(config.channels)){
     const allowed=url=>{
       let u;try{u=new URL(url);}catch{return false;}
-      return u.protocol==="https:"&&!u.username&&!u.password&&!u.search&&!u.hash&&
+      let permittedQuery=!u.search;
+      if(u.search&&cid==="tvip_8_tv8"&&u.hostname==="hlslive-web-gcdn-skycdn-it.akamaized.net"&&u.pathname==="/TACT/11223/tv8web/master.m3u8"){
+        const params=[...u.searchParams];
+        const stamp=params.length===1 && ["hdnts","hdnea"].includes(params[0][0]) &&
+          /^st=(\d{10})~exp=(\d{10})~acl=\/\*~hmac=[a-f0-9]{64}$/i.exec(params[0][1]);
+        const now=Date.now()/1000;
+        permittedQuery=!!stamp && Number(stamp[1])<=now+300 && Number(stamp[2])>now+600;
+      }
+      return u.protocol==="https:"&&!u.username&&!u.password&&permittedQuery&&!u.hash&&
         (!u.port||u.port==="443")&&!/^[\d.]+$|^\[|(?:^|\.)(?:localhost|local|internal)$/.test(u.hostname)&&
         !ambiguous.has(url)&&(review.channels[cid]||[]).includes(url)&&
         !Object.hasOwn(review.identity_required?.[cid]||{},url)&&
         !policy.blocked_hosts.includes(u.hostname)&&!(policy.blocked_by_channel[cid]||[]).includes(url)&&
         (!Object.hasOwn(policy.approved_only,cid)||policy.approved_only[cid].includes(url));
     };
-    const options=(review.channels[cid]||[]).filter(url=>primaryUrls.has(url)&&allowed(url));
-    const url=(options.includes(ch.supplement)?ch.supplement:options[0])||(allowed(ch.supplement)?ch.supplement:null);
+    const primaryUrl=primary?.[cid]?.url;
+    const main=allowed(primaryUrl);
+    const url=main?primaryUrl:allowed(ch.supplement)?ch.supplement:null;
     if(!url)continue;
-    const source=primaryUrls.has(url)?"IPTV-org Italia":"Integrazione emittente/CDN revisionata";
+    const source=main?"IPTV-org Italia":"Integrazione emittente/CDN revisionata";
     const name=String(ch.name||"").replace(/[\r\n"]/g,"").trim();
     if(!name)continue;
     const number=String(ch.number||"").replace(/[^0-9]/g,"");
@@ -226,20 +218,20 @@ async function getCatalogue(env){
   if(cached?.binding===env.PLAYLISTS&&cached.until>now)return cached.promise;
   const promise=(async()=>{
     const [primary,config,review,policy,epg]=await Promise.all([
-      primaryState(env),auditJson("simple-playlist.json"),auditJson("source-identity-review.json"),
+      auditJson("primary-selection.json").catch(()=>null),auditJson("simple-playlist.json"),auditJson("source-identity-review.json"),
       auditJson("source-quarantine.json"),auditJson("epg-guide.json").catch(()=>null)]);
-    const entries=simpleEntries(config,review,policy,primary.entries);
+    const entries=simpleEntries(config,review,policy,primary?.channels);
     const geo={};
-    const original=combine({geo,lists:{selected:entries}},{includeBuiltins:false});
+    const original=combine({geo,lists:{selected:entries}},{includeBuiltins:false,configuredLineup:true});
     const groups=original.groups.map(g=>({...g,entries:g.entries.slice(0,1)}));
     const data={...original,groups,entries:groups.map(g=>({...g.entries[0],number:g.number,displayName:g.name,brandLogo:g.poster||""})),alternatives:0};
-    const s={geo,updated:primary.updated,status:{"IPTV-org Italia":{count:primary.entries.length,updated:primary.updated,retained:!!primary.retained,error:primary.error}}};
+    const s={geo,updated:primary?.updated||null,status:{"IPTV-org Italia":{count:primary?.entryCount||0,pending:!primary}}};
     return {s,allowed:new Set(["IPTV-org Italia"]),data,guide:guideByChannel(epg,config,{channels:{}},geo)};
   })();
   cached={binding:env.PLAYLISTS,until:now+60000,promise};
   try{return await promise;}catch(e){if(cached?.promise===promise)cached=undefined;throw e;}
 }
-const manifest={id:"it.personal.tvitaliacomplete",version:"1.8.0",name:"TV Italia Complete",description:"Una sola playlist IPTV-org e integrazioni pubbliche revisionate. Nessun audit remoto obbligatorio.",types:["tv"],resources:["catalog","meta","stream"],idPrefixes:["tvic:"],catalogs:[{type:"tv",id:"italia",name:"TV Italia Complete",extra:[{name:"search",isRequired:false}]}]};
+const manifest={id:"it.personal.tvitaliacomplete",version:"1.8.1",name:"TV Italia Complete",description:"Una sola playlist IPTV-org e integrazioni pubbliche revisionate. Nessun audit remoto obbligatorio.",types:["tv"],resources:["catalog","meta","stream"],idPrefixes:["tvic:"],catalogs:[{type:"tv",id:"italia",name:"TV Italia Complete",extra:[{name:"search",isRequired:false}]}]};
 function brand(g,origin){
   const asset=BRAND_ASSETS[g.key];
   const original=asset?.logo||g.poster||undefined;
@@ -295,4 +287,4 @@ async function handle(req,env){
     return m[1]==="meta"?json({meta:g?meta(g,u.origin,guide):null}):json({streams:g?.entries.slice(0,1).map(e=>({name:"Diretta TV · "+e.source,title:guideDescription(guide.get(g.key)),url:e.url,behaviorHints:{notWebReady:true}}))||[]});
   }return json({error:"Not found"},404);
 }
-export default {fetch:handle,scheduled(_e,env,ctx){ctx.waitUntil(primaryState(env));}};
+export default {fetch:handle};

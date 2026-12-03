@@ -142,7 +142,7 @@ export function unwantedChannel(g){
  const key=g.key||keyOf(g.name);
  return DROP_KEYS.has(key)||!KEEP_KEYS.has(key);
 }
-export function rankedCombine(state,{includeBuiltins=true}={}){
+export function rankedCombine(state,{includeBuiltins=true,configuredLineup=false}={}){
  const groups=new Map();
  const geo=state.geo||{};
  const nameKeys=new Map();
@@ -199,8 +199,8 @@ export function rankedCombine(state,{includeBuiltins=true}={}){
    g.number=known||(g.regional||dtt?g.number:0);
    g.section=g.key==="rai3tgrpuglia"?-1:known>=1&&known<=5?0:g.regional?1:known||dtt?2:3;
  }
- const excluded=all.filter(unwantedChannel).map(g=>g.name).sort((a,b)=>a.localeCompare(b,"it"));
- all=all.filter(g=>!unwantedChannel(g));
+ const excluded=(configuredLineup?[]:all.filter(unwantedChannel)).map(g=>g.name).sort((a,b)=>a.localeCompare(b,"it"));
+ if(!configuredLineup)all=all.filter(g=>!unwantedChannel(g));
  // Ordine richiesto, indipendente dal numero LCN: 1–5, Puglia, DTT, extra.
  // Auditel Total Audience, 4–31 ottobre 2026, AM giornata intera (02:00–25:59).
  // https://www.auditel.it/wp-content/uploads/2026/11/Sintesi-Mensile-Ottobre-2026_TA47.xlsx-Sola-lettura.pdf
