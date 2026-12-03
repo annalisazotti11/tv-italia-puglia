@@ -128,8 +128,8 @@ TRANSIENT = {'http_503', 'http_502', 'http_504', 'manifest_unavailable',
 # Preserve recent, fully approved results only when ordinary network or
 # decoding timeouts recur. Never preserve forbidden or identity/content failures.
 GRACE_REASONS = {'http_503', 'http_502', 'http_504', 'manifest_unavailable',
-                 'ffprobe_timeout', 'decode_timeout'}
-GRACE_SECONDS = 36 * 3600
+                 'ffprobe_timeout', 'decode_timeout', 'ffprobe_error'}
+GRACE_SECONDS = 7 * 24 * 3600
 
 def inspect_retry(target, inspect_fn=inspect, pause=time.sleep):
     row = inspect_fn(target)

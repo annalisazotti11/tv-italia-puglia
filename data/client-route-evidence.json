@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "local_candidates": {
+    "tvip_1_rai-1-hd": {
+      "url": "https://raiuno3-live.akamaized.net/hls/live/2017910/raiuno3/raiuno3/playlist.m3u8",
+      "observed_at": "2026-11-28T09:20:42Z",
+      "evidence": "user_reported_exact_route_vlc"
+    },
+    "tvip_2_rai-2-hd": {
+      "url": "https://raidue3-live.akamaized.net/hls/live/2017983/raidue3/raidue3/playlist.m3u8",
+      "observed_at": "2026-11-28T09:20:42Z",
+      "evidence": "channel_level_local_av_route_not_independently_mapped"
+    },
+    "tvip_3_rai-3-hd": {
+      "url": "https://raitre3-live.akamaized.net/hls/live/2018002/raitre3/raitre3/playlist.m3u8",
+      "observed_at": "2026-11-28T09:20:42Z",
+      "evidence": "channel_level_local_av_route_not_independently_mapped"
+    },
+    "tvip_21_rai-4": {
+      "url": "https://raiquattro3-live.akamaized.net/hls/live/2018003/raiquattro3/raiquattro3/playlist.m3u8",
+      "observed_at": "2026-11-28T09:20:42Z",
+      "evidence": "channel_level_local_av_route_not_independently_mapped"
+    },
+    "tvip_23_rai-5": {
+      "url": "https://raicinque3-live.akamaized.net/hls/live/2018007/raicinque3/raicinque3/playlist.m3u8",
+      "observed_at": "2026-11-28T09:20:42Z",
+      "evidence": "channel_level_local_av_route_not_independently_mapped"
+    },
+    "tvip_24_rai-movie": {
+      "url": "https://raimovie3-live.akamaized.net/hls/live/2018010/raimovie3/raimovie3/playlist.m3u8",
+      "observed_at": "2026-11-28T09:20:42Z",
+      "evidence": "channel_level_local_av_route_not_independently_mapped"
+    },
+    "tvip_54_rai-storia": {
+      "url": "https://raistoria3-live.akamaized.net/hls/live/2018017/raistoria3/raistoria3/playlist.m3u8",
+      "observed_at": "2026-11-28T09:20:42Z",
+      "evidence": "channel_level_local_av_route_not_independently_mapped"
+    }
+  },
+  "last_visual": {
+    "tvip_103_rai-3-tgr-puglia": [
+      {
+        "channel": "tvip_103_rai-3-tgr-puglia",
+        "url": "https://tgrpuglia-live.akamaized.net/hls/live/2025570/tgrpuglia/tgrpuglia/playlist.m3u8",
+        "checked_at": "2026-11-29T13:11:32.991767+00:00",
+        "content_status": "no_high_confidence_flag",
+        "sampled_frames": 5,
+        "identity_required": false,
+        "identity_status": "not_required",
+        "playback_ready": true,
+        "has_video": true,
+        "has_audio": true,
+        "startup_ms": 2141,
+        "probe_ms": 2141,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "playback_height": 408,
+        "decode_verified": true,
+        "sample_seconds": 5.96,
+        "reason": "audio_video_decoded",
+        "watermark": {
+          "status": "reference_missing",
+          "matches": 0
+        },
+        "attempts": 1,
+        "success_runs": 1,
+        "rank_score": 4103.59,
+        "source": "Percorso emittente/CDN già revisionato",
+        "kind": "HLS",
+        "playback_checked_at": "2026-11-29T13:11:32.991767+00:00",
+        "last_ok": "2026-11-29T13:11:32.991767+00:00"
+      }
+    ],
+    "tvip_772_radio-montecarlo-tv": [
+      {
+        "channel": "tvip_772_radio-montecarlo-tv",
+        "url": "https://live02-seg.msr.cdn.mediaset.net/live/ch-bb/bb-clr.isml/index.m3u8",
+        "checked_at": "2026-11-29T13:13:22.316150+00:00",
+        "content_status": "no_high_confidence_flag",
+        "sampled_frames": 5,
+        "identity_required": false,
+        "identity_status": "not_required",
+        "playback_ready": true,
+        "has_video": true,
+        "has_audio": true,
+        "startup_ms": 14276,
+        "probe_ms": 14276,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "playback_height": 1080,
+        "decode_verified": true,
+        "sample_seconds": 5.8,
+        "reason": "audio_video_decoded",
+        "watermark": {
+          "status": "reference_missing",
+          "matches": 0
+        },
+        "attempts": 1,
+        "success_runs": 14,
+        "rank_score": 10767.24,
+        "source": "Percorso emittente/CDN già revisionato",
+        "kind": "HLS",
+        "playback_checked_at": "2026-11-29T13:13:22.316150+00:00",
+        "last_ok": "2026-11-29T13:13:22.316150+00:00"
+      }
+    ]
+  }
+}
