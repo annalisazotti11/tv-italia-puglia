@@ -108,7 +108,9 @@ class AuditTests(unittest.TestCase):
                 ('ffprobe_timeout','uncertain',1,True),
                 ('http_403','uncertain',1,False),
                 ('decode_timeout','explicit_suspected',1,False),
-                ('manifest_unavailable','uncertain',37,False)):
+                ('manifest_unavailable','uncertain',37,True),
+                ('ffprobe_error','uncertain',1,True),
+                ('manifest_unavailable','uncertain',169,False)):
             prior=dict(old,checked_at=(now-timedelta(hours=hours)).isoformat())
             result=a.build(r,p,{'channels':{'a':{'verified':[prior]}}},
                 inspect_fn=lambda x:{'channel':x[0],'url':x[1],
