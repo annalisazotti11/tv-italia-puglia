@@ -202,7 +202,7 @@ export function simpleEntries(config,review,policy,primary){
     const allowed=url=>{
       let u;try{u=new URL(url);}catch{return false;}
       return u.protocol==="https:"&&!u.username&&!u.password&&!u.search&&!u.hash&&
-        (!u.port||u.port==="443")&&!/^[\\d.]+$|^\\[|(?:^|\\.)(?:localhost|local|internal)$/.test(u.hostname)&&
+        (!u.port||u.port==="443")&&!/^[\d.]+$|^\[|(?:^|\.)(?:localhost|local|internal)$/.test(u.hostname)&&
         !ambiguous.has(url)&&(review.channels[cid]||[]).includes(url)&&
         !Object.hasOwn(review.identity_required?.[cid]||{},url)&&
         !policy.blocked_hosts.includes(u.hostname)&&!(policy.blocked_by_channel[cid]||[]).includes(url)&&
@@ -212,10 +212,10 @@ export function simpleEntries(config,review,policy,primary){
     const url=(options.includes(ch.supplement)?ch.supplement:options[0])||(allowed(ch.supplement)?ch.supplement:null);
     if(!url)continue;
     const source=primaryUrls.has(url)?"IPTV-org Italia":"Integrazione emittente/CDN revisionata";
-    const name=String(ch.name||"").replace(/[\\r\\n"]/g,"").trim();
+    const name=String(ch.name||"").replace(/[\r\n"]/g,"").trim();
     if(!name)continue;
     const number=String(ch.number||"").replace(/[^0-9]/g,"");
-    const logo=String(ch.logo||"").replace(/[\\r\\n"]/g,"");
+    const logo=String(ch.logo||"").replace(/[\r\n"]/g,"");
     entries.push({name,id:"",logo,info:'#EXTINF:-1 tvg-chno="'+number+'",'+name,opts:[],source,url});
   }
   return entries;
