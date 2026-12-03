@@ -1,13 +1,13 @@
 {
   "version": "5.2.0",
-  "status": "failure",
-  "stage": "production_verification",
+  "status": "success",
+  "stage": "simple_playlist_deployment",
   "steps": {
     "credentials": "success",
     "deployment": "success",
-    "production_verification": "failure"
+    "production_verification": "success"
   },
-  "source_commit": "aa88633f9f8889699fb90a233936772efb4ab33b",
+  "source_commit": "5b3f23377d5fca51cd997d739ea832b65a45e141",
   "worker_url": "https://tv-italia-puglia.annalisazotti11.workers.dev",
-  "updated_at": "2026-12-03T09:18:50.724Z"
+  "updated_at": "2026-12-03T09:20:45.424Z"
 }
