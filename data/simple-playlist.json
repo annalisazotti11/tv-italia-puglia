@@ -1,0 +1,511 @@
+{
+  "schema": 1,
+  "primary": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/it.m3u",
+  "description": "Un indice principale; una riserva pubblica già revisionata per canale. Nessuna verifica remota obbligatoria di riproduzione.",
+  "channels": {
+    "tvip_101_rai-4k-hbbtv": {
+      "name": "Rai 4K (HbbTV)",
+      "number": "101",
+      "group": "Canali TV",
+      "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/rai4k.png",
+      "supplement": "https://raievent10-elem-live.akamaized.net/hls/live/619189/raievent10/raievent10/playlist.m3u8"
+    },
+    "tvip_103_rai-3-tgr-puglia": {
+      "name": "Rai 3 TGR Puglia",
+      "number": "103",
+      "group": "Canali TV",
+      "logo": "https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/819-rai3tgrpuglia.png",
+      "supplement": "https://tgrpuglia-live.akamaized.net/hls/live/2025570/tgrpuglia/tgrpuglia/playlist.m3u8"
+    },
+    "tvip_11_radionorba-tv": {
+      "name": "Radionorba TV",
+      "number": "11",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/qftBPM9.png",
+      "supplement": "https://router.xdevel.com/video0s975885-462/stream/playlist_dvr.m3u8"
+    },
+    "tvip_13_tg-norba-24": {
+      "name": "TG Norba 24",
+      "number": "13",
+      "group": "Canali TV",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Tg_norba24.png/500px-Tg_norba24.png",
+      "supplement": "https://stream6.xdevel.com/video0s976570-1326/stream/playlist_dvr.m3u8"
+    },
+    "tvip_145_padre-pio-tv": {
+      "name": "Padre Pio TV",
+      "number": "145",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/7ajxEPH.png",
+      "supplement": "https://600f07e114306.streamlock.net/PadrePioTV/livestream/playlist.m3u8"
+    },
+    "tvip_14_antenna-sud": {
+      "name": "Antenna Sud",
+      "number": "14",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/b8y6ImZ.png",
+      "supplement": "https://live-antennasud.cdn.netrw.it/antennasud/hls/ccr/antennasud/master.m3u8"
+    },
+    "tvip_158_radio-kiss-kiss-tv": {
+      "name": "Radio Kiss Kiss TV",
+      "number": "158",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/UTStxDW.png",
+      "supplement": "https://kk.fluid.stream/KKMulti/smil:KissKissTV.smil/playlist.m3u8"
+    },
+    "tvip_17_telebari": {
+      "name": "Telebari",
+      "number": "17",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/HYSz4rx.png",
+      "supplement": "https://w1.mediastreaming.it/telebari/livestream/playlist.m3u8"
+    },
+    "tvip_1_rai-1-hd": {
+      "name": "Rai 1 HD",
+      "number": "1",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/CAx7yRm.png",
+      "supplement": "https://raiuno3-live.akamaized.net/hls/live/2017910/raiuno3/raiuno3/playlist.m3u8"
+    },
+    "tvip_20_20-mediaset-hd": {
+      "name": "20 Mediaset HD",
+      "number": "20",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/It13jwX.png",
+      "supplement": "https://live02-seg.msf.cdn.mediaset.net/live/ch-lb/lb-clr.isml/index.m3u8"
+    },
+    "tvip_21_rai-4": {
+      "name": "Rai 4",
+      "number": "21",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/XFkZRfv.png",
+      "supplement": "https://raiquattro3-live.akamaized.net/hls/live/2018003/raiquattro3/raiquattro3/playlist.m3u8"
+    },
+    "tvip_22_iris": {
+      "name": "Iris",
+      "number": "22",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/Ixz1BY3.png",
+      "supplement": "https://live02-col.msf.cdn.mediaset.net/live/ch-ki/ki-clr.isml/index.m3u8"
+    },
+    "tvip_23_rai-5": {
+      "name": "Rai 5",
+      "number": "23",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/Leu2zTO.png",
+      "supplement": "https://raicinque3-live.akamaized.net/hls/live/2018007/raicinque3/raicinque3/playlist.m3u8"
+    },
+    "tvip_24_rai-movie": {
+      "name": "Rai Movie",
+      "number": "24",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/RKpO8CE.png",
+      "supplement": "https://raimovie3-live.akamaized.net/hls/live/2018010/raimovie3/raimovie3/playlist.m3u8"
+    },
+    "tvip_258_radiofreccia": {
+      "name": "RADIOFRECCIA",
+      "number": "258",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/J5N9F7Z.png",
+      "supplement": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S3160845/0tuSetc8UFkF/playlist_video.m3u8"
+    },
+    "tvip_262_byoblu": {
+      "name": "Byoblu",
+      "number": "262",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/1xaHGtU.png",
+      "supplement": "https://09bd1346f7a44cc9ac230cc1cb22ca4f.msvdn.net/live/S39249178/EnTK3KeeN1Eg/playlist.m3u8"
+    },
+    "tvip_265_rds-social-tv": {
+      "name": "RDS Social TV",
+      "number": "265",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/TY6FhqI.png",
+      "supplement": "https://stream.rdstv.radio/index.m3u8"
+    },
+    "tvip_266_radio-zeta": {
+      "name": "RADIO ZETA",
+      "number": "266",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/0MgCm1n.png",
+      "supplement": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S9346184/XEx1LqlYbNic/playlist_video.m3u8"
+    },
+    "tvip_27_27-twentyseven": {
+      "name": "27 Twentyseven",
+      "number": "27",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/y2PdPCK.png",
+      "supplement": "https://live02-col.msf.cdn.mediaset.net/live/ch-ts/ts-clr.isml/index.m3u8"
+    },
+    "tvip_28_tv2000": {
+      "name": "TV2000",
+      "number": "28",
+      "group": "Canali TV",
+      "logo": "https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/28-tv2000.png",
+      "supplement": "https://hls-live-tv2000.akamaized.net/hls/live/2028510/tv2000/master.m3u8"
+    },
+    "tvip_29_la7-cinema": {
+      "name": "LA7 Cinema",
+      "number": "29",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/khPweok.png",
+      "supplement": "https://d15umi5iaezxgx.cloudfront.net/HBBTV/LA7D/DASH/Live.mpd"
+    },
+    "tvip_2_rai-2-hd": {
+      "name": "Rai 2 HD",
+      "number": "2",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/zA0PTcs.png",
+      "supplement": "https://raidue3-live.akamaized.net/hls/live/2017983/raidue3/raidue3/playlist.m3u8"
+    },
+    "tvip_30_la5": {
+      "name": "La5",
+      "number": "30",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/UNyJaho.png",
+      "supplement": "https://live02-col.msf.cdn.mediaset.net/live/ch-ka/ka-clr.isml/index.m3u8"
+    },
+    "tvip_31_real-time": {
+      "name": "Real Time",
+      "number": "31",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/9dcTYg1.png",
+      "supplement": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/REALTIME/CMAF/index.m3u8"
+    },
+    "tvip_32_qvc": {
+      "name": "QVC",
+      "number": "32",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/Ea7iUX2.png",
+      "supplement": "https://qrg.akamaized.net/hls/live/2017383/lsqvc1it/master.m3u8"
+    },
+    "tvip_33_food-network": {
+      "name": "Food Network",
+      "number": "33",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/i60OYr9.png",
+      "supplement": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/FOODNETWORK/CMAF/index.m3u8"
+    },
+    "tvip_34_cine34": {
+      "name": "Cine34",
+      "number": "34",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/YyldwhI.png",
+      "supplement": "https://live02-col.msf.cdn.mediaset.net/live/ch-b6/b6-clr.isml/index.m3u8"
+    },
+    "tvip_35_focus": {
+      "name": "Focus",
+      "number": "35",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/M4smqpF.png",
+      "supplement": "https://live02-col.msf.cdn.mediaset.net/live/ch-fu/fu-clr.isml/index.m3u8"
+    },
+    "tvip_36_rtl-102-5": {
+      "name": "RTL 102.5",
+      "number": "36",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/KdissvS.png",
+      "supplement": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tbbP8T1ZRPBL/playlist.m3u8"
+    },
+    "tvip_37_warner-tv": {
+      "name": "Warner TV",
+      "number": "37",
+      "group": "Canali TV",
+      "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/warnertv.png",
+      "supplement": "https://amg16146-wbdi-amg16146c4-samsung-it-1837.playouts.now.amagi.tv/playlist/amg16146-warnerbrosdiscoveryitalia-warnertv-samsungit/playlist.m3u8"
+    },
+    "tvip_38_giallo": {
+      "name": "Giallo",
+      "number": "38",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/0PIRwZS.png",
+      "supplement": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/GIALLO/CMAF/index.m3u8"
+    },
+    "tvip_39_top-crime": {
+      "name": "Top Crime",
+      "number": "39",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/RFIwv9O.png",
+      "supplement": "https://live02-seg.msf.cdn.mediaset.net/live/ch-lt/lt-clr.isml/index.m3u8"
+    },
+    "tvip_3_rai-3-hd": {
+      "name": "Rai 3 HD",
+      "number": "3",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/9kuQCIi.png",
+      "supplement": "https://raitre3-live.akamaized.net/hls/live/2018002/raitre3/raitre3/playlist.m3u8"
+    },
+    "tvip_40_boing": {
+      "name": "Boing",
+      "number": "40",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/niSlrqT.png",
+      "supplement": "https://live02-seg.msf.cdn.mediaset.net/live/ch-kb/kb-clr.isml/index.m3u8"
+    },
+    "tvip_41_k2": {
+      "name": "K2",
+      "number": "41",
+      "group": "Canali TV",
+      "logo": "https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/41-k2.png",
+      "supplement": "https://amg16146-wbdi-amg16146c6-samsung-it-1839.playouts.now.amagi.tv/playlist/amg16146-warnerbrosdiscoveryitalia-k2-samsungit/playlist.m3u8"
+    },
+    "tvip_44_frisbee": {
+      "name": "Frisbee",
+      "number": "44",
+      "group": "Canali TV",
+      "logo": "https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/44-frisbee.png",
+      "supplement": "https://amg16146-wbdi-amg16146c7-samsung-it-1840.playouts.now.amagi.tv/playlist/amg16146-warnerbrosdiscoveryitalia-frisbee-samsungit/playlist.m3u8"
+    },
+    "tvip_46_cartoonito": {
+      "name": "Cartoonito",
+      "number": "46",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/oK2DcDJ.png",
+      "supplement": "https://live02-seg.msf.cdn.mediaset.net/live/ch-la/la-clr.isml/index.m3u8"
+    },
+    "tvip_47_super": {
+      "name": "Super!",
+      "number": "47",
+      "group": "Canali TV",
+      "logo": "https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/47-super.png",
+      "supplement": "https://495c5a85d9074f29acffeaea9e0215eb.msvdn.net/super/super_main/super_main_hbbtv/playlist.m3u8"
+    },
+    "tvip_48_rai-news-24": {
+      "name": "Rai News 24",
+      "number": "48",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/gdzGwB6.png",
+      "supplement": "https://rainews1-dash-live.akamaized.net/dash/live/663981/rainews1/manifest.mpd"
+    },
+    "tvip_49_italia-2": {
+      "name": "Italia 2",
+      "number": "49",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/nq48sjO.png",
+      "supplement": "https://live02-seg.msf.cdn.mediaset.net/live/ch-i2/i2-clr.isml/index.m3u8"
+    },
+    "tvip_4_rete-4-hd": {
+      "name": "Rete 4 HD",
+      "number": "4",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/GWx2Fkl.png",
+      "supplement": "https://live02-seg.msf.cdn.mediaset.net/live/ch-r4/r4-clr.isml/index.m3u8"
+    },
+    "tvip_51_tgcom24": {
+      "name": "TGCOM24",
+      "number": "51",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/xautVD8.png",
+      "supplement": "https://live2-mediaset-it.akamaized.net/Content/hls_h0_clr_vos/live/channel(kf)/index.m3u8"
+    },
+    "tvip_52_dmax": {
+      "name": "DMAX",
+      "number": "52",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/dmEmRX7.png",
+      "supplement": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/DMAX/CMAF/index.m3u8"
+    },
+    "tvip_54_rai-storia": {
+      "name": "Rai Storia",
+      "number": "54",
+      "group": "Canali TV",
+      "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/raistoria.png",
+      "supplement": "https://raistoria3-live.akamaized.net/hls/live/2018017/raistoria3/raistoria3/playlist.m3u8"
+    },
+    "tvip_55_mediaset-extra": {
+      "name": "Mediaset Extra",
+      "number": "55",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/mM8lopo.png",
+      "supplement": "https://live02-seg.msf.cdn.mediaset.net/live/ch-kq/kq-clr.isml/index.m3u8"
+    },
+    "tvip_56_hgtv": {
+      "name": "HGTV",
+      "number": "56",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/ejPii8T.png",
+      "supplement": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/HGTV/CMAF/index.m3u8"
+    },
+    "tvip_59_discovery-turbo": {
+      "name": "Discovery Turbo",
+      "number": "59",
+      "group": "Canali TV",
+      "logo": "https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/59-discoveryturbo.png",
+      "supplement": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/TURBO/CMAF/index.m3u8"
+    },
+    "tvip_5_canale-5-hd": {
+      "name": "Canale 5 HD",
+      "number": "5",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/p6YdiR1.png",
+      "supplement": "https://live02-seg.msf.cdn.mediaset.net/live/ch-c5/c5-clr.isml/index.m3u8"
+    },
+    "tvip_60_sportitalia": {
+      "name": "Sportitalia",
+      "number": "60",
+      "group": "Canali TV",
+      "logo": "https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/60-sportitalia.png",
+      "supplement": "https://distribution.sportitalialive.it/sportitalia/sihd_abr2/playlist.m3u8"
+    },
+    "tvip_63_il-sole-24-ore-tv": {
+      "name": "Il Sole 24 ORE TV",
+      "number": "63",
+      "group": "Canali TV",
+      "logo": "",
+      "supplement": "https://ilsole24ore-radiovisual.akamaized.net/hls/live/2035302/persidera/master.m3u8"
+    },
+    "tvip_64_supertennis": {
+      "name": "Supertennis",
+      "number": "64",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/GzsPlbX.png",
+      "supplement": "https://live-embed.supertennix.hiway.media/restreamer/supertennix_client/gpu-a-c0-16/restreamer/rtmp/hls/h24_supertennix/manifest.m3u8"
+    },
+    "tvip_65_alma-tv": {
+      "name": "ALMA TV",
+      "number": "65",
+      "group": "Canali TV",
+      "logo": "https://raw.githubusercontent.com/nicolofajette/Canali/refs/heads/main/logos/almatv.webp",
+      "supplement": "https://streaming.softwarecreation.it/AlmaTv/AlmaTv/playlist.m3u8"
+    },
+    "tvip_66_radio-105-tv": {
+      "name": "Radio 105 TV",
+      "number": "66",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/3NiLKvj.png",
+      "supplement": "https://live02-seg.msr.cdn.mediaset.net/live/ch-ec/ec-clr.isml/index.m3u8"
+    },
+    "tvip_67_r101-tv": {
+      "name": "R101 TV",
+      "number": "67",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/mWeEa9T.png",
+      "supplement": "https://live02-seg.msr.cdn.mediaset.net/live/ch-er/er-clr.isml/index.m3u8"
+    },
+    "tvip_69_deejay-tv-hd": {
+      "name": "Deejay TV HD",
+      "number": "69",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/rlaKH6k.png",
+      "supplement": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S85984808/sMO0tz9Sr2Rk/playlist.m3u8"
+    },
+    "tvip_6_italia-1-hd": {
+      "name": "Italia 1 HD",
+      "number": "6",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/oCiOxBG.png",
+      "supplement": "https://live02-seg.msf.cdn.mediaset.net/live/ch-i1/i1-clr.isml/index.m3u8"
+    },
+    "tvip_70_radioitaliatv": {
+      "name": "RadioItaliaTV",
+      "number": "70",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/4VCEJuJ.png",
+      "supplement": "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioitaliaTV/stream03/streamPlaylist.m3u8"
+    },
+    "tvip_713_radio-capital-tv": {
+      "name": "Radio Capital TV",
+      "number": "713",
+      "group": "Canali TV",
+      "logo": "https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/713-radiocapital.png",
+      "supplement": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S35394734/Z6U2wGoDYANk/playlist.m3u8"
+    },
+    "tvip_715_m2o-tv": {
+      "name": "M2O TV",
+      "number": "715",
+      "group": "Canali TV",
+      "logo": "https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/715-m2o.png",
+      "supplement": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S62628868/uhdWBlkC1AoO/playlist.m3u8"
+    },
+    "tvip_772_radio-montecarlo-tv": {
+      "name": "Radio Montecarlo TV",
+      "number": "772",
+      "group": "Canali TV",
+      "logo": "https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/772-rmc.png",
+      "supplement": "https://live02-seg.msr.cdn.mediaset.net/live/ch-bb/bb-clr.isml/index.m3u8"
+    },
+    "tvip_7_la7-hd": {
+      "name": "LA7 HD",
+      "number": "7",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/F90mpSa.png",
+      "supplement": "https://d15umi5iaezxgx.cloudfront.net/HBBTV/LA7/DASH/Live.mpd"
+    },
+    "tvip_899_radio-tv-serie-a-con-rds": {
+      "name": "Radio TV Serie A con RDS",
+      "number": "899",
+      "group": "Canali TV",
+      "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/radiotvseriea.png",
+      "supplement": "https://stream.radioseriea.com/50773f0d0070476a8612d9984c6059d8/index.m3u8"
+    },
+    "tvip_9_nove": {
+      "name": "NOVE",
+      "number": "9",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/Hp723RU.png",
+      "supplement": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/NOVE/CMAF/index.m3u8"
+    },
+    "tvip_puglia_antenna_sud_extra": {
+      "name": "Antenna Sud Extra",
+      "number": "92",
+      "group": "TV locali Puglia",
+      "logo": "https://i.imgur.com/6tBv8VD.png",
+      "supplement": "https://live-antennasud.cdn.netrw.it/antennasud/hls/ccr/extra/master.m3u8"
+    },
+    "tvip_puglia_la_nuova_tv": {
+      "name": "La Nuova TV",
+      "number": "",
+      "group": "TV locali Puglia",
+      "logo": "https://i.imgur.com/wg8FhdN.png",
+      "supplement": "https://5dcabf026b188.streamlock.net/lanuovatvbas/livestream/playlist.m3u8"
+    },
+    "tvip_puglia_tele_dehon": {
+      "name": "Tele Dehon",
+      "number": "19",
+      "group": "TV locali Puglia",
+      "logo": "https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/19-teledehon.png",
+      "supplement": "https://64b16f23efbee.streamlock.net/teledehonapp/ngrp:teledehonapp_all/playlist.m3u8"
+    },
+    "tvip_puglia_telenorba": {
+      "name": "Telenorba",
+      "number": "10",
+      "group": "TV locali Puglia",
+      "logo": "https://upload.wikimedia.org/wikipedia/it/thumb/2/28/Telenorba_-_Logo_2014.svg/500px-Telenorba_-_Logo_2014.svg.png",
+      "supplement": "https://live-telenorba.cdn.netrw.it/telenorba/hls/ccr/telenorba/master.m3u8"
+    },
+    "tvip_puglia_telerama": {
+      "name": "Telerama",
+      "number": "15",
+      "group": "TV locali Puglia",
+      "logo": "https://i.imgur.com/enfqUlI.jpg",
+      "supplement": "https://58d921499d3d3.streamlock.net/TeleRama/livestream/playlist.m3u8"
+    },
+    "tvip_puglia_telesveva": {
+      "name": "Telesveva",
+      "number": "18",
+      "group": "TV locali Puglia",
+      "logo": "https://i.imgur.com/SCDETZC.jpeg",
+      "supplement": "https://live2.telesveva.com/hls/svevahd.m3u8"
+    },
+    "tvip_sat_aci_sport_tv": {
+      "name": "ACI Sport TV",
+      "number": "",
+      "group": "Sky, sport e altri canali",
+      "logo": "https://raw.githubusercontent.com/nicolofajette/Canali/refs/heads/main/logos/acisporttv.webp",
+      "supplement": "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8"
+    },
+    "tvip_sat_euronews_italiano": {
+      "name": "Euronews Italiano",
+      "number": "",
+      "group": "News e internazionali",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Euronews_2022.svg/640px-Euronews_2022.svg.png",
+      "supplement": "https://cdn-euronews.akamaized.net/live/eds/euronews-it/25085/index.m3u8"
+    },
+    "tvip_sat_trm_h24": {
+      "name": "TRM h24",
+      "number": "",
+      "group": "News e internazionali",
+      "logo": "https://i.imgur.com/d47CdYU.png",
+      "supplement": "https://w1.viastreaming.net/trmh24/live/playlist.m3u8"
+    }
+  }
+}
