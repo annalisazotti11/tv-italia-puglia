@@ -1,13 +1,23 @@
 
-// TV Italia + Puglia 5.2.0 — playlist IPTV-org e integrazioni pubbliche
+// TV Italia + Puglia 5.2.1 — playlist IPTV-org e integrazioni pubbliche
 // Una sola sorgente per canale, preferendo la playlist principale.
 // Nessun audit remoto di riproduzione richiesto per mostrare il catalogo.
 
-const VERSION = '5.2.0';
+const VERSION = '5.2.1';
 const C5_ID = 'tvip_5_canale-5-hd';
 const R4_ID = 'tvip_4_rete-4-hd';
+const I1_ID = 'tvip_6_italia-1-hd';
 const R4_OFFICIAL_PAGE = 'https://mediasetinfinity.mediaset.it/diretta/rete4_cR4';
 const C5_OFFICIAL_PAGE = 'https://mediasetinfinity.mediaset.it/diretta/canale5_cC5';
+const I1_OFFICIAL_PAGE = 'https://mediasetinfinity.mediaset.it/diretta/italia1_cI1';
+const OFFICIAL_EXTERNAL = Object.freeze({
+  [C5_ID]: C5_OFFICIAL_PAGE,
+  [R4_ID]: R4_OFFICIAL_PAGE,
+  [I1_ID]: I1_OFFICIAL_PAGE
+});
+function officialExternalUrl(id) {
+  return OFFICIAL_EXTERNAL[id] || null;
+}
 const GO_TV_OFFICIAL_PAGE = 'https://gotv.go.com.mt/';
 const REPO = 'https://raw.githubusercontent.com/annalisazotti11/tv-italia-puglia/refs/heads/main';
 const CATALOG = 'tv-italia-puglia';
@@ -487,6 +497,19 @@ function sourceList(snap,id) {
 function rank(s){return s.rank_score;}
 async function streams(snap,id) {
   if(!/^tvip_[a-z0-9_-]{3,100}$/.test(id)) return reply({streams:[]},400);
+  const externalUrl = officialExternalUrl(id);
+  if (externalUrl) {
+    return reply({
+      streams: [{
+        name: 'Diretta ufficiale · Mediaset Infinity',
+        description: 'Apre la diretta ufficiale nel browser; riproduzione esterna a Nuvio.',
+        externalUrl
+      }],
+      cacheMaxAge: 0,
+      sourceCount: 1,
+      officialExternal: true
+    });
+  }
   const s=sourceList(snap,id)[0];
   const result=s?[{name:'Diretta TV · '+s.source,description:'Sorgente configurata · '+s.kind+' · riproduzione non verificata in tempo reale',url:s.url,behaviorHints:{notWebReady:true}}]:[];
   return reply({streams:result,cacheMaxAge:0,sourceCount:result.length});
@@ -651,7 +674,7 @@ function preview(c, origin, guide, snap) {
         : c.group
   ];
 
-  if (!sourceList(snap,c.id).length) parts.push('Diretta temporaneamente non disponibile');
+  if (!sourceList(snap,c.id).length && !officialExternalUrl(c.id)) parts.push('Diretta temporaneamente non disponibile');
   if (p.current) {
     parts.unshift(
       'ORA IN ONDA · ' +
@@ -1091,7 +1114,7 @@ export default {
 
       const visible = all
         .filter(c =>
-          !c.premium && !c.discoveryOnly && (c.id === 'tvip_103_rai-3-tgr-puglia' || sourceList(snap, c.id).length)
+          !c.premium && !c.discoveryOnly && (c.id === 'tvip_103_rai-3-tgr-puglia' || sourceList(snap, c.id).length || officialExternalUrl(c.id))
         )
         .sort(
           (a, b) =>
@@ -1140,8 +1163,8 @@ export default {
           monitored: all.length,
           visible: visible.length,
           directVerified: 0,
-          directConfigured: visible.filter(c => sourceList(snap,c.id).length).length,
-          officialWebOnly: 0,
+          directConfigured: visible.filter(c => sourceList(snap,c.id).length && !officialExternalUrl(c.id)).length,
+          officialWebOnly: visible.filter(c => !!officialExternalUrl(c.id)).length,
           channels: all.map(c => ({
             id: c.id,
             name: c.name,
@@ -1152,9 +1175,9 @@ export default {
             avReady:
               snap?.channels?.[c.id]?.av_ready_count || 0,
             sources:
-              sourceList(snap, c.id).length,
-            officialExternal: false,
-            playbackMode: sourceList(snap,c.id).length ? 'direct_configured' : 'unavailable',
+              officialExternalUrl(c.id) ? 0 : sourceList(snap, c.id).length,
+            officialExternal: !!officialExternalUrl(c.id),
+            playbackMode: officialExternalUrl(c.id) ? 'official_external' : sourceList(snap,c.id).length ? 'direct_configured' : 'unavailable',
             discoveryOnly: c.discoveryOnly === true,
             premium: c.premium === true
           }))

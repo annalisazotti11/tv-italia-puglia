@@ -2,9 +2,9 @@
 
 ## Configurazione di produzione · 3 dicembre 2026
 
-Il Worker canonico è **TV Italia + Puglia 5.2.0**. Il deployment Cloudflare e la verifica in produzione sono riusciti.
+Il Worker canonico è **TV Italia + Puglia 5.2.1**. Il deployment Cloudflare e la verifica in produzione sono riusciti.
 
-- **75 canali visibili** nel catalogo di produzione.
+- **75 canali visibili** nel catalogo di produzione: 71 dirette configurate, 3 aperture ufficiali esterne e il TGR Puglia mantenuto in catalogo anche quando la diretta regionale non è disponibile.
 - **TGR Puglia** è il primo canale.
 - **109 canali monitorati**; 25 sono candidati discovery-only e non vengono mostrati come dirette.
 - Una sola sorgente viene esposta per canale.
@@ -19,7 +19,7 @@ La sola playlist generale usata in produzione è **IPTV-org Italia**:
 
 `https://raw.githubusercontent.com/iptv-org/iptv/master/streams/it.m3u`
 
-La selezione aggiornata contiene 369 voci distinte e 31 corrispondenze approvate per i canali del catalogo. Per gli altri canali il Worker usa il collegamento specifico già registrato e revisionato in `data/simple-playlist.json`. La configurazione contiene 75 canali e i relativi fallback; il Worker sceglie una sola sorgente per ciascun canale, senza mostrare alternative.
+La selezione aggiornata contiene 369 voci distinte e 31 corrispondenze approvate per i canali del catalogo. Per gli altri canali il Worker usa il collegamento specifico già registrato e revisionato in `data/simple-playlist.json`. La configurazione contiene 75 canali e i relativi fallback. Per Canale 5, Rete 4 e Italia 1, gli endpoint diretti non sono stati confermati: Nuvio apre quindi le rispettive pagine ufficiali Mediaset Infinity nel browser, anziché inviare al player collegamenti che falliscono. Gli altri canali usano una sola sorgente diretta.
 
 Le altre raccolte presenti negli archivi e nei file di ricerca non vengono importate nel catalogo di produzione. `data/playlist-sources.json` e `complete/playlist-candidates.json` restano riferimenti per ricerche manuali, non sorgenti operative. Non aggiungere mirror, playlist mondiali o raccolte casuali al ciclo quotidiano.
 
@@ -51,7 +51,7 @@ Non serve verificare ogni stream ogni notte. Il controllo completo audio/video s
 
 - Pull request [#1 — Unifica i cataloghi Nuvio e ripristina tre dirette](https://github.com/annalisazotti11/tv-italia-puglia/pull/1) unita a `main`.
 - Commit di merge: `0542b81c69e520f128bbb394b0299bd6f8e61889`.
-- Worker 5.2.0 verificato in produzione: **75 canali visibili**, TGR Puglia primo.
+- Worker 5.2.1 verificato in produzione: **75 canali visibili**, TGR Puglia primo.
 - Stato registrato in `data/deployment-status.json`.
 
 Il Worker separato **TV Italia Complete** è stato caricato su Cloudflare, ma la verifica successiva da GitHub Actions ha ricevuto HTTP 403 per tutti i 12 tentativi. Il suo runtime non è quindi considerato verificato e non è il catalogo canonico. Il workflow di deployment separato è stato lasciato manuale per evitare rilasci automatici di un secondo addon.
@@ -70,7 +70,7 @@ Dopo l'aggiornamento, controlla almeno:
 
 | File | Funzione |
 |---|---|
-| `cloudflare/worker-tv-v5.2.0.js` | Worker di produzione |
+| `cloudflare/worker-tv-v5.2.0.js` | Worker di produzione (release 5.2.1) |
 | `data/simple-playlist.json` | Catalogo e fallback specifici per canale |
 | `data/primary-selection.json` | Abbinamenti giornalieri alla playlist IPTV-org Italia |
 | `data/source-identity-review.json` | Registro degli abbinamenti approvati |
