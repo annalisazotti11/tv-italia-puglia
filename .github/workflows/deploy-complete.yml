@@ -7,6 +7,7 @@ on:
       - 'complete/worker.mjs'
       - 'complete/catalog.mjs'
       - 'complete/catalog.test.mjs'
+      - 'complete/simple-worker.test.mjs'
       - 'complete/puglia-fallback.mjs'
       - 'complete/brand-registry.mjs'
       - 'complete/brand-assets-index.mjs'
@@ -30,7 +31,6 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
       TV_COMPLETE_ACCESS_TOKEN: ${{ secrets.TV_COMPLETE_ACCESS_TOKEN }}
-      TV_COMPLETE_PLAYLIST_SOURCES: ${{ secrets.TV_COMPLETE_PLAYLIST_SOURCES }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -42,16 +42,7 @@ jobs:
           node --check complete/worker.mjs
           node --check complete/catalog.mjs
           node complete/catalog.test.mjs
-      - name: Recover previously reviewed FTA entries from IPTV-org
-        env:
-          CLOUDFLARE_API_TOKEN: ""
-          CLOUDFLARE_ACCOUNT_ID: ""
-          TV_COMPLETE_ACCESS_TOKEN: ""
-          TV_COMPLETE_PLAYLIST_SOURCES: ""
-        run: |
-          python3 -m py_compile complete/build_reviewed_iptv_org.py
-          python3 complete/build_reviewed_iptv_org.py
-          node --check complete/reviewed-iptv-org.mjs
+          node complete/simple-worker.test.mjs
       - name: Prepare original channel logos (no stream requests)
         env:
           CLOUDFLARE_API_TOKEN: ""
@@ -92,7 +83,17 @@ jobs:
                       status = response.status
                       manifest = json.loads(response.read(65536))
                   if isinstance(manifest, dict) and manifest.get("version") == expected and manifest.get("id") == "it.personal.tvitaliacomplete":
-                      print("Manifest verified: " + expected)
+                      catalog_url = url.rsplit("/", 1)[0] + "/catalog/tv/italia.json"
+                      cat_req = urllib.request.Request(catalog_url, headers={"Cache-Control":"no-cache","Accept":"application/json"})
+                      with opener.open(cat_req, timeout=30) as cat_res:
+                          metas = json.loads(cat_res.read(2000000)).get("metas", [])
+                      ids = {x.get("id") for x in metas}
+                      required = {"tvic:rai1","tvic:rai2","tvic:rai3","tvic:rete4","tvic:canale5","tvic:rai3tgrpuglia"}
+                      if len(metas) < 30 or not required.issubset(ids):
+                          print(f"Catalogue verification failed: {len(metas)} channels; required IDs missing: {sorted(required-ids)}")
+                          continue
+                      print("Manifest verified: " + expected + "; catalog channels: " + str(len(metas)))
+                      print("First channels: " + ", ".join(str(x.get("name","")) for x in metas[:10]))
                       break
                   # Never print a response body, request URL, credentials or exception text.
                   print(f"Attempt {attempt+1}: HTTP {status}; unexpected manifest identity/version")

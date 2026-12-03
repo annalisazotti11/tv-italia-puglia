@@ -142,7 +142,7 @@ export function unwantedChannel(g){
  const key=g.key||keyOf(g.name);
  return DROP_KEYS.has(key)||!KEEP_KEYS.has(key);
 }
-export function rankedCombine(state){
+export function rankedCombine(state,{includeBuiltins=true}={}){
  const groups=new Map();
  const geo=state.geo||{};
  const nameKeys=new Map();
@@ -163,7 +163,7 @@ export function rankedCombine(state){
    if(!a||a===b||identified(a)||geo.__brands?.[a])continue;
    if(nameKeys.has(a)&&nameKeys.get(a)!==b)ambiguousNames.add(a);else nameKeys.set(a,b);
  }
- for(const e of [...REVIEWED_UPLOAD,...REVIEWED_IPTV_ORG]){
+ for(const e of (includeBuiltins?[...REVIEWED_UPLOAD,...REVIEWED_IPTV_ORG]:[])){
    const key=canonicalKey(e.name,geo);
    if(KEEP_KEYS.has(key)&&!DROP_KEYS.has(key))prepared.push({e,base:key,region:reg(e,geo,key)});
  }
@@ -181,7 +181,7 @@ export function rankedCombine(state){
   if(l>0&&(!g.number||l<g.number))g.number=l;
  }
  // Sorgenti singole di riserva solo per canali pugliesi non presenti nelle playlist.
- for(const e of PUGLIA_FALLBACK){
+ for(const e of (includeBuiltins?PUGLIA_FALLBACK:[])){
    const key=canonicalKey(e.name,geo);
    if(KEEP_KEYS.has(key)&&!DROP_KEYS.has(key)&&!groups.has(key))groups.set(key,{id:"tvic:"+encodeURIComponent(key),name:cleanName(e.name),poster:"",entries:[e],regional:true,number:0,key});
  }

@@ -51,3 +51,7 @@ Aggiunta la playlist globale Free-TV alla compilazione delle corrispondenze FTA 
 ## Versione 1.6.13 — playlist fornita in chat
 
 Aggiunte 30 rotte FTA al registro locale degli upload (15 presenti anche nell'audit di riproduzione disponibile; 15 solo nel registro di revisione). Nessuna nuova prova video; i duplicati con le raccolte dinamiche sono unificati. Esclusi host incompleti, token firmati, canali rimossi e flussi premium non autorizzati. Manifest da verificare dopo il deploy.
+
+## Versione 1.8.0 — playlist semplice
+
+Il Worker Complete usa esclusivamente IPTV-org Italia e le integrazioni pubbliche già revisionate definite in `data/simple-playlist.json`. Non richiede risultati degli audit né test audio/video periodici. Mantiene l'ID addon, il token privato, il catalogo personale, loghi e guida TV. Le fonti non sono garantite riproducibili. Le playlist private precedenti non vengono lette dal Worker. La cache KV conserva l'ultimo indice valido in caso di errore.
