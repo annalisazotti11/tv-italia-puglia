@@ -1,4 +1,4 @@
-name: TV Italia + Puglia - deployment playlist semplice 5.2.2
+name: TV Italia + Puglia - deployment playlist semplice 5.2.3
 on:
   workflow_dispatch:
   push:
@@ -44,7 +44,7 @@ jobs:
             exit 1
           fi
 
-      - name: Deploy Worker 5.2.2 in produzione
+      - name: Deploy Worker 5.2.3 in produzione
         id: cloudflare_deploy
         if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
         uses: cloudflare/wrangler-action@v4
@@ -62,7 +62,7 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsS -H "Cache-Control: no-cache" --retry 12 --retry-delay 5 --retry-connrefused "$WORKER_URL/manifest.json?verify=$GITHUB_SHA" -o manifest.json
-          node --input-type=module -e "import fs from 'node:fs'; const m=JSON.parse(fs.readFileSync('manifest.json','utf8')); if(m.version!=='5.2.2'||m.id!=='community.tv-italia-puglia') throw new Error('Manifest produzione inatteso: '+JSON.stringify(m));"
+          node --input-type=module -e "import fs from 'node:fs'; const m=JSON.parse(fs.readFileSync('manifest.json','utf8')); if(m.version!=='5.2.3'||m.id!=='community.tv-italia-puglia') throw new Error('Manifest produzione inatteso: '+JSON.stringify(m));"
           curl -fsS --retry 12 --retry-delay 5 --retry-connrefused "$WORKER_URL/debug/channels.json" -o debug.json
           for channel in tvip_5_canale-5-hd tvip_4_rete-4-hd tvip_6_italia-1-hd; do
             curl -fsS --retry 5 --retry-delay 2 --retry-connrefused "$WORKER_URL/stream/tv/$channel.json" -o "$channel.json"
@@ -71,21 +71,19 @@ jobs:
           import fs from 'node:fs';
           const d = JSON.parse(fs.readFileSync('debug.json','utf8'));
           const expected = ['Sky Cinema Due','Zona DAZN','DAZN Darts','Sky Sport Uno Ultra Live','Sky Sport Calcio Ultra Live','DAZN Serie A','DAZN Serie B'];
-          if (d.version !== '5.2.2') throw new Error('Debug Worker non aggiornato');
-          if (d.officialWebOnly !== 2 || d.directConfigured < 2 || d.visible - d.directConfigured - d.officialWebOnly > 1) throw new Error('Catalogo vuoto o inatteso');
-          const external = {
-            'tvip_5_canale-5-hd': 'https://mediasetinfinity.mediaset.it/diretta/canale5_cC5',
-            'tvip_4_rete-4-hd': 'https://mediasetinfinity.mediaset.it/diretta/rete4_cR4'
+          if (d.version !== '5.2.3') throw new Error('Debug Worker non aggiornato');
+          if (d.officialWebOnly !== 0 || d.directConfigured !== d.visible) throw new Error('Catalogo vuoto o inatteso');
+          const expectedStreams = {
+            'tvip_5_canale-5-hd': 'https://live02-seg.msf.cdn.mediaset.net/live/ch-c5/c5-clr.isml/index.m3u8',
+            'tvip_4_rete-4-hd': 'https://live02-seg.msf.cdn.mediaset.net/live/ch-r4/r4-clr.isml/index.m3u8',
+            'tvip_6_italia-1-hd': 'https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/italia_1/live.livx/playlist.m3u8'
           };
-          for (const [id, url] of Object.entries(external)) {
+          for (const [id, url] of Object.entries(expectedStreams)) {
             const stream = JSON.parse(fs.readFileSync(id + '.json','utf8')).streams?.[0];
-            if (stream?.externalUrl !== url || stream?.url) throw new Error('Fallback ufficiale non valido per ' + id);
+            if (stream?.url !== url || stream?.externalUrl) throw new Error('Sorgente diretta mancante o link web presente per ' + id);
           }
-          const italia1 = JSON.parse(fs.readFileSync('tvip_6_italia-1-hd.json','utf8')).streams?.[0];
-          const expectedItalia1 = 'https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/italia_1/live.livx/playlist.m3u8';
-          if (italia1?.url !== expectedItalia1 || italia1?.externalUrl) throw new Error('Italia 1 non restituisce la sorgente HLS diretta');
           for (const n of expected) if (!d.channels.some(c => c.name === n && c.discoveryOnly)) throw new Error('Canale monitorato mancante: ' + n);
-          console.log('Produzione verificata: Worker '+d.version+', '+d.visible+' canali visibili, '+d.officialWebOnly+' link ufficiali esterni, '+d.directConfigured+' dirette configurate.');
+          console.log('Produzione verificata: Worker '+d.version+', '+d.visible+' canali visibili, '+d.directConfigured+' sorgenti dirette, zero link a pagine web.');
           NODE
 
       - name: Registra esito audit e deployment
@@ -115,7 +113,7 @@ jobs:
             : steps.production_verification === 'failure' ? 'production_verification'
             : 'simple_playlist_deployment';
           const data = {
-            version: '5.2.2',
+            version: '5.2.3',
             status: process.env.RUN_RESULT || 'unknown',
             stage,
             steps,
@@ -127,5 +125,5 @@ jobs:
           NODE
           git add data/deployment-status.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'chore(tv): registra esito release Worker 5.2.0'
+          git commit -m 'chore(tv): registra esito release Worker 5.2.3'
           git push origin HEAD:main
