@@ -89,7 +89,8 @@ jobs:
                           metas = json.loads(cat_res.read(2000000)).get("metas", [])
                       ids = {x.get("id") for x in metas}
                       required = {"tvic:rai1","tvic:rai2","tvic:rai3","tvic:rete4","tvic:canale5","tvic:rai3tgrpuglia"}
-                      if len(metas) < 30 or not required.issubset(ids):
+                      required.update({"tvic:raipremium","tvic:canale7puglia","tvic:teledehon","tvic:telesveva"})
+                      if len(metas) < 72 or not required.issubset(ids) or metas[0].get("id") != "tvic:rai3tgrpuglia":
                           print(f"Catalogue verification failed: {len(metas)} channels; required IDs missing: {sorted(required-ids)}")
                           continue
                       print("Manifest verified: " + expected + "; catalog channels: " + str(len(metas)))

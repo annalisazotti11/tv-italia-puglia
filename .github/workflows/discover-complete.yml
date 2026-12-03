@@ -1,13 +1,10 @@
 name: TV Italia Complete - ricerca playlist
 on:
-  schedule:
-    - cron: '41 5 * * *'
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - 'complete/discover_playlists.py'
-      - '.github/workflows/discover-complete.yml'
       - 'complete/playlist-candidates.json'
 permissions:
   contents: read

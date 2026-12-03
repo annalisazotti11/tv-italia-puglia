@@ -356,6 +356,15 @@
     ],
     "tvip_sat_cgtn": [
       "https://english-livebkali.cgtn.com/live/encgtn.m3u8"
+    ],
+    "tvip_8_tv8": [
+      "https://hlslive-web-gcdn-skycdn-it.akamaized.net/TACT/11223/tv8web/master.m3u8?hdnts=st=1764666351~exp=1829466206~acl=/*~hmac=b0e9165b6c55027903ad103c8219f363d8765eb300c0d9a339e9767fc3509556"
+    ],
+    "tvip_25_rai-premium": [
+      "https://raipremium1-dash-live.akamaized.net/dash/live/663979/raipremium1/manifest.mpd"
+    ],
+    "tvip_puglia_canale_7_puglia": [
+      "https://59d7d6f47d7fc.streamlock.net/canale7/canale7/playlist.m3u8"
     ]
   },
   "identity_required": {
@@ -446,6 +455,25 @@
       "source": "https://invisiblenetwork.ai/live/CGTN.cn?play=1",
       "status": "broadcaster_owned_domain",
       "note": "Public broadcaster or institutional direct route, subject to full playback/content audit; not a general redistribution license."
+    },
+    "https://hlslive-web-gcdn-skycdn-it.akamaized.net/TACT/11223/tv8web/master.m3u8?hdnts=st=1764666351~exp=1829466206~acl=/*~hmac=b0e9165b6c55027903ad103c8219f363d8765eb300c0d9a339e9767fc3509556": {
+      "channel": "tvip_8_tv8",
+      "page": "https://www.tv8.it/streaming",
+      "source_record": "TV_Italia_Puglia_con_loghi.m3u",
+      "status": "existing_sky_cdn_route_sampled",
+      "note": "2026-12-03: H.264 and AAC, Italian audio tag, TV8 HD on-screen logo. Only the existing channel-specific URL is eligible until its expiry."
+    },
+    "https://raipremium1-dash-live.akamaized.net/dash/live/663979/raipremium1/manifest.mpd": {
+      "channel": "tvip_25_rai-premium",
+      "page": "https://www.raiplay.it/dirette/raipremium",
+      "status": "channel_scoped_av_and_identity_checked",
+      "note": "2026-12-03: verified separate DASH audio and video segments, H.264 900p and AAC; on-screen Rai Premium logo."
+    },
+    "https://59d7d6f47d7fc.streamlock.net/canale7/canale7/playlist.m3u8": {
+      "channel": "tvip_puglia_canale_7_puglia",
+      "page": "https://www.canale7.tv/",
+      "status": "channel_scoped_av_and_identity_checked",
+      "note": "2026-12-03: exact HLS source on broadcaster homepage, TG7 Allnews from Castellana and CANALE 7 HD logo; H.264 720p and AAC."
     }
   }
 }

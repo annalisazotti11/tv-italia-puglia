@@ -506,6 +506,27 @@
       "group": "News e internazionali",
       "logo": "https://i.imgur.com/d47CdYU.png",
       "supplement": "https://w1.viastreaming.net/trmh24/live/playlist.m3u8"
+    },
+    "tvip_8_tv8": {
+      "name": "TV8",
+      "number": "8",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/xvoHVOU.png",
+      "supplement": "https://hlslive-web-gcdn-skycdn-it.akamaized.net/TACT/11223/tv8web/master.m3u8?hdnts=st=1764666351~exp=1829466206~acl=/*~hmac=b0e9165b6c55027903ad103c8219f363d8765eb300c0d9a339e9767fc3509556"
+    },
+    "tvip_25_rai-premium": {
+      "name": "Rai Premium",
+      "number": "25",
+      "group": "Canali TV",
+      "logo": "https://i.imgur.com/RKI4nFy.png",
+      "supplement": "https://raipremium1-dash-live.akamaized.net/dash/live/663979/raipremium1/manifest.mpd"
+    },
+    "tvip_puglia_canale_7_puglia": {
+      "name": "Canale 7 Puglia",
+      "number": "78",
+      "group": "TV locali Puglia",
+      "logo": "",
+      "supplement": "https://59d7d6f47d7fc.streamlock.net/canale7/canale7/playlist.m3u8"
     }
   }
 }

@@ -7,6 +7,7 @@ const repo='https://raw.githubusercontent.com/annalisazotti11/tv-italia-puglia/r
 const id='tvip_1_rai-1-hd', local='tvip_puglia_telenorba', blocked='tvip_5_canale-5-hd', unknown='tvip_other_test';
 const a='https://example.org/a.m3u8',b='https://example.org/b.m3u8',c='https://example.org/c.m3u8',d='https://example.org/d.m3u8';
 const files={
+ '/data/primary-selection.json':{schema:1,channels:{[id]:{url:a}}},
  '/data/simple-playlist.json':{schema:1,primary,channels:{[id]:{name:'Rai 1 HD',number:'1',supplement:b},[local]:{name:'Telenorba',supplement:c},[blocked]:{name:'Canale 5',supplement:d},[unknown]:{name:'Unknown',supplement:'https://example.org/unknown.m3u8'}}},
  '/data/source-identity-review.json':{schema:1,channels:{[id]:[a,b],[local]:[c],[blocked]:[d]},identity_required:{}},
  '/data/source-quarantine.json':{schema:1,blocked_hosts:[],approved_only:{[blocked]:[]},blocked_by_channel:{}},
@@ -17,7 +18,7 @@ const files={
 };
 globalThis.fetch=async input=>{
  const u=String(input);
- if(u===primary)return new Response('#EXTM3U\n#EXTINF:-1,Rai 1\n'+a+'\n#EXTINF:-1,Unknown\nhttps://example.org/unknown.m3u8');
+
  if(!u.startsWith(repo))throw Error('Unexpected request '+u);
  const v=files[u.slice(repo.length)];
  return v===undefined?new Response('',{status:404}):new Response(typeof v==='string'?v:JSON.stringify(v));

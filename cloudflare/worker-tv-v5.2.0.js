@@ -218,7 +218,7 @@ async function load(
 
   state.pending = (async () => {
     try {
-      const response = await fetch(path === PRIMARY ? PRIMARY : REPO + path, {
+      const response = await fetch(REPO + path, {
         cf: {
           cacheEverything: true,
           cacheTtl: Math.max(
@@ -331,12 +331,11 @@ async function snapshot() {
       if(v.schema!==1 || !v.channels) throw Error('Revisione non valida');
       return v;
     },300000),
-    load('primary',PRIMARY,text=>{
-      if(!text.trimStart().startsWith('#EXTM3U')) throw Error('Playlist non valida');
-      const urls=new Set(text.split(/\r?\n/).map(x=>x.trim()).filter(x=>x.startsWith('https://')));
-      if(!urls.size) throw Error('Playlist vuota');
-      return urls;
-    },900000)
+    load('primary','/data/primary-selection.json',text=>{
+      const v=JSON.parse(text);
+      if(v.schema!==1 || !v.channels) throw Error('Selezione primaria non valida');
+      return v.channels;
+    },300000)
   ]);
   if(!config || !policy || !review) return null;
   const owners=new Map(), ambiguous=new Set();
@@ -353,11 +352,10 @@ async function snapshot() {
       (review.channels[id]||[]).includes(url) &&
       !Object.hasOwn(review.identity_required?.[id]||{},url) &&
       identityAllowed(policy,id,url);
-    const candidates=(review.channels[id]||[]).filter(url=>primary?.has(url)&&allowed(url));
-    const url=(candidates.includes(c.supplement)?c.supplement:candidates[0]) ||
-      (allowed(c.supplement)?c.supplement:null);
+    const primaryUrl=primary?.[id]?.url;
+    const main=allowed(primaryUrl);
+    const url=main?primaryUrl:allowed(c.supplement)?c.supplement:null;
     if(!url) continue;
-    const main=!!primary?.has(url);
     if(main) fromPrimary++; else fromSupplement++;
     channels[id]={...c, configured:[{url,source:main?'IPTV-org Italia':'Integrazione emittente/CDN revisionata',
       kind:url.includes('.mpd')?'DASH':'HLS',rank_score:1}]};
@@ -1083,6 +1081,7 @@ export default {
         watchlist()
       ]);
 
+      if (!snap || !watched) return reply({error: 'Catalogo temporaneamente indisponibile'}, 503);
       const all = library(
         original || [],
         extra || [],
