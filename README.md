@@ -4,7 +4,7 @@
 
 Il Worker canonico è **TV Italia + Puglia 5.2.1**. Il deployment Cloudflare e la verifica in produzione sono riusciti.
 
-- **75 canali visibili** nel catalogo di produzione: 71 dirette configurate, 3 aperture ufficiali esterne e il TGR Puglia mantenuto in catalogo anche quando la diretta regionale non è disponibile.
+- **75 canali visibili** nel catalogo di produzione: 72 dirette configurate e 3 aperture ufficiali esterne.
 - **TGR Puglia** è il primo canale.
 - **109 canali monitorati**; 25 sono candidati discovery-only e non vengono mostrati come dirette.
 - Una sola sorgente viene esposta per canale.

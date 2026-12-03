@@ -59,7 +59,7 @@ jobs:
           WORKER_URL: https://tv-italia-puglia.annalisazotti11.workers.dev
         run: |
           set -euo pipefail
-          curl -fsS --retry 12 --retry-delay 5 --retry-connrefused "$WORKER_URL/manifest.json" -o manifest.json
+          curl -fsS -H "Cache-Control: no-cache" --retry 12 --retry-delay 5 --retry-connrefused "$WORKER_URL/manifest.json?verify=$GITHUB_SHA" -o manifest.json
           node --input-type=module -e "import fs from 'node:fs'; const m=JSON.parse(fs.readFileSync('manifest.json','utf8')); if(m.version!=='5.2.1'||m.id!=='community.tv-italia-puglia') throw new Error('Manifest produzione inatteso: '+JSON.stringify(m));"
           curl -fsS --retry 12 --retry-delay 5 --retry-connrefused "$WORKER_URL/debug/channels.json" -o debug.json
           for channel in tvip_5_canale-5-hd tvip_4_rete-4-hd tvip_6_italia-1-hd; do
