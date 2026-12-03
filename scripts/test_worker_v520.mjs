@@ -30,7 +30,7 @@ globalThis.fetch=async input=>{
  return v===undefined?new Response('',{status:404}):new Response(typeof v==='string'?v:JSON.stringify(v));
 };
 const get=async p=>await (await worker.fetch(new Request('https://test.example'+p))).json();
-assert.equal((await get('/manifest.json')).version,'5.2.3');
+assert.equal((await get('/manifest.json')).version,'5.2.4');
 const cat=await get('/catalog/tv/tv-italia-puglia.json');
 assert.deepEqual(new Set(cat.metas.map(x=>x.id)),new Set([id,local,blocked,rete4,italia1]));
 assert.equal((await get('/stream/tv/'+id+'.json')).streams[0].url,a);

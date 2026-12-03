@@ -1,9 +1,9 @@
 
-// TV Italia + Puglia 5.2.3 — solo sorgenti streaming dirette
+// TV Italia + Puglia 5.2.4 — solo sorgenti streaming dirette, manifest senza cache
 // Una sola sorgente per canale, preferendo la playlist principale.
 // Nessun audit remoto di riproduzione richiesto per mostrare il catalogo.
 
-const VERSION = '5.2.3';
+const VERSION = '5.2.4';
 const I1_ID = 'tvip_6_italia-1-hd';
 const REPO = 'https://raw.githubusercontent.com/annalisazotti11/tv-italia-puglia/refs/heads/main';
 const CATALOG = 'tv-italia-puglia';
@@ -1042,7 +1042,7 @@ export default {
     const path = u.pathname;
 
     if (path === '/manifest.json') {
-      return reply(MANIFEST, 200, 120);
+      return reply(MANIFEST);
     }
 
     try {
