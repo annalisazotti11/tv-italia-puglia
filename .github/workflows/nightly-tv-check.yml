@@ -28,7 +28,13 @@ jobs:
       - name: Aggiorna la playlist italiana
         id: primary
         continue-on-error: true
+        shell: bash
         run: |
+          if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffprobe -version
           python -m unittest discover -s scripts -p 'test_primary.py' -v
           python scripts/update_primary.py
       - name: Aggiorna guida TV

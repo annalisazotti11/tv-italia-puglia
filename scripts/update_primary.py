@@ -1,6 +1,7 @@
 """Publish channel-scoped matches from the Italian playlist; retain the last usable selection."""
 import json
 import re
+import shutil
 from datetime import datetime, timezone
 import subprocess
 from collections import Counter
@@ -42,6 +43,10 @@ def has_av(url):
                            capture_output=True, timeout=16, check=True)
         return {"audio", "video"} <= {s["codec_type"] for s in json.loads(p.stdout)["streams"]
                                       if str(s.get("nb_read_packets", "")).isdigit() and int(s["nb_read_packets"]) > 0}
+    except FileNotFoundError as exc:
+        # A missing dependency is an update failure, not a bad stream.
+        raise RuntimeError("ffprobe is unavailable; install the ffmpeg package. "
+                           "Previous selection retained.") from exc
     except (subprocess.SubprocessError, ValueError, KeyError):
         return False
 
@@ -74,6 +79,9 @@ def select(entries, previous, config, review, policy, probe):
 
 
 def main():
+    if shutil.which("ffprobe") is None:
+        raise RuntimeError("ffprobe is unavailable; install the ffmpeg package. "
+                           "Previous selection retained.")
     config = read("simple-playlist.json")
     with urllib.request.urlopen(config["primary"], timeout=25) as response:
         body = response.read(2_000_001)
