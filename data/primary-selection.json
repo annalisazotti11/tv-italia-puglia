@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "entryCount": 371,
+  "entryCount": 377,
   "channels": {
     "tvip_145_padre-pio-tv": {
       "url": "https://600f07e114306.streamlock.net/PadrePioTV/livestream/playlist.m3u8",
       "tvgId": "PadrePioTV.it@SD"
     },
     "tvip_20_20-mediaset-hd": {
-      "url": "https://live3-mediaset-it.akamaized.net/Content/hls_h0_clr_vos/live/channel(lb)/index.m3u8",
+      "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-lb/lb-clr.isml/index.m3u8",
       "tvgId": "20.it@SD"
     },
     "tvip_22_iris": {
@@ -55,7 +55,7 @@
       "tvgId": "Giallo.it@SD"
     },
     "tvip_39_top-crime": {
-      "url": "https://live3-mediaset-it.akamaized.net/content/hls_h0_clr_vos/live/channel(lt)/index.m3u8",
+      "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-lt/lt-clr.isml/index.m3u8",
       "tvgId": "TopCrime.it@SD"
     },
     "tvip_47_super": {
@@ -94,6 +94,10 @@
       "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-c5/c5-clr.isml/index.m3u8",
       "tvgId": "Canale5.it@HD"
     },
+    "tvip_60_sportitalia": {
+      "url": "https://distribution.sportitalialive.it/sportitalia/sihd_abr2/playlist.m3u8",
+      "tvgId": "Sportitalia.it@SD"
+    },
     "tvip_69_deejay-tv-hd": {
       "url": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S85984808/sMO0tz9Sr2Rk/playlist.m3u8",
       "tvgId": "DeejayTV.it@SD"
@@ -101,6 +105,10 @@
     "tvip_6_italia-1-hd": {
       "url": "https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/italia_1/live.livx/playlist.m3u8",
       "tvgId": "Italia1.it@HD"
+    },
+    "tvip_70_radioitaliatv": {
+      "url": "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioitaliaTV/master.m3u8",
+      "tvgId": "RadioItaliaTV.it@SD"
     },
     "tvip_713_radio-capital-tv": {
       "url": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S35394734/Z6U2wGoDYANk/playlist.m3u8",
@@ -127,5 +135,5 @@
       "tvgId": "ACISportTV.it@SD"
     }
   },
-  "updated": "2026-12-15T21:43:06.187276+00:00"
+  "updated": "2026-12-29T22:37:30.556729+00:00"
 }
