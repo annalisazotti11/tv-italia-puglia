@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "entryCount": 378,
+  "entryCount": 379,
   "channels": {
     "tvip_145_padre-pio-tv": {
       "url": "https://600f07e114306.streamlock.net/PadrePioTV/livestream/playlist.m3u8",
@@ -135,5 +135,5 @@
       "tvgId": "ACISportTV.it@SD"
     }
   },
-  "updated": "2026-12-30T09:22:07.490525+00:00"
+  "updated": "2026-12-31T09:28:42.348095+00:00"
 }
